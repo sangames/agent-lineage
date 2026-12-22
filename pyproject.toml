@@ -1,6 +1,6 @@
 [project]
 name = "agent-lineage"
-version = "0.1.0.dev0"
+version = "0.1.0"
 description = "Interop and adversarial test vectors plus a reference verifier for signed agent delegation provenance"
 requires-python = ">=3.10"
 dependencies = ["PyJWT[crypto]>=2.8", "PyNaCl>=1.5", "rfc8785==0.1.4"]
