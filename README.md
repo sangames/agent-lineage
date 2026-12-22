@@ -1,5 +1,8 @@
 # agent-lineage
 
+[![CI](https://github.com/sangames/agent-lineage/actions/workflows/ci.yml/badge.svg)](https://github.com/sangames/agent-lineage/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/sangames/agent-lineage/actions/workflows/codeql.yml/badge.svg)](https://github.com/sangames/agent-lineage/actions/workflows/codeql.yml)
+
 agent-lineage is a checker and a test suite for the permission slips AI agents pass to each
 other. It makes sure a tool only runs when every agent in the chain was really allowed to ask
 for it.
