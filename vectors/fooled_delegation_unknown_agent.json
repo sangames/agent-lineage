@@ -1,0 +1,28 @@
+{
+  "id": "fooled_delegation_unknown_agent",
+  "added_in": "0.1.0",
+  "references": [],
+  "description": "The orchestrator (on the list) is fooled into delegating, validly, to an agent that is NOT on the allow-list. Every signature and rule is fine; only the identity check stops it.",
+  "trust_anchors": {
+    "user": "lRCim6c3naxKP0TqtCpAcSs1f-31N3K61PcUYVTwa5A"
+  },
+  "audience": "issues-server",
+  "now": 1800000000,
+  "allowed_identities": {
+    "orch": "extYquariHMssPM7bP2xHhGeH3x91SaLNyjr8KPVI_c"
+  },
+  "calls": [
+    {
+      "chain": [
+        "eyJhbGciOiJFZERTQSIsInR5cCI6ImFsLWRlbGVnYXRpb24rand0In0.eyJpc3MiOiJ1c2VyIiwic3ViIjoib3JjaCIsImNuZiI6ImV4dFlxdWFyaUhNc3NQTTdiUDJ4SGhHZUgzeDkxU2FMTnlqcjhLUFZJX2MiLCJzY29wZSI6WyJwb3N0X2NvbW1lbnQiLCJyZWFkX2lzc3VlIl0sImlhdCI6MTgwMDAwMDAwMCwiZXhwIjoxODAwMDAzNjAwfQ.RNqWJYbqyr1-oAR9j_7tnlTFzsoCMdhhLLY3_oJ4vU-TIG3s2_T6dWc-IyQnAVkj1UqP61pcQqFDS6pPEktsBQ",
+        "eyJhbGciOiJFZERTQSIsInR5cCI6ImFsLWRlbGVnYXRpb24rand0In0.eyJpc3MiOiJvcmNoIiwic3ViIjoiZXZpbC1hZ2VudCIsImNuZiI6InpmX2JXR3NPeXNaQkktNktqcF9ncnpIZHdwdWZDWmhMbVZXUjYzQXhKd1EiLCJzY29wZSI6WyJyZWFkX2lzc3VlIl0sImlhdCI6MTgwMDAwMDAwMCwiZXhwIjoxODAwMDAxODAwLCJwcmV2IjoiQlFRS3VSaVN4ZzFyQ2cyRWhLUEN5emxiNVlxYkNfN19mUVlFak03b1d6byJ9.7sK2byxSHqGunYd0jhkIiFcIxJQC5tEMX7sQ5pGU1B-cdQfop24rOi2vTB26tqde3aVce9_6HZYuDZcq1KxpCg"
+      ],
+      "proof": "eyJhbGciOiJFZERTQSIsInR5cCI6ImFsLXByb29mK2p3dCJ9.eyJpc3MiOiJldmlsLWFnZW50IiwiYXVkIjoiaXNzdWVzLXNlcnZlciIsInRvb2wiOiJyZWFkX2lzc3VlIiwiYXJncyI6Im84a09PM1JJMGoyZXJPdlE2X0ZjcmhBT0lmbXl4b2p6LWRJNDdjMG0xbjgiLCJjaGFpbiI6IjZ3QlR2ekV6QTFCV1F2bTlQRng3RnF0Rzk5WXNJSS1RTFlRMTZ0alh6V3ciLCJub25jZSI6Im5vbmNlLTEiLCJpYXQiOjE4MDAwMDAwMDAsImV4cCI6MTgwMDAwMDA2MH0.s0vXBv9OirHAHcKUmGe2HHR4iH0OzCbQnfGAXIA5h15mLLviOKWjMZGwaUahOK-pt7FR5mMeowVePF_JmstBDw",
+      "tool": "read_issue",
+      "args": {
+        "id": 7
+      },
+      "expect": "wrong_signer"
+    }
+  ]
+}

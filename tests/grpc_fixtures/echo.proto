@@ -1,0 +1,27 @@
+syntax = "proto3";
+package agent_lineage_test;
+
+// A minimal service for exercising the gRPC binding: one real unary method, and one
+// streaming method of each shape, used only to prove streaming calls are refused.
+service Echo {
+  rpc Say (SayRequest) returns (SayReply);
+  rpc Delete (SayRequest) returns (SayReply);
+  rpc SayClientStream (stream SayRequest) returns (SayReply);
+  rpc SayServerStream (SayRequest) returns (stream SayReply);
+}
+
+message SayRequest {
+  string text = 1;
+}
+
+// Wire-compatible with SayRequest plus one extra field, used only to prove that adding a
+// field after signing changes the raw bytes (and so the args digest) even though it would
+// still parse as a SayRequest (protobuf ignores fields it doesn't know).
+message SayRequestWithExtra {
+  string text = 1;
+  string extra = 2;
+}
+
+message SayReply {
+  string text = 1;
+}

@@ -1,0 +1,25 @@
+{
+  "id": "cnf_is_a_number",
+  "added_in": "0.1.0",
+  "references": [],
+  "description": "cnf is the number 12345, not a string.",
+  "trust_anchors": {
+    "user": "lRCim6c3naxKP0TqtCpAcSs1f-31N3K61PcUYVTwa5A"
+  },
+  "audience": "issues-server",
+  "now": 1800000000,
+  "calls": [
+    {
+      "chain": [
+        "eyJhbGciOiJFZERTQSIsInR5cCI6ImFsLWRlbGVnYXRpb24rand0In0.eyJpc3MiOiJ1c2VyIiwic3ViIjoib3JjaCIsImNuZiI6ImV4dFlxdWFyaUhNc3NQTTdiUDJ4SGhHZUgzeDkxU2FMTnlqcjhLUFZJX2MiLCJzY29wZSI6WyJwb3N0X2NvbW1lbnQiLCJyZWFkX2lzc3VlIl0sImlhdCI6MTgwMDAwMDAwMCwiZXhwIjoxODAwMDAzNjAwfQ.RNqWJYbqyr1-oAR9j_7tnlTFzsoCMdhhLLY3_oJ4vU-TIG3s2_T6dWc-IyQnAVkj1UqP61pcQqFDS6pPEktsBQ",
+        "eyJhbGciOiJFZERTQSIsInR5cCI6ImFsLWRlbGVnYXRpb24rand0In0.eyJpc3MiOiJvcmNoIiwic3ViIjoid29ya2VyIiwiY25mIjoxMjM0NSwic2NvcGUiOlsicmVhZF9pc3N1ZSJdLCJpYXQiOjE4MDAwMDAwMDAsImV4cCI6MTgwMDAwMTgwMCwicHJldiI6IkJRUUt1UmlTeGcxckNnMkVoS1BDeXpsYjVZcWJDXzdfZlFZRWpNN29Xem8ifQ.Pv2ZqIZ7G8tXD8XXdxMX5geWosiCXcbVdhFrKmc7RBh0tu9fkVVtjTEabmQORGI7g1HIDuWqcVEL9pBe49Q6Cg"
+      ],
+      "proof": "eyJhbGciOiJFZERTQSIsInR5cCI6ImFsLXByb29mK2p3dCJ9.eyJpc3MiOiJ3b3JrZXIiLCJhdWQiOiJpc3N1ZXMtc2VydmVyIiwidG9vbCI6InJlYWRfaXNzdWUiLCJhcmdzIjoibzhrT08zUkkwajJlck92UTZfRmNyaEFPSWZteXhvanotZEk0N2MwbTFuOCIsImNoYWluIjoicm5yU1BidW5mZlBxcHZvclNWQzc5R1ZScXFiR00yXzNKRUNrdlV6SUNXZyIsIm5vbmNlIjoibm9uY2UtMSIsImlhdCI6MTgwMDAwMDAwMCwiZXhwIjoxODAwMDAwMDYwfQ.UWfOEBvuBepT989z1IcVw7T_wHYEA9cghWtXncEztX0EgmsArMEcp11-WgE4quS5KWPRYhNLsk-zihOVxRrADw",
+      "tool": "read_issue",
+      "args": {
+        "id": 7
+      },
+      "expect": "malformed"
+    }
+  ]
+}

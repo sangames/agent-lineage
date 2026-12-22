@@ -1,0 +1,35 @@
+{
+  "id": "anchor_rotation_old_expired_new_signs_root",
+  "added_in": "0.1.0",
+  "references": [],
+  "description": "The old key expired and the root is signed by the new key: fine.",
+  "trust_anchors": {
+    "user": {
+      "keys": [
+        {
+          "key": "lRCim6c3naxKP0TqtCpAcSs1f-31N3K61PcUYVTwa5A",
+          "not_after": 1799999999
+        },
+        {
+          "key": "9zgkldwAt0LI2W6udGJUm9d_G4U5PRucPgG85LRm5-4"
+        }
+      ]
+    }
+  },
+  "audience": "issues-server",
+  "now": 1800000000,
+  "calls": [
+    {
+      "chain": [
+        "eyJhbGciOiJFZERTQSIsInR5cCI6ImFsLWRlbGVnYXRpb24rand0In0.eyJpc3MiOiJ1c2VyIiwic3ViIjoib3JjaCIsImNuZiI6ImV4dFlxdWFyaUhNc3NQTTdiUDJ4SGhHZUgzeDkxU2FMTnlqcjhLUFZJX2MiLCJzY29wZSI6WyJwb3N0X2NvbW1lbnQiLCJyZWFkX2lzc3VlIl0sImlhdCI6MTgwMDAwMDAwMCwiZXhwIjoxODAwMDAzNjAwfQ.xXL_ZcmqRyjx8cVYQl2ASvejBVtG_8LJTuj5uYE0frhg6Drn8JMoq3qQZeHCnPssbI_n81tyndvug9jGWv6gDg",
+        "eyJhbGciOiJFZERTQSIsInR5cCI6ImFsLWRlbGVnYXRpb24rand0In0.eyJpc3MiOiJvcmNoIiwic3ViIjoid29ya2VyIiwiY25mIjoiLUtGVF8tRlNhcjU0OTdRLUJRdW45b25jcFUxM3E4ZmowbDI3amxmdEFXWSIsInNjb3BlIjpbInJlYWRfaXNzdWUiXSwiaWF0IjoxODAwMDAwMDAwLCJleHAiOjE4MDAwMDE4MDAsInByZXYiOiJWcmdKQVpiOFlwNkhPQXpEd2ttVVo4ck1YMWN6RE9DSk42T1NHN0diRk1ZIn0.fvx-TFaFahIk1bi5eee39Qmxm4bV12ltyS1D5-2rXqDwC5CyYHgzGF8JoFj-57a9CQt-a0b_YfvfzlVcwdCcDw"
+      ],
+      "proof": "eyJhbGciOiJFZERTQSIsInR5cCI6ImFsLXByb29mK2p3dCJ9.eyJpc3MiOiJ3b3JrZXIiLCJhdWQiOiJpc3N1ZXMtc2VydmVyIiwidG9vbCI6InJlYWRfaXNzdWUiLCJhcmdzIjoibzhrT08zUkkwajJlck92UTZfRmNyaEFPSWZteXhvanotZEk0N2MwbTFuOCIsImNoYWluIjoiOU96ZDhkZE9vaVhSdVNuZFVpbDFCRXYtOU5OZTdXSDRPNGRoNU5JdnlSayIsIm5vbmNlIjoibm9uY2UtMSIsImlhdCI6MTgwMDAwMDAwMCwiZXhwIjoxODAwMDAwMDYwfQ.OcLvw8Xq2LTb1UOK470wtLngaUpFz9-oDpVo9RZ-LMHFx2tUZu4ZJLRNASkX2ufSughP1vXcXz9trAU3pFx4Cw",
+      "tool": "read_issue",
+      "args": {
+        "id": 7
+      },
+      "expect": "ok"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+name: New attack vector
+description: Propose a new case for vectors/
+labels: ["new-vector"]
+body:
+  - type: textarea
+    id: threat
+    attributes:
+      label: Threat description
+      description: What is an attacker trying to get away with? One or two sentences.
+    validations:
+      required: true
+  - type: input
+    id: expected
+    attributes:
+      label: Expected result
+      description: "\"ok\", one of the 14 error codes (see src/agent_lineage/errors.py), or \"refused\" if any refusal at all would do."
+      placeholder: e.g. scope_widened
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Source
+      description: A spec, an RFC, a published test set, a real incident, another project's issue tracker — or say it's your own design.
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else
+      description: Optional. Sketch of the chain/proof shape, edge cases, related existing vectors.
+    validations:
+      required: false

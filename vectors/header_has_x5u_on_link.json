@@ -1,0 +1,25 @@
+{
+  "id": "header_has_x5u_on_link",
+  "added_in": "0.1.0",
+  "references": [],
+  "description": "Link 1 points at a key URL (x5u): it could change how a key is chosen.",
+  "trust_anchors": {
+    "user": "lRCim6c3naxKP0TqtCpAcSs1f-31N3K61PcUYVTwa5A"
+  },
+  "audience": "issues-server",
+  "now": 1800000000,
+  "calls": [
+    {
+      "chain": [
+        "eyJhbGciOiJFZERTQSIsInR5cCI6ImFsLWRlbGVnYXRpb24rand0In0.eyJpc3MiOiJ1c2VyIiwic3ViIjoib3JjaCIsImNuZiI6ImV4dFlxdWFyaUhNc3NQTTdiUDJ4SGhHZUgzeDkxU2FMTnlqcjhLUFZJX2MiLCJzY29wZSI6WyJwb3N0X2NvbW1lbnQiLCJyZWFkX2lzc3VlIl0sImlhdCI6MTgwMDAwMDAwMCwiZXhwIjoxODAwMDAzNjAwfQ.RNqWJYbqyr1-oAR9j_7tnlTFzsoCMdhhLLY3_oJ4vU-TIG3s2_T6dWc-IyQnAVkj1UqP61pcQqFDS6pPEktsBQ",
+        "eyJhbGciOiJFZERTQSIsInR5cCI6ImFsLWRlbGVnYXRpb24rand0IiwieDV1IjoiaHR0cHM6Ly9ldmlsLmV4YW1wbGUva2V5In0.eyJpc3MiOiJvcmNoIiwic3ViIjoid29ya2VyIiwiY25mIjoiLUtGVF8tRlNhcjU0OTdRLUJRdW45b25jcFUxM3E4ZmowbDI3amxmdEFXWSIsInNjb3BlIjpbInJlYWRfaXNzdWUiXSwiaWF0IjoxODAwMDAwMDAwLCJleHAiOjE4MDAwMDE4MDAsInByZXYiOiJCUVFLdVJpU3hnMXJDZzJFaEtQQ3l6bGI1WXFiQ183X2ZRWUVqTTdvV3pvIn0.s12h3jp87dptYKXN7ZhrFFA--vb6uUCsiEAafUsYX1Jee4Ajom7FqvfBahNoCdfxeE-89JOKt8k9qaOjTB-tDQ"
+      ],
+      "proof": "eyJhbGciOiJFZERTQSIsInR5cCI6ImFsLXByb29mK2p3dCJ9.eyJpc3MiOiJ3b3JrZXIiLCJhdWQiOiJpc3N1ZXMtc2VydmVyIiwidG9vbCI6InJlYWRfaXNzdWUiLCJhcmdzIjoibzhrT08zUkkwajJlck92UTZfRmNyaEFPSWZteXhvanotZEk0N2MwbTFuOCIsImNoYWluIjoidzFjUjIyNnVhMmJkWk53WUFqaTk0bk13QkRoRG5hR2FTQ1R5Zk5NaGVtdyIsIm5vbmNlIjoibm9uY2UtMSIsImlhdCI6MTgwMDAwMDAwMCwiZXhwIjoxODAwMDAwMDYwfQ.K3B6oiei4yxYdey3lggjEffiI8mtFJSlLbVHCi67XMV2_2QLuGMXgqS2lQWJbE9jf5Y57nq9Mb22FfpDz5FeBA",
+      "tool": "read_issue",
+      "args": {
+        "id": 7
+      },
+      "expect": "malformed"
+    }
+  ]
+}

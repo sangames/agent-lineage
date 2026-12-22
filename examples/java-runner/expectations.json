@@ -1,0 +1,40 @@
+{
+  "args_float_beyond_safe_range": {"status": "not_expressible", "reason": "no RFC 8785 JCS implementation is vendored (no dependency, by design; see Runner.java's header comment), so the args digest is never computed or compared"},
+  "args_integer_beyond_safe_range": {"status": "not_expressible", "reason": "no RFC 8785 JCS implementation is vendored (no dependency, by design; see Runner.java's header comment), so the args digest is never computed or compared"},
+  "args_is_not_an_object": {"status": "not_expressible", "reason": "no RFC 8785 JCS implementation is vendored (no dependency, by design; see Runner.java's header comment), so the args digest is never computed or compared"},
+  "proof_not_bound_to_args": {"status": "not_expressible", "reason": "no RFC 8785 JCS implementation is vendored (no dependency, by design; see Runner.java's header comment), so the args digest is never computed or compared"},
+
+  "token_binding_ath_for_another_token": {"status": "not_expressible", "reason": "optional token binding (ath / access_token / require_token_binding) is not implemented by this minimal runner"},
+  "token_binding_ath_missing": {"status": "not_expressible", "reason": "optional token binding (ath / access_token / require_token_binding) is not implemented by this minimal runner"},
+  "token_binding_ath_not_a_string": {"status": "not_expressible", "reason": "optional token binding (ath / access_token / require_token_binding) is not implemented by this minimal runner"},
+  "token_binding_required_but_no_token": {"status": "not_expressible", "reason": "optional token binding (ath / access_token / require_token_binding) is not implemented by this minimal runner"},
+
+  "fooled_delegation_unknown_agent": {"status": "not_expressible", "reason": "the optional identity_check / allowed_identities hook is not implemented by this minimal runner"},
+  "identity_allow_list_known_name_wrong_key": {"status": "not_expressible", "reason": "the optional identity_check / allowed_identities hook is not implemented by this minimal runner"},
+  "sybil_helpers_not_on_allow_list": {"status": "not_expressible", "reason": "the optional identity_check / allowed_identities hook is not implemented by this minimal runner"},
+
+  "duplicate_key_scope_in_root_payload": {"status": "not_expressible", "reason": "the minimal purpose-built JSON parser (written for this fixed format, not a general library) does not reject a repeated object key; it keeps the last value, like most JSON parsers"},
+  "duplicate_key_typ_in_proof_header": {"status": "not_expressible", "reason": "the minimal purpose-built JSON parser (written for this fixed format, not a general library) does not reject a repeated object key; it keeps the last value, like most JSON parsers"},
+
+  "cnf_has_padding": {"status": "not_expressible", "reason": "this runner decodes base64url leniently (java.util.Base64's own tolerance for padding), it does not enforce agent-lineage's strict canonical unpadded encoding"},
+  "token_signature_alias_spelling_link": {"status": "not_expressible", "reason": "this runner decodes base64url leniently, it does not enforce canonical spelling, so a malleable alias can decode to the same bytes and still verify"},
+  "token_signature_alias_spelling_proof": {"status": "not_expressible", "reason": "this runner decodes base64url leniently, it does not enforce canonical spelling, so a malleable alias can decode to the same bytes and still verify"},
+
+  "anchor_is_a_number": {"status": "not_expressible", "reason": "this runner's trust-anchor parsing is lenient about a malformed anchor shape: an entry that is neither a key string nor a {\"keys\": [...]} object is treated as having no usable key (unknown_root), not refused outright as malformed"},
+  "anchor_keys_is_empty": {"status": "not_expressible", "reason": "this runner's trust-anchor parsing is lenient about a malformed anchor shape: an entry that is neither a key string nor a {\"keys\": [...]} object is treated as having no usable key (unknown_root), not refused outright as malformed"},
+  "anchor_keys_is_not_a_list": {"status": "not_expressible", "reason": "this runner's trust-anchor parsing is lenient about a malformed anchor shape: an entry that is neither a key string nor a {\"keys\": [...]} object is treated as having no usable key (unknown_root), not refused outright as malformed"},
+  "anchor_not_after_is_a_string": {"status": "not_expressible", "reason": "this runner's trust-anchor parsing is lenient about a malformed anchor shape: an entry that is neither a key string nor a {\"keys\": [...]} object is treated as having no usable key (unknown_root), not refused outright as malformed"},
+  "anchor_not_after_is_boolean": {"status": "not_expressible", "reason": "this runner's trust-anchor parsing is lenient about a malformed anchor shape: an entry that is neither a key string nor a {\"keys\": [...]} object is treated as having no usable key (unknown_root), not refused outright as malformed"},
+  "anchor_key_entry_unknown_field": {"status": "not_expressible", "reason": "this runner ignores unknown fields inside a trust-anchor key entry instead of refusing the anchor outright as malformed"},
+  "anchor_max_scope_is_a_string": {"status": "not_expressible", "reason": "this runner ignores a wrongly-typed max_scope instead of refusing the anchor outright as malformed"},
+  "anchor_unknown_field": {"status": "not_expressible", "reason": "this runner ignores an unknown top-level field on a trust-anchor entry instead of refusing it outright as malformed"},
+  "anchor_rotation_root_signed_by_expired_old_key": {"status": "not_expressible", "reason": "this runner does not retry expired anchor keys to tell apart 'wrong signature' (bad_signature) from 'a genuine signature from a key that has since expired' (unknown_root); it only tries live keys"},
+
+  "anchor_key_entry_is_a_weak_key": {"status": "not_expressible", "reason": "this runner has no libsodium-grade weak-key check (crypto_core_ed25519_is_valid_point); the JDK's own Ed25519 support is used as-is and rejects this key as a bad signature rather than as an unusable key"},
+  "cnf_has_a_torsion_component": {"status": "not_expressible", "reason": "this runner has no libsodium-grade weak-key check; the JDK's own Ed25519 support is used as-is and rejects this key as a bad signature rather than as an unusable key"},
+  "cnf_is_the_all_zero_key": {"status": "not_expressible", "reason": "this runner has no libsodium-grade weak-key check; the JDK's own Ed25519 support is used as-is and rejects this key as a bad signature rather than as an unusable key"},
+  "cnf_is_the_identity_point": {"status": "not_expressible", "reason": "this runner has no libsodium-grade weak-key check; the JDK's own Ed25519 support is used as-is and rejects this key as a bad signature rather than as an unusable key"},
+  "cnf_small_order_8": {"status": "not_expressible", "reason": "this runner has no libsodium-grade weak-key check; the JDK's own Ed25519 support is used as-is and rejects this key as a bad signature rather than as an unusable key"},
+  "cnf_zero_key_with_sign_bit": {"status": "not_expressible", "reason": "this runner has no libsodium-grade weak-key check; the JDK's own Ed25519 support is used as-is and rejects this key as a bad signature rather than as an unusable key"},
+  "trust_anchor_is_the_all_zero_key": {"status": "not_expressible", "reason": "this runner has no libsodium-grade weak-key check; the JDK's own Ed25519 support is used as-is and rejects this key as a bad signature rather than as an unusable key"}
+}

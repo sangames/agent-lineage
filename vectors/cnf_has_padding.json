@@ -1,0 +1,25 @@
+{
+  "id": "cnf_has_padding",
+  "added_in": "0.1.0",
+  "references": [],
+  "description": "cnf ends with '=' padding; base64url here is unpadded.",
+  "trust_anchors": {
+    "user": "lRCim6c3naxKP0TqtCpAcSs1f-31N3K61PcUYVTwa5A"
+  },
+  "audience": "issues-server",
+  "now": 1800000000,
+  "calls": [
+    {
+      "chain": [
+        "eyJhbGciOiJFZERTQSIsInR5cCI6ImFsLWRlbGVnYXRpb24rand0In0.eyJpc3MiOiJ1c2VyIiwic3ViIjoib3JjaCIsImNuZiI6ImV4dFlxdWFyaUhNc3NQTTdiUDJ4SGhHZUgzeDkxU2FMTnlqcjhLUFZJX2MiLCJzY29wZSI6WyJwb3N0X2NvbW1lbnQiLCJyZWFkX2lzc3VlIl0sImlhdCI6MTgwMDAwMDAwMCwiZXhwIjoxODAwMDAzNjAwfQ.RNqWJYbqyr1-oAR9j_7tnlTFzsoCMdhhLLY3_oJ4vU-TIG3s2_T6dWc-IyQnAVkj1UqP61pcQqFDS6pPEktsBQ",
+        "eyJhbGciOiJFZERTQSIsInR5cCI6ImFsLWRlbGVnYXRpb24rand0In0.eyJpc3MiOiJvcmNoIiwic3ViIjoid29ya2VyIiwiY25mIjoiLUtGVF8tRlNhcjU0OTdRLUJRdW45b25jcFUxM3E4ZmowbDI3amxmdEFXWT0iLCJzY29wZSI6WyJyZWFkX2lzc3VlIl0sImlhdCI6MTgwMDAwMDAwMCwiZXhwIjoxODAwMDAxODAwLCJwcmV2IjoiQlFRS3VSaVN4ZzFyQ2cyRWhLUEN5emxiNVlxYkNfN19mUVlFak03b1d6byJ9.wfv5oWsDatcHKnGZlJSPFI7tu5A5KNVCZZyqIdLGsuUtWx8jplTlBA8IynvDhr8kM3eaZ8dl7AtuKU3IC_ZNBA"
+      ],
+      "proof": "eyJhbGciOiJFZERTQSIsInR5cCI6ImFsLXByb29mK2p3dCJ9.eyJpc3MiOiJ3b3JrZXIiLCJhdWQiOiJpc3N1ZXMtc2VydmVyIiwidG9vbCI6InJlYWRfaXNzdWUiLCJhcmdzIjoibzhrT08zUkkwajJlck92UTZfRmNyaEFPSWZteXhvanotZEk0N2MwbTFuOCIsImNoYWluIjoiTmZWQVNJd2swWUd6UVNTdmdQMy1fWmVHOTdaU1BOUC04TmY0MXNaLThQWSIsIm5vbmNlIjoibm9uY2UtMSIsImlhdCI6MTgwMDAwMDAwMCwiZXhwIjoxODAwMDAwMDYwfQ.ov9BAXhCpN2mSnEBmzh5QVk0xtuEQ8cZ2usEvPL45WFjir38Dhe6wyURiRxKnZkZi7I6O8rkj5hx-xODLccaAg",
+      "tool": "read_issue",
+      "args": {
+        "id": 7
+      },
+      "expect": "malformed"
+    }
+  ]
+}

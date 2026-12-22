@@ -1,0 +1,25 @@
+{
+  "id": "cnf_zero_key_with_sign_bit",
+  "added_in": "0.1.0",
+  "references": [],
+  "description": "cnf is the all-zero key with the sign bit set.",
+  "trust_anchors": {
+    "user": "lRCim6c3naxKP0TqtCpAcSs1f-31N3K61PcUYVTwa5A"
+  },
+  "audience": "issues-server",
+  "now": 1800000000,
+  "calls": [
+    {
+      "chain": [
+        "eyJhbGciOiJFZERTQSIsInR5cCI6ImFsLWRlbGVnYXRpb24rand0In0.eyJpc3MiOiJ1c2VyIiwic3ViIjoib3JjaCIsImNuZiI6ImV4dFlxdWFyaUhNc3NQTTdiUDJ4SGhHZUgzeDkxU2FMTnlqcjhLUFZJX2MiLCJzY29wZSI6WyJwb3N0X2NvbW1lbnQiLCJyZWFkX2lzc3VlIl0sImlhdCI6MTgwMDAwMDAwMCwiZXhwIjoxODAwMDAzNjAwfQ.RNqWJYbqyr1-oAR9j_7tnlTFzsoCMdhhLLY3_oJ4vU-TIG3s2_T6dWc-IyQnAVkj1UqP61pcQqFDS6pPEktsBQ",
+        "eyJhbGciOiJFZERTQSIsInR5cCI6ImFsLWRlbGVnYXRpb24rand0In0.eyJpc3MiOiJvcmNoIiwic3ViIjoid29ya2VyIiwiY25mIjoiQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFJQSIsInNjb3BlIjpbInJlYWRfaXNzdWUiXSwiaWF0IjoxODAwMDAwMDAwLCJleHAiOjE4MDAwMDE4MDAsInByZXYiOiJCUVFLdVJpU3hnMXJDZzJFaEtQQ3l6bGI1WXFiQ183X2ZRWUVqTTdvV3pvIn0.4idN6JJ_N-h6RZqP9hYcFmwKOlh-Qkx6FxKSpWos1mREGDvoOOWuEjUuhM09CPidBPsQaWU-pHHfjlLXhNIkCQ"
+      ],
+      "proof": "eyJhbGciOiJFZERTQSIsInR5cCI6ImFsLXByb29mK2p3dCJ9.eyJpc3MiOiJ3b3JrZXIiLCJhdWQiOiJpc3N1ZXMtc2VydmVyIiwidG9vbCI6InJlYWRfaXNzdWUiLCJhcmdzIjoibzhrT08zUkkwajJlck92UTZfRmNyaEFPSWZteXhvanotZEk0N2MwbTFuOCIsImNoYWluIjoiTzNfVTUzcGtNdWY5REFONG0xYjhFaFY2c080am5xbC1DRlhJODBXSzNiRSIsIm5vbmNlIjoibm9uY2UtMSIsImlhdCI6MTgwMDAwMDAwMCwiZXhwIjoxODAwMDAwMDYwfQ.GbiefmvZHuHmoKMuAeRAaeLlhR7A2BUSnIDKF5nmfXgButWhOrOcPkwYXkP1e-va-xWA8MNha6VPizsHkDv8BA",
+      "tool": "read_issue",
+      "args": {
+        "id": 7
+      },
+      "expect": "malformed"
+    }
+  ]
+}

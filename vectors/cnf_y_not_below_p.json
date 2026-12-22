@@ -1,0 +1,25 @@
+{
+  "id": "cnf_y_not_below_p",
+  "added_in": "0.1.0",
+  "references": [],
+  "description": "cnf has y = p + 2: not below the field prime, so non-canonical.",
+  "trust_anchors": {
+    "user": "lRCim6c3naxKP0TqtCpAcSs1f-31N3K61PcUYVTwa5A"
+  },
+  "audience": "issues-server",
+  "now": 1800000000,
+  "calls": [
+    {
+      "chain": [
+        "eyJhbGciOiJFZERTQSIsInR5cCI6ImFsLWRlbGVnYXRpb24rand0In0.eyJpc3MiOiJ1c2VyIiwic3ViIjoib3JjaCIsImNuZiI6ImV4dFlxdWFyaUhNc3NQTTdiUDJ4SGhHZUgzeDkxU2FMTnlqcjhLUFZJX2MiLCJzY29wZSI6WyJwb3N0X2NvbW1lbnQiLCJyZWFkX2lzc3VlIl0sImlhdCI6MTgwMDAwMDAwMCwiZXhwIjoxODAwMDAzNjAwfQ.RNqWJYbqyr1-oAR9j_7tnlTFzsoCMdhhLLY3_oJ4vU-TIG3s2_T6dWc-IyQnAVkj1UqP61pcQqFDS6pPEktsBQ",
+        "eyJhbGciOiJFZERTQSIsInR5cCI6ImFsLWRlbGVnYXRpb24rand0In0.eyJpc3MiOiJvcmNoIiwic3ViIjoid29ya2VyIiwiY25mIjoiN19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18zOCIsInNjb3BlIjpbInJlYWRfaXNzdWUiXSwiaWF0IjoxODAwMDAwMDAwLCJleHAiOjE4MDAwMDE4MDAsInByZXYiOiJCUVFLdVJpU3hnMXJDZzJFaEtQQ3l6bGI1WXFiQ183X2ZRWUVqTTdvV3pvIn0.BopuaNw4BMUxsJ9Wco0bLqphPr6_y14TQomPNWpC0lZvC95zbxwIzltY0Swrd3muVXmms88zv_mMTtqyTgFRBQ"
+      ],
+      "proof": "eyJhbGciOiJFZERTQSIsInR5cCI6ImFsLXByb29mK2p3dCJ9.eyJpc3MiOiJ3b3JrZXIiLCJhdWQiOiJpc3N1ZXMtc2VydmVyIiwidG9vbCI6InJlYWRfaXNzdWUiLCJhcmdzIjoibzhrT08zUkkwajJlck92UTZfRmNyaEFPSWZteXhvanotZEk0N2MwbTFuOCIsImNoYWluIjoic2NxRXVkX21WRkt4UjRqUFc3dlNTQnNHc2lmeVVmWk92dmJQZkJmS1hrYyIsIm5vbmNlIjoibm9uY2UtMSIsImlhdCI6MTgwMDAwMDAwMCwiZXhwIjoxODAwMDAwMDYwfQ.dsBrnQFN3b1wJrZyTEeDC4k7C1l2YvDhckBktzbedbyYQ5xFKcHwFLd-Z04J5bg-yF8Jfc9MZ0UEOe0NxvGHCw",
+      "tool": "read_issue",
+      "args": {
+        "id": 7
+      },
+      "expect": "malformed"
+    }
+  ]
+}

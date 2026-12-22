@@ -1,0 +1,28 @@
+{
+  "id": "agent_id_sql_injection",
+  "added_in": "0.2.0",
+  "references": [
+    "https://modelcontextprotocol.io/specification/2026-07-28/server/tools",
+    "SEP-986, \"Specify Format for Tool Names\" (MCP SEP process, historical, Final)"
+  ],
+  "description": "SQL injection text as an agent id: the quote, space and semicolon are all outside the grammar.",
+  "trust_anchors": {
+    "user": "lRCim6c3naxKP0TqtCpAcSs1f-31N3K61PcUYVTwa5A"
+  },
+  "audience": "issues-server",
+  "now": 1800000000,
+  "calls": [
+    {
+      "chain": [
+        "eyJhbGciOiJFZERTQSIsInR5cCI6ImFsLWRlbGVnYXRpb24rand0In0.eyJpc3MiOiJ1c2VyIiwic3ViIjoib3JjaCIsImNuZiI6ImV4dFlxdWFyaUhNc3NQTTdiUDJ4SGhHZUgzeDkxU2FMTnlqcjhLUFZJX2MiLCJzY29wZSI6WyJwb3N0X2NvbW1lbnQiLCJyZWFkX2lzc3VlIl0sImlhdCI6MTgwMDAwMDAwMCwiZXhwIjoxODAwMDAzNjAwfQ.RNqWJYbqyr1-oAR9j_7tnlTFzsoCMdhhLLY3_oJ4vU-TIG3s2_T6dWc-IyQnAVkj1UqP61pcQqFDS6pPEktsBQ",
+        "eyJhbGciOiJFZERTQSIsInR5cCI6ImFsLWRlbGVnYXRpb24rand0In0.eyJpc3MiOiJvcmNoIiwic3ViIjoid29ya2VyIiwiY25mIjoiLUtGVF8tRlNhcjU0OTdRLUJRdW45b25jcFUxM3E4ZmowbDI3amxmdEFXWSIsInNjb3BlIjpbInJlYWRfaXNzdWUiXSwiaWF0IjoxODAwMDAwMDAwLCJleHAiOjE4MDAwMDE4MDAsInByZXYiOiJCUVFLdVJpU3hnMXJDZzJFaEtQQ3l6bGI1WXFiQ183X2ZRWUVqTTdvV3pvIn0.cNwCW9rKObKw1J7_FulRUHVsWJ9PD7QSpNTK4wsaY6FFgRrNXwI3Dt1B8Fx4EVnoeAZj-Sc-sN3AuKgbyqJeDw"
+      ],
+      "proof": "eyJhbGciOiJFZERTQSIsInR5cCI6ImFsLXByb29mK2p3dCJ9.eyJpc3MiOiJ4JzsgRFJPUCBUQUJMRSB1c2VyczstLSIsImF1ZCI6Imlzc3Vlcy1zZXJ2ZXIiLCJ0b29sIjoicmVhZF9pc3N1ZSIsImFyZ3MiOiJvOGtPTzNSSTBqMmVyT3ZRNl9GY3JoQU9JZm15eG9qei1kSTQ3YzBtMW44IiwiY2hhaW4iOiJEd2N5dVYwSmJRamxERFhZYkgxa1FuQXN6VFhhUXFTeG94YV9aWXFnNDR3Iiwibm9uY2UiOiJub25jZS0xIiwiaWF0IjoxODAwMDAwMDAwLCJleHAiOjE4MDAwMDAwNjB9.eOoj9YSA_L0yvZk05CgP8FP_dOQ2WIfqPY3tguowz6b2L31oQ4YLQRgMwkqcp51usAMGYOPIvROGcSHq5Ab1CA",
+      "tool": "read_issue",
+      "args": {
+        "id": 7
+      },
+      "expect": "malformed"
+    }
+  ]
+}

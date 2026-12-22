@@ -1,0 +1,25 @@
+{
+  "id": "scope_widened",
+  "added_in": "0.1.0",
+  "references": [],
+  "description": "Worker's link grants delete_repo, which orch never received.",
+  "trust_anchors": {
+    "user": "lRCim6c3naxKP0TqtCpAcSs1f-31N3K61PcUYVTwa5A"
+  },
+  "audience": "issues-server",
+  "now": 1800000000,
+  "calls": [
+    {
+      "chain": [
+        "eyJhbGciOiJFZERTQSIsInR5cCI6ImFsLWRlbGVnYXRpb24rand0In0.eyJpc3MiOiJ1c2VyIiwic3ViIjoib3JjaCIsImNuZiI6ImV4dFlxdWFyaUhNc3NQTTdiUDJ4SGhHZUgzeDkxU2FMTnlqcjhLUFZJX2MiLCJzY29wZSI6WyJwb3N0X2NvbW1lbnQiLCJyZWFkX2lzc3VlIl0sImlhdCI6MTgwMDAwMDAwMCwiZXhwIjoxODAwMDAzNjAwfQ.RNqWJYbqyr1-oAR9j_7tnlTFzsoCMdhhLLY3_oJ4vU-TIG3s2_T6dWc-IyQnAVkj1UqP61pcQqFDS6pPEktsBQ",
+        "eyJhbGciOiJFZERTQSIsInR5cCI6ImFsLWRlbGVnYXRpb24rand0In0.eyJpc3MiOiJvcmNoIiwic3ViIjoid29ya2VyIiwiY25mIjoiLUtGVF8tRlNhcjU0OTdRLUJRdW45b25jcFUxM3E4ZmowbDI3amxmdEFXWSIsInNjb3BlIjpbImRlbGV0ZV9yZXBvIiwicmVhZF9pc3N1ZSJdLCJpYXQiOjE4MDAwMDAwMDAsImV4cCI6MTgwMDAwMTgwMCwicHJldiI6IkJRUUt1UmlTeGcxckNnMkVoS1BDeXpsYjVZcWJDXzdfZlFZRWpNN29Xem8ifQ.yIPbO5PczwGB-OjIb7ldHsVaZQcqZJWkL_l1t4_3X4d_TkTYJqbQmxcqlucKq2-7rNwXmzRq5vOacDdWWgbKBA"
+      ],
+      "proof": "eyJhbGciOiJFZERTQSIsInR5cCI6ImFsLXByb29mK2p3dCJ9.eyJpc3MiOiJ3b3JrZXIiLCJhdWQiOiJpc3N1ZXMtc2VydmVyIiwidG9vbCI6InJlYWRfaXNzdWUiLCJhcmdzIjoibzhrT08zUkkwajJlck92UTZfRmNyaEFPSWZteXhvanotZEk0N2MwbTFuOCIsImNoYWluIjoiSjI4dS0zcU9kbmQ4QUdhY296dW1VcXE2bFdGeU81TEVZUmkxYS0zbGRfVSIsIm5vbmNlIjoibm9uY2UtMSIsImlhdCI6MTgwMDAwMDAwMCwiZXhwIjoxODAwMDAwMDYwfQ.az_LK8ydi9vjLDhJfsotCXLAIMXVT8MZgsaQW0zSjkLk1NfdmIyz6PIpHkkB4z8Vvhq55NGl_q_OJ-1YyeVmAQ",
+      "tool": "read_issue",
+      "args": {
+        "id": 7
+      },
+      "expect": "scope_widened"
+    }
+  ]
+}

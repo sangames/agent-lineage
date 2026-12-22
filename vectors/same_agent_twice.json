@@ -1,0 +1,26 @@
+{
+  "id": "same_agent_twice",
+  "added_in": "0.1.0",
+  "references": [],
+  "description": "The chain is user -> orch -> worker -> orch: orch appears twice.",
+  "trust_anchors": {
+    "user": "lRCim6c3naxKP0TqtCpAcSs1f-31N3K61PcUYVTwa5A"
+  },
+  "audience": "issues-server",
+  "now": 1800000000,
+  "calls": [
+    {
+      "chain": [
+        "eyJhbGciOiJFZERTQSIsInR5cCI6ImFsLWRlbGVnYXRpb24rand0In0.eyJpc3MiOiJ1c2VyIiwic3ViIjoib3JjaCIsImNuZiI6ImV4dFlxdWFyaUhNc3NQTTdiUDJ4SGhHZUgzeDkxU2FMTnlqcjhLUFZJX2MiLCJzY29wZSI6WyJwb3N0X2NvbW1lbnQiLCJyZWFkX2lzc3VlIl0sImlhdCI6MTgwMDAwMDAwMCwiZXhwIjoxODAwMDAzNjAwfQ.RNqWJYbqyr1-oAR9j_7tnlTFzsoCMdhhLLY3_oJ4vU-TIG3s2_T6dWc-IyQnAVkj1UqP61pcQqFDS6pPEktsBQ",
+        "eyJhbGciOiJFZERTQSIsInR5cCI6ImFsLWRlbGVnYXRpb24rand0In0.eyJpc3MiOiJvcmNoIiwic3ViIjoid29ya2VyIiwiY25mIjoiLUtGVF8tRlNhcjU0OTdRLUJRdW45b25jcFUxM3E4ZmowbDI3amxmdEFXWSIsInNjb3BlIjpbInJlYWRfaXNzdWUiXSwiaWF0IjoxODAwMDAwMDAwLCJleHAiOjE4MDAwMDE4MDAsInByZXYiOiJCUVFLdVJpU3hnMXJDZzJFaEtQQ3l6bGI1WXFiQ183X2ZRWUVqTTdvV3pvIn0.cNwCW9rKObKw1J7_FulRUHVsWJ9PD7QSpNTK4wsaY6FFgRrNXwI3Dt1B8Fx4EVnoeAZj-Sc-sN3AuKgbyqJeDw",
+        "eyJhbGciOiJFZERTQSIsInR5cCI6ImFsLWRlbGVnYXRpb24rand0In0.eyJpc3MiOiJ3b3JrZXIiLCJzdWIiOiJvcmNoIiwiY25mIjoiZXh0WXF1YXJpSE1zc1BNN2JQMnhIaEdlSDN4OTFTYUxOeWpyOEtQVklfYyIsInNjb3BlIjpbInJlYWRfaXNzdWUiXSwiaWF0IjoxODAwMDAwMDAwLCJleHAiOjE4MDAwMDA5MDAsInByZXYiOiJEd2N5dVYwSmJRamxERFhZYkgxa1FuQXN6VFhhUXFTeG94YV9aWXFnNDR3In0.Lwud1yxvY3hJOfBYFd2qvmyWu0k5SmPCPN7jVhAQ84aTAw_xoxP3thSa3zC3Y76IlhaNS6ZVZFItAmA7H_AzBw"
+      ],
+      "proof": "eyJhbGciOiJFZERTQSIsInR5cCI6ImFsLXByb29mK2p3dCJ9.eyJpc3MiOiJvcmNoIiwiYXVkIjoiaXNzdWVzLXNlcnZlciIsInRvb2wiOiJyZWFkX2lzc3VlIiwiYXJncyI6Im84a09PM1JJMGoyZXJPdlE2X0ZjcmhBT0lmbXl4b2p6LWRJNDdjMG0xbjgiLCJjaGFpbiI6ImxVSzlEQjlzUDhzQ3N0QkJuYnkyUElzTXJjWkhoNzB4WkxuRWJiQmZQeWsiLCJub25jZSI6Im5vbmNlLTEiLCJpYXQiOjE4MDAwMDAwMDAsImV4cCI6MTgwMDAwMDA2MH0.TidIPNYC6HHh1efOmzNZ4UP0fMwhN6CMJ-JKwZxr_BLV0H4wjPBdSuqIswKrUCLtXg5acHub-alZdahuMTkxDA",
+      "tool": "read_issue",
+      "args": {
+        "id": 7
+      },
+      "expect": "broken_link"
+    }
+  ]
+}

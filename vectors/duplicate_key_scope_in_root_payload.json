@@ -1,0 +1,25 @@
+{
+  "id": "duplicate_key_scope_in_root_payload",
+  "added_in": "0.1.0",
+  "references": [],
+  "description": "The root payload contains \"scope\" twice. A parser that keeps the last one and one that keeps the first would disagree about what the user allowed, so it is refused.",
+  "trust_anchors": {
+    "user": "lRCim6c3naxKP0TqtCpAcSs1f-31N3K61PcUYVTwa5A"
+  },
+  "audience": "issues-server",
+  "now": 1800000000,
+  "calls": [
+    {
+      "chain": [
+        "eyJhbGciOiJFZERTQSIsInR5cCI6ImFsLWRlbGVnYXRpb24rand0In0.eyJpc3MiOiJ1c2VyIiwic3ViIjoib3JjaCIsImNuZiI6ImV4dFlxdWFyaUhNc3NQTTdiUDJ4SGhHZUgzeDkxU2FMTnlqcjhLUFZJX2MiLCJzY29wZSI6WyJyZWFkX2lzc3VlIl0sInNjb3BlIjpbInJlYWRfaXNzdWUiLCAicG9zdF9jb21tZW50Il0sImlhdCI6MTgwMDAwMDAwMCwiZXhwIjoxODAwMDAzNjAwfQ.HndGumy_JoQOfNvhUwOY5SkbZeuUHfaOohBTgErMeR82EiHRI2HM_-VRGbbwEtr0FDabXT_Ys_vZXHLM-ZmqCQ",
+        "eyJhbGciOiJFZERTQSIsInR5cCI6ImFsLWRlbGVnYXRpb24rand0In0.eyJpc3MiOiJvcmNoIiwic3ViIjoid29ya2VyIiwiY25mIjoiLUtGVF8tRlNhcjU0OTdRLUJRdW45b25jcFUxM3E4ZmowbDI3amxmdEFXWSIsInNjb3BlIjpbInJlYWRfaXNzdWUiXSwiaWF0IjoxODAwMDAwMDAwLCJleHAiOjE4MDAwMDE4MDAsInByZXYiOiItVldwTWVSUEFqZ0U3WnBta2gwQ2ludThGc3doamFxOXJLTEtnRzRZZVVrIn0.0WXLqYWmKXXeT5w_zrd56Xl2m590Xc8nhR-u1pIJLoqvFTAlRTRMPkyEBI-slB0Mu3NUKmseHZYSqjtlhb-SCg"
+      ],
+      "proof": "eyJhbGciOiJFZERTQSIsInR5cCI6ImFsLXByb29mK2p3dCJ9.eyJpc3MiOiJ3b3JrZXIiLCJhdWQiOiJpc3N1ZXMtc2VydmVyIiwidG9vbCI6InJlYWRfaXNzdWUiLCJhcmdzIjoibzhrT08zUkkwajJlck92UTZfRmNyaEFPSWZteXhvanotZEk0N2MwbTFuOCIsImNoYWluIjoieTdYRThtRk5pQjRtbEtEVHA4cXE4UklHSkJuTFZBdmFJaE01aEtIckw4QSIsIm5vbmNlIjoibm9uY2UtMSIsImlhdCI6MTgwMDAwMDAwMCwiZXhwIjoxODAwMDAwMDYwfQ._s2vEDSIh9Obabui7Dqrz7AomuWo8kRtAuuBaFyqCfwdosRAzc80dQOOfegM6CZCmxcvHuTXfORmrzRjcIe4CA",
+      "tool": "read_issue",
+      "args": {
+        "id": 7
+      },
+      "expect": "malformed"
+    }
+  ]
+}

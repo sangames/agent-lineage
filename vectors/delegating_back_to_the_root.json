@@ -1,0 +1,25 @@
+{
+  "id": "delegating_back_to_the_root",
+  "added_in": "0.1.0",
+  "references": [],
+  "description": "The chain is user -> orch -> user: the root appears again as a delegate.",
+  "trust_anchors": {
+    "user": "lRCim6c3naxKP0TqtCpAcSs1f-31N3K61PcUYVTwa5A"
+  },
+  "audience": "issues-server",
+  "now": 1800000000,
+  "calls": [
+    {
+      "chain": [
+        "eyJhbGciOiJFZERTQSIsInR5cCI6ImFsLWRlbGVnYXRpb24rand0In0.eyJpc3MiOiJ1c2VyIiwic3ViIjoib3JjaCIsImNuZiI6ImV4dFlxdWFyaUhNc3NQTTdiUDJ4SGhHZUgzeDkxU2FMTnlqcjhLUFZJX2MiLCJzY29wZSI6WyJwb3N0X2NvbW1lbnQiLCJyZWFkX2lzc3VlIl0sImlhdCI6MTgwMDAwMDAwMCwiZXhwIjoxODAwMDAzNjAwfQ.RNqWJYbqyr1-oAR9j_7tnlTFzsoCMdhhLLY3_oJ4vU-TIG3s2_T6dWc-IyQnAVkj1UqP61pcQqFDS6pPEktsBQ",
+        "eyJhbGciOiJFZERTQSIsInR5cCI6ImFsLWRlbGVnYXRpb24rand0In0.eyJpc3MiOiJvcmNoIiwic3ViIjoidXNlciIsImNuZiI6ImxSQ2ltNmMzbmF4S1AwVHF0Q3BBY1NzMWYtMzFOM0s2MVBjVVlWVHdhNUEiLCJzY29wZSI6WyJyZWFkX2lzc3VlIl0sImlhdCI6MTgwMDAwMDAwMCwiZXhwIjoxODAwMDAxODAwLCJwcmV2IjoiQlFRS3VSaVN4ZzFyQ2cyRWhLUEN5emxiNVlxYkNfN19mUVlFak03b1d6byJ9.k8KeXnng1kOnxrz1sn_9c7j-KBe1VxtZCJLWWqwZv_b7RS3WbjTbqghMjDibS2Ao61gboOSML-D3Kpn-1DZ4Bw"
+      ],
+      "proof": "eyJhbGciOiJFZERTQSIsInR5cCI6ImFsLXByb29mK2p3dCJ9.eyJpc3MiOiJ1c2VyIiwiYXVkIjoiaXNzdWVzLXNlcnZlciIsInRvb2wiOiJyZWFkX2lzc3VlIiwiYXJncyI6Im84a09PM1JJMGoyZXJPdlE2X0ZjcmhBT0lmbXl4b2p6LWRJNDdjMG0xbjgiLCJjaGFpbiI6IkVieUN4amxfQUJFSUdOR05pNUxrblZ1cmxZSXhISlpCYlpBWEtEcjhuX0UiLCJub25jZSI6Im5vbmNlLTEiLCJpYXQiOjE4MDAwMDAwMDAsImV4cCI6MTgwMDAwMDA2MH0.PStnvNTxWfAH2OU6d-2HxQkK0GrKQGr0Hp2KAucSWIcXkbtUsdQvoNbMOgu_9qEiuNZdgXvDLR7-L6uhjCx-CQ",
+      "tool": "read_issue",
+      "args": {
+        "id": 7
+      },
+      "expect": "broken_link"
+    }
+  ]
+}

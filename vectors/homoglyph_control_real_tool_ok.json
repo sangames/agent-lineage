@@ -1,0 +1,25 @@
+{
+  "id": "homoglyph_control_real_tool_ok",
+  "added_in": "0.1.0",
+  "references": [],
+  "description": "Control for the case above: the real ASCII name is granted by the same chain.",
+  "trust_anchors": {
+    "user": "lRCim6c3naxKP0TqtCpAcSs1f-31N3K61PcUYVTwa5A"
+  },
+  "audience": "issues-server",
+  "now": 1800000000,
+  "calls": [
+    {
+      "chain": [
+        "eyJhbGciOiJFZERTQSIsInR5cCI6ImFsLWRlbGVnYXRpb24rand0In0.eyJpc3MiOiJ1c2VyIiwic3ViIjoib3JjaCIsImNuZiI6ImV4dFlxdWFyaUhNc3NQTTdiUDJ4SGhHZUgzeDkxU2FMTnlqcjhLUFZJX2MiLCJzY29wZSI6WyJkZWxldGVfcmVwbyIsInJlYWRfaXNzdWUiXSwiaWF0IjoxODAwMDAwMDAwLCJleHAiOjE4MDAwMDM2MDB9.WhX_ss1b_eZL5dStKOQAjJ5C0O2Ntxoen8yI4f0rOYQdfMm-Nm1sTv4vSXuNhkhTvjKjHT-KqsohbLF5fwjuCQ",
+        "eyJhbGciOiJFZERTQSIsInR5cCI6ImFsLWRlbGVnYXRpb24rand0In0.eyJpc3MiOiJvcmNoIiwic3ViIjoid29ya2VyIiwiY25mIjoiLUtGVF8tRlNhcjU0OTdRLUJRdW45b25jcFUxM3E4ZmowbDI3amxmdEFXWSIsInNjb3BlIjpbImRlbGV0ZV9yZXBvIl0sImlhdCI6MTgwMDAwMDAwMCwiZXhwIjoxODAwMDAxODAwLCJwcmV2IjoicTU4Znh2eEg0cjA0c1pUOWxPVm50cFhpTnZ3YWM0NnhhQ2duckhEVkxSUSJ9.oWXlv8ERi7KilCdXog0HaJnxB4eHDc1NQovlIrjSPNdK9MFoXIi5B77i4ImGdQmFljWzHF1bZfWlpXSfn1CxCA"
+      ],
+      "proof": "eyJhbGciOiJFZERTQSIsInR5cCI6ImFsLXByb29mK2p3dCJ9.eyJpc3MiOiJ3b3JrZXIiLCJhdWQiOiJpc3N1ZXMtc2VydmVyIiwidG9vbCI6ImRlbGV0ZV9yZXBvIiwiYXJncyI6IjVLLVFPS18yV1hpcTBIbDBVS3RwRFNMMHhoM19tOW8tZEludlMtM1Y0UE0iLCJjaGFpbiI6IlR5cTY2T0pfWUZ5YWFCU1ZhQ3ZudnVjcUxKMjV4N3hjS2hoT3hBLTdjeUUiLCJub25jZSI6Im5vbmNlLTEiLCJpYXQiOjE4MDAwMDAwMDAsImV4cCI6MTgwMDAwMDA2MH0.IGtlTySPxnryfswmDN-81b2IkwIFpH45faHORfGcwQYu2SgErfwaNoaiF_fylQjwhfZvE_pGNNxxMY0wnvP3CA",
+      "tool": "delete_repo",
+      "args": {
+        "name": "prod"
+      },
+      "expect": "ok"
+    }
+  ]
+}

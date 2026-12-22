@@ -1,0 +1,28 @@
+{
+  "id": "scope_entry_sql_injection",
+  "added_in": "0.2.0",
+  "references": [
+    "https://modelcontextprotocol.io/specification/2026-07-28/server/tools",
+    "SEP-986, \"Specify Format for Tool Names\" (MCP SEP process, historical, Final)"
+  ],
+  "description": "A scope entry containing SQL injection text.",
+  "trust_anchors": {
+    "user": "lRCim6c3naxKP0TqtCpAcSs1f-31N3K61PcUYVTwa5A"
+  },
+  "audience": "issues-server",
+  "now": 1800000000,
+  "calls": [
+    {
+      "chain": [
+        "eyJhbGciOiJFZERTQSIsInR5cCI6ImFsLWRlbGVnYXRpb24rand0In0.eyJpc3MiOiJ1c2VyIiwic3ViIjoib3JjaCIsImNuZiI6ImV4dFlxdWFyaUhNc3NQTTdiUDJ4SGhHZUgzeDkxU2FMTnlqcjhLUFZJX2MiLCJzY29wZSI6WyJyZWFkX2lzc3VlJzsgRFJPUCBUQUJMRS0tIl0sImlhdCI6MTgwMDAwMDAwMCwiZXhwIjoxODAwMDAzNjAwfQ.fvLkEDbxGqBT4SFOelOoRa6-PKG8KMkbko4o4u7dkT9WjabouM_I9L5mOIRKnlZ9h28LR_AOP2bkMD3abrOmBg",
+        "eyJhbGciOiJFZERTQSIsInR5cCI6ImFsLWRlbGVnYXRpb24rand0In0.eyJpc3MiOiJvcmNoIiwic3ViIjoid29ya2VyIiwiY25mIjoiLUtGVF8tRlNhcjU0OTdRLUJRdW45b25jcFUxM3E4ZmowbDI3amxmdEFXWSIsInNjb3BlIjpbInJlYWRfaXNzdWUnOyBEUk9QIFRBQkxFLS0iXSwiaWF0IjoxODAwMDAwMDAwLCJleHAiOjE4MDAwMDE4MDAsInByZXYiOiJNVWd5U3ZHTmV6MnBXOFZQVUxqa000V1owaEhYV3NRVS1Eelg3SkRLYW1nIn0.lI8sGgf2ZdJJH98Ue5lupZJnmI4dqTeRxnBWreUiXVluRHm4PMP8CZq3MwsQzR9AuENK1vL0eIO-YN3JXPUuBA"
+      ],
+      "proof": "eyJhbGciOiJFZERTQSIsInR5cCI6ImFsLXByb29mK2p3dCJ9.eyJpc3MiOiJ3b3JrZXIiLCJhdWQiOiJpc3N1ZXMtc2VydmVyIiwidG9vbCI6InJlYWRfaXNzdWUiLCJhcmdzIjoibzhrT08zUkkwajJlck92UTZfRmNyaEFPSWZteXhvanotZEk0N2MwbTFuOCIsImNoYWluIjoiQko3TXRhZTdsZlZ1UXdkNlFVTjVZcXFaSUozbDRqSHdhd0lSNE01WWkxdyIsIm5vbmNlIjoibm9uY2UtMSIsImlhdCI6MTgwMDAwMDAwMCwiZXhwIjoxODAwMDAwMDYwfQ.CXKH9-EYZ_C0GTtTU37rL9rAXentEBDJ5eIcpRsL9Aag20LfMcipwVBljTz575MBKwj3eoQdDEwbHlfLDAGtCw",
+      "tool": "read_issue",
+      "args": {
+        "id": 7
+      },
+      "expect": "malformed"
+    }
+  ]
+}

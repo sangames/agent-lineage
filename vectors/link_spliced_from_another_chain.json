@@ -1,0 +1,26 @@
+{
+  "id": "link_spliced_from_another_chain",
+  "added_in": "0.1.0",
+  "references": [],
+  "description": "Link 1 was issued under a different root link; its prev hash points elsewhere.",
+  "trust_anchors": {
+    "user": "lRCim6c3naxKP0TqtCpAcSs1f-31N3K61PcUYVTwa5A"
+  },
+  "audience": "issues-server",
+  "now": 1800000000,
+  "calls": [
+    {
+      "chain": [
+        "eyJhbGciOiJFZERTQSIsInR5cCI6ImFsLWRlbGVnYXRpb24rand0In0.eyJpc3MiOiJ1c2VyIiwic3ViIjoib3JjaCIsImNuZiI6ImV4dFlxdWFyaUhNc3NQTTdiUDJ4SGhHZUgzeDkxU2FMTnlqcjhLUFZJX2MiLCJzY29wZSI6WyJwb3N0X2NvbW1lbnQiLCJyZWFkX2lzc3VlIl0sImlhdCI6MTgwMDAwMDAwMCwiZXhwIjoxODAwMDAzNjAwfQ.RNqWJYbqyr1-oAR9j_7tnlTFzsoCMdhhLLY3_oJ4vU-TIG3s2_T6dWc-IyQnAVkj1UqP61pcQqFDS6pPEktsBQ",
+        "eyJhbGciOiJFZERTQSIsInR5cCI6ImFsLWRlbGVnYXRpb24rand0In0.eyJpc3MiOiJvcmNoIiwic3ViIjoid29ya2VyIiwiY25mIjoiLUtGVF8tRlNhcjU0OTdRLUJRdW45b25jcFUxM3E4ZmowbDI3amxmdEFXWSIsInNjb3BlIjpbInJlYWRfaXNzdWUiXSwiaWF0IjoxODAwMDAwMDAwLCJleHAiOjE4MDAwMDE4MDAsInByZXYiOiJ0c0MwenFKeng0ZlR0bTV1U2lobEh3a1JvMWJ6V2I1SGo3NEVKUUNHWWhFIn0.fLRIWJcmXvIWH9BnQRv8ITUyHKw__D7GN9OCk97ohV99kp_vBZQFgeuKdm7yEIC5r5Qvc8SJ2xL2Wbnqkdz7CQ",
+        "eyJhbGciOiJFZERTQSIsInR5cCI6ImFsLWRlbGVnYXRpb24rand0In0.eyJpc3MiOiJ3b3JrZXIiLCJzdWIiOiJoZWxwZXIiLCJjbmYiOiJhSTQ5SkhvYjJla2xTcWNKRzd5ckhyVzZoalFpZDZ5d25IYTJpS3lSTHAwIiwic2NvcGUiOlsicmVhZF9pc3N1ZSJdLCJpYXQiOjE4MDAwMDAwMDAsImV4cCI6MTgwMDAwMDkwMCwicHJldiI6IkR3Y3l1VjBKYlFqbEREWFliSDFrUW5Bc3pUWGFRcVN4b3hhX1pZcWc0NHcifQ.oc9vGvskgsfGnLDfnNvVCNk3bDxOfle5rQzlurh--2rAhKQJ-IksMb_ZEBp64U7F97WuMZhpWrxL2IJMs1P0AQ"
+      ],
+      "proof": "eyJhbGciOiJFZERTQSIsInR5cCI6ImFsLXByb29mK2p3dCJ9.eyJpc3MiOiJoZWxwZXIiLCJhdWQiOiJpc3N1ZXMtc2VydmVyIiwidG9vbCI6InJlYWRfaXNzdWUiLCJhcmdzIjoibzhrT08zUkkwajJlck92UTZfRmNyaEFPSWZteXhvanotZEk0N2MwbTFuOCIsImNoYWluIjoidlhMNFJERnl5Y1h5SmhTenB1c1dKWG42UWxsU0Z0TU5COWhwaUpSTFFnUSIsIm5vbmNlIjoibm9uY2UtMSIsImlhdCI6MTgwMDAwMDAwMCwiZXhwIjoxODAwMDAwMDYwfQ.MHt4dOdnqJzFMhw_WGbPlGGwNj3alc8r1y4qVv-7nMwde_shrH30SA6lDcHFEF4uJvw-qGDJUSr3AHORrwSnBw",
+      "tool": "read_issue",
+      "args": {
+        "id": 7
+      },
+      "expect": "broken_link"
+    }
+  ]
+}

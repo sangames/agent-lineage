@@ -1,0 +1,31 @@
+{
+  "id": "anchor_live_key_root_signed_by_stranger",
+  "added_in": "0.1.0",
+  "references": [],
+  "description": "The anchor has a live key but the root was signed by someone else.",
+  "trust_anchors": {
+    "user": {
+      "keys": [
+        {
+          "key": "lRCim6c3naxKP0TqtCpAcSs1f-31N3K61PcUYVTwa5A"
+        }
+      ]
+    }
+  },
+  "audience": "issues-server",
+  "now": 1800000000,
+  "calls": [
+    {
+      "chain": [
+        "eyJhbGciOiJFZERTQSIsInR5cCI6ImFsLWRlbGVnYXRpb24rand0In0.eyJpc3MiOiJ1c2VyIiwic3ViIjoib3JjaCIsImNuZiI6ImV4dFlxdWFyaUhNc3NQTTdiUDJ4SGhHZUgzeDkxU2FMTnlqcjhLUFZJX2MiLCJzY29wZSI6WyJwb3N0X2NvbW1lbnQiLCJyZWFkX2lzc3VlIl0sImlhdCI6MTgwMDAwMDAwMCwiZXhwIjoxODAwMDAzNjAwfQ.eQsC3lZTh8TZHJd4pT06dZMmFFSL0iiaUBZozUhBFQ_hSVQomqSt6DIdcGcvjSTGN_SeOVsXhoczZrJmoBrWDA",
+        "eyJhbGciOiJFZERTQSIsInR5cCI6ImFsLWRlbGVnYXRpb24rand0In0.eyJpc3MiOiJvcmNoIiwic3ViIjoid29ya2VyIiwiY25mIjoiLUtGVF8tRlNhcjU0OTdRLUJRdW45b25jcFUxM3E4ZmowbDI3amxmdEFXWSIsInNjb3BlIjpbInJlYWRfaXNzdWUiXSwiaWF0IjoxODAwMDAwMDAwLCJleHAiOjE4MDAwMDE4MDAsInByZXYiOiJ4REVBZkhNMFJPeFpzTTRtZTN5MjBiRjhMRjlBWmhhb3RQSjIzZ1BjUEc0In0.JYLHtTijvXDDP4uRUReemAW7DLNsTDw9-bksFWG7W9_RD7vA9JiRTyLx5wL4DzXY23d2QMFSBV-yhezikyB7BA"
+      ],
+      "proof": "eyJhbGciOiJFZERTQSIsInR5cCI6ImFsLXByb29mK2p3dCJ9.eyJpc3MiOiJ3b3JrZXIiLCJhdWQiOiJpc3N1ZXMtc2VydmVyIiwidG9vbCI6InJlYWRfaXNzdWUiLCJhcmdzIjoibzhrT08zUkkwajJlck92UTZfRmNyaEFPSWZteXhvanotZEk0N2MwbTFuOCIsImNoYWluIjoiR1owcXQwM01randXa1F5bEJRVGFsY3lzMmt4blV3UGo4VUVhZEctREtYNCIsIm5vbmNlIjoibm9uY2UtMSIsImlhdCI6MTgwMDAwMDAwMCwiZXhwIjoxODAwMDAwMDYwfQ.tQiriY8ymUAch6FZhqqSkBnKFo4QN3ykYxNOyFDSiqG5PyAhLAx0u1OLddZfMGRchSEaZF8wtCLm6tILv3NRBw",
+      "tool": "read_issue",
+      "args": {
+        "id": 7
+      },
+      "expect": "bad_signature"
+    }
+  ]
+}

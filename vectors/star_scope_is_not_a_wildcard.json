@@ -1,0 +1,28 @@
+{
+  "id": "star_scope_is_not_a_wildcard",
+  "added_in": "0.1.0",
+  "references": [
+    "https://modelcontextprotocol.io/specification/2026-07-28/server/tools",
+    "SEP-986, \"Specify Format for Tool Names\" (MCP SEP process, historical, Final)"
+  ],
+  "description": "Scope [\"*\"] would grant a tool literally named *, not every tool -- but \"*\" is not a valid tool-id character at all (see vectors/README.md), so the identifier grammar refuses it outright before scope matching ever runs.",
+  "trust_anchors": {
+    "user": "lRCim6c3naxKP0TqtCpAcSs1f-31N3K61PcUYVTwa5A"
+  },
+  "audience": "issues-server",
+  "now": 1800000000,
+  "calls": [
+    {
+      "chain": [
+        "eyJhbGciOiJFZERTQSIsInR5cCI6ImFsLWRlbGVnYXRpb24rand0In0.eyJpc3MiOiJ1c2VyIiwic3ViIjoib3JjaCIsImNuZiI6ImV4dFlxdWFyaUhNc3NQTTdiUDJ4SGhHZUgzeDkxU2FMTnlqcjhLUFZJX2MiLCJzY29wZSI6WyIqIl0sImlhdCI6MTgwMDAwMDAwMCwiZXhwIjoxODAwMDAzNjAwfQ.ewe022GJ5HXIh-JEEx7d0rS-XhjywhXrxw50l0AUYVR1vphIXqiNm8MLUxrxqckswJwA5pdIbytg1tMB7XvPAA",
+        "eyJhbGciOiJFZERTQSIsInR5cCI6ImFsLWRlbGVnYXRpb24rand0In0.eyJpc3MiOiJvcmNoIiwic3ViIjoid29ya2VyIiwiY25mIjoiLUtGVF8tRlNhcjU0OTdRLUJRdW45b25jcFUxM3E4ZmowbDI3amxmdEFXWSIsInNjb3BlIjpbIioiXSwiaWF0IjoxODAwMDAwMDAwLCJleHAiOjE4MDAwMDE4MDAsInByZXYiOiJyLXFNNWJFcXA2TG5GdDBmQUZVd3pWWmVuV0ZQOTdXalRhX2JxOUR5d1VzIn0.PkpE7wtNosUftR1x-2P39jn83704s2O4ks4jB8fMjqAo7K8gVnFo5xmYnIwcwpz5d8vBlk4V5I__thg6VJjBCA"
+      ],
+      "proof": "eyJhbGciOiJFZERTQSIsInR5cCI6ImFsLXByb29mK2p3dCJ9.eyJpc3MiOiJ3b3JrZXIiLCJhdWQiOiJpc3N1ZXMtc2VydmVyIiwidG9vbCI6InJlYWRfaXNzdWUiLCJhcmdzIjoibzhrT08zUkkwajJlck92UTZfRmNyaEFPSWZteXhvanotZEk0N2MwbTFuOCIsImNoYWluIjoiOVZsdnBmVkFGZzFWNldKU21GSjZCNmZQVlJzQ3hqWDRlNVVydVNhbjc1OCIsIm5vbmNlIjoibm9uY2UtMSIsImlhdCI6MTgwMDAwMDAwMCwiZXhwIjoxODAwMDAwMDYwfQ.ZbpBa_We-1N4Cb95Jh2JUfOXEjB4gAEJkaarfdmzyJerrrQT5T68iUaF6sDGGQMzy3bUTD5piDa8ADUYbXTXAw",
+      "tool": "read_issue",
+      "args": {
+        "id": 7
+      },
+      "expect": "malformed"
+    }
+  ]
+}

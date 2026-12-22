@@ -1,0 +1,24 @@
+{
+  "id": "alg_none_rejected",
+  "added_in": "0.1.0",
+  "references": [],
+  "description": "Root link uses alg none (no signature): must be refused.",
+  "trust_anchors": {
+    "user": "lRCim6c3naxKP0TqtCpAcSs1f-31N3K61PcUYVTwa5A"
+  },
+  "audience": "issues-server",
+  "now": 1800000000,
+  "calls": [
+    {
+      "chain": [
+        "eyJhbGciOiJub25lIiwidHlwIjoiYWwtZGVsZWdhdGlvbitqd3QifQ.eyJpc3MiOiJ1c2VyIiwic3ViIjoib3JjaCIsImNuZiI6IngiLCJzY29wZSI6WyJyZWFkX2lzc3VlIl0sImlhdCI6MTgwMDAwMDAwMCwiZXhwIjoxODAwMDAwMDk5fQ."
+      ],
+      "proof": "eyJhbGciOiJFZERTQSIsInR5cCI6ImFsLXByb29mK2p3dCJ9.eyJpc3MiOiJ3b3JrZXIiLCJhdWQiOiJpc3N1ZXMtc2VydmVyIiwidG9vbCI6InJlYWRfaXNzdWUiLCJhcmdzIjoibzhrT08zUkkwajJlck92UTZfRmNyaEFPSWZteXhvanotZEk0N2MwbTFuOCIsImNoYWluIjoiRHdjeXVWMEpiUWpsRERYWWJIMWtRbkFzelRYYVFxU3hveGFfWllxZzQ0dyIsIm5vbmNlIjoibm9uY2UtMSIsImlhdCI6MTgwMDAwMDAwMCwiZXhwIjoxODAwMDAwMDYwfQ.fSz0i3w-nLmVcnThu_ThbsEZmig7eRmqWHSiLpR9lY-H_aYdaUk_sxHpZvgX_LGtvobhZPDyTfcLvbcW9cqkAA",
+      "tool": "read_issue",
+      "args": {
+        "id": 7
+      },
+      "expect": "malformed"
+    }
+  ]
+}

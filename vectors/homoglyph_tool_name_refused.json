@@ -1,0 +1,28 @@
+{
+  "id": "homoglyph_tool_name_refused",
+  "added_in": "0.1.0",
+  "references": [
+    "https://modelcontextprotocol.io/specification/2026-07-28/server/tools",
+    "SEP-986, \"Specify Format for Tool Names\" (MCP SEP process, historical, Final)"
+  ],
+  "description": "The tool name looks like delete_repo but its 'e' is Cyrillic (U+0435). The identifier grammar is ASCII-only, so this is refused before scope matching even runs -- which also means no look-alike tool claim can ever reach (and be compared against) the real scope.",
+  "trust_anchors": {
+    "user": "lRCim6c3naxKP0TqtCpAcSs1f-31N3K61PcUYVTwa5A"
+  },
+  "audience": "issues-server",
+  "now": 1800000000,
+  "calls": [
+    {
+      "chain": [
+        "eyJhbGciOiJFZERTQSIsInR5cCI6ImFsLWRlbGVnYXRpb24rand0In0.eyJpc3MiOiJ1c2VyIiwic3ViIjoib3JjaCIsImNuZiI6ImV4dFlxdWFyaUhNc3NQTTdiUDJ4SGhHZUgzeDkxU2FMTnlqcjhLUFZJX2MiLCJzY29wZSI6WyJkZWxldGVfcmVwbyIsInJlYWRfaXNzdWUiXSwiaWF0IjoxODAwMDAwMDAwLCJleHAiOjE4MDAwMDM2MDB9.WhX_ss1b_eZL5dStKOQAjJ5C0O2Ntxoen8yI4f0rOYQdfMm-Nm1sTv4vSXuNhkhTvjKjHT-KqsohbLF5fwjuCQ",
+        "eyJhbGciOiJFZERTQSIsInR5cCI6ImFsLWRlbGVnYXRpb24rand0In0.eyJpc3MiOiJvcmNoIiwic3ViIjoid29ya2VyIiwiY25mIjoiLUtGVF8tRlNhcjU0OTdRLUJRdW45b25jcFUxM3E4ZmowbDI3amxmdEFXWSIsInNjb3BlIjpbImRlbGV0ZV9yZXBvIl0sImlhdCI6MTgwMDAwMDAwMCwiZXhwIjoxODAwMDAxODAwLCJwcmV2IjoicTU4Znh2eEg0cjA0c1pUOWxPVm50cFhpTnZ3YWM0NnhhQ2duckhEVkxSUSJ9.oWXlv8ERi7KilCdXog0HaJnxB4eHDc1NQovlIrjSPNdK9MFoXIi5B77i4ImGdQmFljWzHF1bZfWlpXSfn1CxCA"
+      ],
+      "proof": "eyJhbGciOiJFZERTQSIsInR5cCI6ImFsLXByb29mK2p3dCJ9.eyJpc3MiOiJ3b3JrZXIiLCJhdWQiOiJpc3N1ZXMtc2VydmVyIiwidG9vbCI6ImRcdTA0MzVsZXRlX3JlcG8iLCJhcmdzIjoiNUstUU9LXzJXWGlxMEhsMFVLdHBEU0wweGgzX205by1kSW52Uy0zVjRQTSIsImNoYWluIjoiVHlxNjZPSl9ZRnlhYUJTVmFDdm52dWNxTEoyNXg3eGNLaGhPeEEtN2N5RSIsIm5vbmNlIjoibm9uY2UtMSIsImlhdCI6MTgwMDAwMDAwMCwiZXhwIjoxODAwMDAwMDYwfQ.pd2TCKPSNyPm2_W9VOQ-WOdAqBfszdqocXfoI7G7Kv2FFyx_ce_g5g4edzLtcGZWF6uDaLcAPJ-LvzmTtoHgCA",
+      "tool": "d\u0435lete_repo",
+      "args": {
+        "name": "prod"
+      },
+      "expect": "malformed"
+    }
+  ]
+}

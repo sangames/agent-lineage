@@ -1,0 +1,26 @@
+{
+  "id": "max_depth_claim_exceeded",
+  "added_in": "0.1.0",
+  "references": [],
+  "description": "The root says max_depth 2 but the chain has 3 links.",
+  "trust_anchors": {
+    "user": "lRCim6c3naxKP0TqtCpAcSs1f-31N3K61PcUYVTwa5A"
+  },
+  "audience": "issues-server",
+  "now": 1800000000,
+  "calls": [
+    {
+      "chain": [
+        "eyJhbGciOiJFZERTQSIsInR5cCI6ImFsLWRlbGVnYXRpb24rand0In0.eyJpc3MiOiJ1c2VyIiwic3ViIjoib3JjaCIsImNuZiI6ImV4dFlxdWFyaUhNc3NQTTdiUDJ4SGhHZUgzeDkxU2FMTnlqcjhLUFZJX2MiLCJzY29wZSI6WyJwb3N0X2NvbW1lbnQiLCJyZWFkX2lzc3VlIl0sImlhdCI6MTgwMDAwMDAwMCwiZXhwIjoxODAwMDAzNjAwLCJtYXhfZGVwdGgiOjJ9.Mh-9IhJX32KL6JrDnLuUhpYHYy8GkKiEZrx0da6oxchpoNBTPbIgA6OC-DGKc5_yPBa6ARx4_XA_Umc9dgmgDw",
+        "eyJhbGciOiJFZERTQSIsInR5cCI6ImFsLWRlbGVnYXRpb24rand0In0.eyJpc3MiOiJvcmNoIiwic3ViIjoid29ya2VyIiwiY25mIjoiLUtGVF8tRlNhcjU0OTdRLUJRdW45b25jcFUxM3E4ZmowbDI3amxmdEFXWSIsInNjb3BlIjpbInJlYWRfaXNzdWUiXSwiaWF0IjoxODAwMDAwMDAwLCJleHAiOjE4MDAwMDE4MDAsInByZXYiOiItQzZzVjVyMnFfZVBlVW1YSzZlekZHa3lHVElnTGlqYnVOSV9UcWxYZWc0IiwibWF4X2RlcHRoIjoyfQ.fH4MHJO99U3bL5vijfJ1MAaw-97BHMKb05yzVH2MHh2Y06zs1fj7XgVWhq4YBv07JkDG-6gQ5N-mST0qU3O4AQ",
+        "eyJhbGciOiJFZERTQSIsInR5cCI6ImFsLWRlbGVnYXRpb24rand0In0.eyJpc3MiOiJ3b3JrZXIiLCJzdWIiOiJoZWxwZXIiLCJjbmYiOiJhSTQ5SkhvYjJla2xTcWNKRzd5ckhyVzZoalFpZDZ5d25IYTJpS3lSTHAwIiwic2NvcGUiOlsicmVhZF9pc3N1ZSJdLCJpYXQiOjE4MDAwMDAwMDAsImV4cCI6MTgwMDAwMDkwMCwicHJldiI6IlVaemJXb2RlNmdTT2FjYS1oSVRTam9IbGZrRThvY05BcllraUVJZEEyRHMiLCJtYXhfZGVwdGgiOjJ9.McX7pZDHQKCOqzfECkdWQbxN15FxX9s8yzD4X0XN7M3_z47P2LwedLaYBQOHc4CjR-lAydtRIajl_4Z5nUT5BA"
+      ],
+      "proof": "eyJhbGciOiJFZERTQSIsInR5cCI6ImFsLXByb29mK2p3dCJ9.eyJpc3MiOiJoZWxwZXIiLCJhdWQiOiJpc3N1ZXMtc2VydmVyIiwidG9vbCI6InJlYWRfaXNzdWUiLCJhcmdzIjoibzhrT08zUkkwajJlck92UTZfRmNyaEFPSWZteXhvanotZEk0N2MwbTFuOCIsImNoYWluIjoib21MTXFRN284NTBzRGRLUnF1Y3MydjdkRkhZeEo2aEJIa1ZMUldOUndNOCIsIm5vbmNlIjoibm9uY2UtMSIsImlhdCI6MTgwMDAwMDAwMCwiZXhwIjoxODAwMDAwMDYwfQ.R9eXZm2ipw-5D-0CObQtu2l8-TZGJc2Juc6NRqRcFXi5QpNnpKli13kLoomecbo1qZLWXvkMDnTRdMKL4EmOBg",
+      "tool": "read_issue",
+      "args": {
+        "id": 7
+      },
+      "expect": "depth_exceeded"
+    }
+  ]
+}

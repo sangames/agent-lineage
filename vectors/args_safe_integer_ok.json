@@ -1,0 +1,28 @@
+{
+  "id": "args_safe_integer_ok",
+  "added_in": "0.2.0",
+  "references": [
+    "https://www.rfc-editor.org/rfc/rfc8785",
+    "https://www.rfc-editor.org/rfc/rfc7493"
+  ],
+  "description": "args holds 2**53 - 1, exactly at the edge of I-JSON's safe range.",
+  "trust_anchors": {
+    "user": "lRCim6c3naxKP0TqtCpAcSs1f-31N3K61PcUYVTwa5A"
+  },
+  "audience": "issues-server",
+  "now": 1800000000,
+  "calls": [
+    {
+      "chain": [
+        "eyJhbGciOiJFZERTQSIsInR5cCI6ImFsLWRlbGVnYXRpb24rand0In0.eyJpc3MiOiJ1c2VyIiwic3ViIjoib3JjaCIsImNuZiI6ImV4dFlxdWFyaUhNc3NQTTdiUDJ4SGhHZUgzeDkxU2FMTnlqcjhLUFZJX2MiLCJzY29wZSI6WyJwb3N0X2NvbW1lbnQiLCJyZWFkX2lzc3VlIl0sImlhdCI6MTgwMDAwMDAwMCwiZXhwIjoxODAwMDAzNjAwfQ.RNqWJYbqyr1-oAR9j_7tnlTFzsoCMdhhLLY3_oJ4vU-TIG3s2_T6dWc-IyQnAVkj1UqP61pcQqFDS6pPEktsBQ",
+        "eyJhbGciOiJFZERTQSIsInR5cCI6ImFsLWRlbGVnYXRpb24rand0In0.eyJpc3MiOiJvcmNoIiwic3ViIjoid29ya2VyIiwiY25mIjoiLUtGVF8tRlNhcjU0OTdRLUJRdW45b25jcFUxM3E4ZmowbDI3amxmdEFXWSIsInNjb3BlIjpbInJlYWRfaXNzdWUiXSwiaWF0IjoxODAwMDAwMDAwLCJleHAiOjE4MDAwMDE4MDAsInByZXYiOiJCUVFLdVJpU3hnMXJDZzJFaEtQQ3l6bGI1WXFiQ183X2ZRWUVqTTdvV3pvIn0.cNwCW9rKObKw1J7_FulRUHVsWJ9PD7QSpNTK4wsaY6FFgRrNXwI3Dt1B8Fx4EVnoeAZj-Sc-sN3AuKgbyqJeDw"
+      ],
+      "proof": "eyJhbGciOiJFZERTQSIsInR5cCI6ImFsLXByb29mK2p3dCJ9.eyJpc3MiOiJ3b3JrZXIiLCJhdWQiOiJpc3N1ZXMtc2VydmVyIiwidG9vbCI6InJlYWRfaXNzdWUiLCJhcmdzIjoiNGRwSXhxWUlud2JzdE9DaUpaNWxqamVHc2tJUFVyck0zNUtleGtZTmUwRSIsImNoYWluIjoiRHdjeXVWMEpiUWpsRERYWWJIMWtRbkFzelRYYVFxU3hveGFfWllxZzQ0dyIsIm5vbmNlIjoibm9uY2UtMSIsImlhdCI6MTgwMDAwMDAwMCwiZXhwIjoxODAwMDAwMDYwfQ.2hk0Jlfnait8pEOEbUCsbTTDbbTCRK4GVNBaUWXaFR2ZEh6fVrUyD-PMiz3TsDUrd5Uuz5Vpv1nlu9cdfWDpCA",
+      "tool": "read_issue",
+      "args": {
+        "n": 9007199254740991
+      },
+      "expect": "ok"
+    }
+  ]
+}

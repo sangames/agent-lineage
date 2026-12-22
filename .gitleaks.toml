@@ -1,0 +1,32 @@
+# Allowlist for vectors/*.json, the project's 137 language-neutral attack vectors.
+#
+# - "jwt" is allowlisted by PATH: every vector intentionally carries signed test JWTs (that is
+#   the whole point of the format), each one's text is unique, and a flat secret does not have
+#   a JWT's three-dot-segment shape -- so a path-only allowlist here does not hide one.
+# - "generic-api-key" is allowlisted by VALUE, not by path or rule: only the exact known-safe
+#   Ed25519 test public keys below are exempted. A path-based allowlist for this rule was
+#   proven, by hand, to also hide a genuine secret of that same shape anywhere under
+#   vectors/ -- see tests/test_gitleaks_generic_api_key_allowlist.py, which keeps this list in
+#   sync with the real keys in vectors/*.json and fails if it ever drifts.
+#
+# Both rely on tests/test_no_private_key_material_in_vectors.py: it fails the build if any
+# vector ever contains a PEM private-key block, a JWK "d" field, or a known test private seed.
+# That is what makes it safe for vectors/ to hold tokens and public keys at all.
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "jwt"
+[[rules.allowlists]]
+description = "vectors/*.json's own signed test JWTs -- public by construction, guarded by tests/test_no_private_key_material_in_vectors.py."
+paths = ['''^vectors/.*\.json$''']
+
+[[rules]]
+id = "generic-api-key"
+[[rules.allowlists]]
+description = "Exactly the known-safe Ed25519 test public keys used as trust-anchor 'key' values in vectors/*.json -- kept in sync by tests/test_gitleaks_generic_api_key_allowlist.py. Nothing else in vectors/ is exempted from this rule."
+regexes = [
+  '''lRCim6c3naxKP0TqtCpAcSs1f-31N3K61PcUYVTwa5A''',
+  '''9zgkldwAt0LI2W6udGJUm9d_G4U5PRucPgG85LRm5-4''',
+]

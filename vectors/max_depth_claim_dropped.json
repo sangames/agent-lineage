@@ -1,0 +1,25 @@
+{
+  "id": "max_depth_claim_dropped",
+  "added_in": "0.1.0",
+  "references": [],
+  "description": "Link 1 leaves max_depth out (unlimited) although its parent set one: a limit was widened.",
+  "trust_anchors": {
+    "user": "lRCim6c3naxKP0TqtCpAcSs1f-31N3K61PcUYVTwa5A"
+  },
+  "audience": "issues-server",
+  "now": 1800000000,
+  "calls": [
+    {
+      "chain": [
+        "eyJhbGciOiJFZERTQSIsInR5cCI6ImFsLWRlbGVnYXRpb24rand0In0.eyJpc3MiOiJ1c2VyIiwic3ViIjoib3JjaCIsImNuZiI6ImV4dFlxdWFyaUhNc3NQTTdiUDJ4SGhHZUgzeDkxU2FMTnlqcjhLUFZJX2MiLCJzY29wZSI6WyJwb3N0X2NvbW1lbnQiLCJyZWFkX2lzc3VlIl0sImlhdCI6MTgwMDAwMDAwMCwiZXhwIjoxODAwMDAzNjAwLCJtYXhfZGVwdGgiOjJ9.Mh-9IhJX32KL6JrDnLuUhpYHYy8GkKiEZrx0da6oxchpoNBTPbIgA6OC-DGKc5_yPBa6ARx4_XA_Umc9dgmgDw",
+        "eyJhbGciOiJFZERTQSIsInR5cCI6ImFsLWRlbGVnYXRpb24rand0In0.eyJpc3MiOiJvcmNoIiwic3ViIjoid29ya2VyIiwiY25mIjoiLUtGVF8tRlNhcjU0OTdRLUJRdW45b25jcFUxM3E4ZmowbDI3amxmdEFXWSIsInNjb3BlIjpbInJlYWRfaXNzdWUiXSwiaWF0IjoxODAwMDAwMDAwLCJleHAiOjE4MDAwMDE4MDAsInByZXYiOiItQzZzVjVyMnFfZVBlVW1YSzZlekZHa3lHVElnTGlqYnVOSV9UcWxYZWc0In0.w6L-0TPeXS5g-jmqA8tnKo2Xh1chZcKk02wBuKKKazVB6kI6pGFwW1ydqd17hceoxENMN5HIuVk7r1tKc4UgBg"
+      ],
+      "proof": "eyJhbGciOiJFZERTQSIsInR5cCI6ImFsLXByb29mK2p3dCJ9.eyJpc3MiOiJ3b3JrZXIiLCJhdWQiOiJpc3N1ZXMtc2VydmVyIiwidG9vbCI6InJlYWRfaXNzdWUiLCJhcmdzIjoibzhrT08zUkkwajJlck92UTZfRmNyaEFPSWZteXhvanotZEk0N2MwbTFuOCIsImNoYWluIjoiRVdCTkVFWUQ4YlFDc0RIcmNMQWdnUFRIQ1FtWkpVVUJaOEQ0ck15OHUxZyIsIm5vbmNlIjoibm9uY2UtMSIsImlhdCI6MTgwMDAwMDAwMCwiZXhwIjoxODAwMDAwMDYwfQ.I_0rix1OxWq1bekzPtre4BFhQVJxLOCIXJGpb-9IkUozUzuH6cwBo3ZQ291vPOpdu-x5diZH28-w1B0SRr-eAg",
+      "tool": "read_issue",
+      "args": {
+        "id": 7
+      },
+      "expect": "scope_widened"
+    }
+  ]
+}

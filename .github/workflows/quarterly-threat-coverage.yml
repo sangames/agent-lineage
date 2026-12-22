@@ -1,0 +1,52 @@
+name: Quarterly threat-coverage review
+
+# Opens an issue every quarter as a prompt to re-check this project's sources: has the MCP
+# tool-name spec changed again, are there new published Ed25519 test vectors, has a new class
+# of delegation-chain attack shown up elsewhere, etc. A human reads and closes it; this workflow
+# never edits code or vectors itself.
+
+on:
+  schedule:
+    - cron: "0 7 1 1,4,7,10 *"  # 07:00 UTC on the 1st of Jan, Apr, Jul, Oct
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  open-issue:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3  # v9.0.0
+        with:
+          script: |
+            const title = "Quarterly: review threat-coverage sources";
+            const { data: existing } = await github.rest.issues.listForRepo({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: "open",
+              labels: "threat-coverage-review",
+            });
+            if (existing.some(issue => issue.title === title)) {
+              console.log("An open review issue already exists; not opening another.");
+              return;
+            }
+            await github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title,
+              labels: ["threat-coverage-review"],
+              body: [
+                "Quarterly prompt to re-check the sources this project's threat coverage rests on:",
+                "",
+                "- Has the MCP tool-name spec (or SEP-986) changed since `src/agent_lineage/verify.py`'s grammar was written?",
+                "- Any new published Ed25519 test vectors (ed25519-speccheck or similar) not yet covered?",
+                "- Any new class of delegation-chain or agent-collusion attack described elsewhere (papers, writeups, other projects' issue trackers)?",
+                "- Any dependency (PyJWT, PyNaCl, rfc8785) change its own security guidance?",
+                "",
+                "If anything above needs a new vector or a rule change, open it as its own issue/PR; close this one once reviewed, even if nothing changed.",
+              ].join("\n"),
+            });

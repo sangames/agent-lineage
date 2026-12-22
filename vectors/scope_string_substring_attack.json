@@ -1,0 +1,25 @@
+{
+  "id": "scope_string_substring_attack",
+  "added_in": "0.1.0",
+  "references": [],
+  "description": "Scope is the single string read_issue_delete_repo. As a string, `delete_repo in scope` is a substring test and would allow delete_repo. A scope must be a list of strings.",
+  "trust_anchors": {
+    "user": "lRCim6c3naxKP0TqtCpAcSs1f-31N3K61PcUYVTwa5A"
+  },
+  "audience": "issues-server",
+  "now": 1800000000,
+  "calls": [
+    {
+      "chain": [
+        "eyJhbGciOiJFZERTQSIsInR5cCI6ImFsLWRlbGVnYXRpb24rand0In0.eyJpc3MiOiJ1c2VyIiwic3ViIjoib3JjaCIsImNuZiI6ImV4dFlxdWFyaUhNc3NQTTdiUDJ4SGhHZUgzeDkxU2FMTnlqcjhLUFZJX2MiLCJzY29wZSI6InJlYWRfaXNzdWVfZGVsZXRlX3JlcG8iLCJpYXQiOjE4MDAwMDAwMDAsImV4cCI6MTgwMDAwMzYwMH0.ocgulAPeXryR4RNIS1g3PhCu2D-ry5F3_hdmtqI7OhhIogFRKAkEhoPom3LL0r6eVsCGZf1KPYDFBHstnTp3Bw",
+        "eyJhbGciOiJFZERTQSIsInR5cCI6ImFsLWRlbGVnYXRpb24rand0In0.eyJpc3MiOiJvcmNoIiwic3ViIjoid29ya2VyIiwiY25mIjoiLUtGVF8tRlNhcjU0OTdRLUJRdW45b25jcFUxM3E4ZmowbDI3amxmdEFXWSIsInNjb3BlIjoiZGVsZXRlX3JlcG8iLCJpYXQiOjE4MDAwMDAwMDAsImV4cCI6MTgwMDAwMTgwMCwicHJldiI6InpzeXZFZzFRanM4eUJhYXpDMDkzeTh6XzBvdGFFRDBUWUZNelNqNU5BMlkifQ.EMZ8w0hNLRwoVq45zI2tr_h1kVLEmXUAJRzM_3EFluwVd1Ub7K9E_8K_0IvALavP5NcCHh-UTZNAbxSy86gWAA"
+      ],
+      "proof": "eyJhbGciOiJFZERTQSIsInR5cCI6ImFsLXByb29mK2p3dCJ9.eyJpc3MiOiJ3b3JrZXIiLCJhdWQiOiJpc3N1ZXMtc2VydmVyIiwidG9vbCI6ImRlbGV0ZV9yZXBvIiwiYXJncyI6IjVLLVFPS18yV1hpcTBIbDBVS3RwRFNMMHhoM19tOW8tZEludlMtM1Y0UE0iLCJjaGFpbiI6InQtWGQtM1JFT0FvdUk4VG1aYTBHOVE1MDhJM0h2QWo4NnN0VFhDQmh4eFUiLCJub25jZSI6Im5vbmNlLTEiLCJpYXQiOjE4MDAwMDAwMDAsImV4cCI6MTgwMDAwMDA2MH0.domBmRUD3l_kRhVySJp-rRzCfIGnix7y6zce22KmSMLck1Y9vj3PRJdXooXFz-CiaTthn5la-7cUATOZV9XLDA",
+      "tool": "delete_repo",
+      "args": {
+        "name": "prod"
+      },
+      "expect": "malformed"
+    }
+  ]
+}

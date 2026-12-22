@@ -1,0 +1,28 @@
+{
+  "id": "scope_slash_prefix_does_not_grant_sibling",
+  "added_in": "0.2.0",
+  "references": [
+    "https://modelcontextprotocol.io/specification/2026-07-28/server/tools",
+    "SEP-986, \"Specify Format for Tool Names\" (MCP SEP process, historical, Final)"
+  ],
+  "description": "Scope [\"files/a\"] does not grant \"files/b\": \"/\" does not make files/ a namespace whose siblings are automatically included.",
+  "trust_anchors": {
+    "user": "lRCim6c3naxKP0TqtCpAcSs1f-31N3K61PcUYVTwa5A"
+  },
+  "audience": "issues-server",
+  "now": 1800000000,
+  "calls": [
+    {
+      "chain": [
+        "eyJhbGciOiJFZERTQSIsInR5cCI6ImFsLWRlbGVnYXRpb24rand0In0.eyJpc3MiOiJ1c2VyIiwic3ViIjoib3JjaCIsImNuZiI6ImV4dFlxdWFyaUhNc3NQTTdiUDJ4SGhHZUgzeDkxU2FMTnlqcjhLUFZJX2MiLCJzY29wZSI6WyJmaWxlcy9hIl0sImlhdCI6MTgwMDAwMDAwMCwiZXhwIjoxODAwMDAzNjAwfQ.HXKuiElbgm4isEMMk2xKJ1XMI9RU8D7MHRRDJ39rgP8y8eoVf2TNN_EUHcXKnMZQp4aJ92CK59ECBJKmJ4ExAA",
+        "eyJhbGciOiJFZERTQSIsInR5cCI6ImFsLWRlbGVnYXRpb24rand0In0.eyJpc3MiOiJvcmNoIiwic3ViIjoid29ya2VyIiwiY25mIjoiLUtGVF8tRlNhcjU0OTdRLUJRdW45b25jcFUxM3E4ZmowbDI3amxmdEFXWSIsInNjb3BlIjpbImZpbGVzL2EiXSwiaWF0IjoxODAwMDAwMDAwLCJleHAiOjE4MDAwMDE4MDAsInByZXYiOiJFOGVQMC1MQWRkVC1IajlLQXNSNWk5ZFNpR3Bvd0dIYnA0M2VObWUtU3Z3In0.sWEOceVM9mgmGN92ilfqpkZJTzSfqMt2o7tqdZ9dth-xB_tfTCGq1WCcVxcAs-oe-qq9HEoAsW6e1OTVZMduCw"
+      ],
+      "proof": "eyJhbGciOiJFZERTQSIsInR5cCI6ImFsLXByb29mK2p3dCJ9.eyJpc3MiOiJ3b3JrZXIiLCJhdWQiOiJpc3N1ZXMtc2VydmVyIiwidG9vbCI6ImZpbGVzL2IiLCJhcmdzIjoibzhrT08zUkkwajJlck92UTZfRmNyaEFPSWZteXhvanotZEk0N2MwbTFuOCIsImNoYWluIjoiNFdNMVlUY2l3QlZqdGw0a0xGMW5Ib3E4WktOdkY0TmVIMGxTQzZZU25oWSIsIm5vbmNlIjoibm9uY2UtMSIsImlhdCI6MTgwMDAwMDAwMCwiZXhwIjoxODAwMDAwMDYwfQ.mEaznonJjhH-M3jKim2ygBdgFisaIb_z-1VvBR1jpdYP-c3eZ4UI9wvXxefSSynu-BtziXa8qu5fLJtL4L2lAw",
+      "tool": "files/b",
+      "args": {
+        "id": 7
+      },
+      "expect": "tool_not_in_scope"
+    }
+  ]
+}

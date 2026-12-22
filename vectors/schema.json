@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/agent-lineage/agent-lineage/vectors/schema.json",
+  "title": "agent-lineage attack vector",
+  "description": "One JSON file: a stack of signed delegation records, a signed invocation proof, and the answer a correct verifier must give. See vectors/README.md for the full prose description of every field and rule.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "added_in", "references", "description", "trust_anchors", "audience", "now", "calls"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The vector's stable name (same as its file stem). Never changes once published."
+    },
+    "added_in": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "description": "The vectors/VERSION this vector first appeared in. Never changes once published; see CHANGELOG.md."
+    },
+    "references": {
+      "type": "array",
+      "description": "URLs or citations this vector is based on; [] if it is this project's own design, not drawn from a published source.",
+      "items": { "type": "string" }
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "description": "One line: what this case proves."
+    },
+    "trust_anchors": {
+      "type": "object",
+      "minProperties": 1,
+      "description": "The only roots the verifier trusts: {issuer id: entry}. An entry's value is itself input to the verifier under test, so this schema does not constrain its shape: most vectors use the well-formed shapes described in vectors/README.md (a bare base64url public key, or {\"keys\": [...], \"max_scope\"?: [...]}), but some vectors (anchor_is_a_number, anchor_unknown_field, anchor_keys_is_not_a_list, ...) deliberately use a malformed one, to test that the verifier itself refuses it.",
+      "additionalProperties": true
+    },
+    "audience": {
+      "type": "string",
+      "description": "The id of the server doing the check. A proof's aud must equal it."
+    },
+    "now": {
+      "type": "integer",
+      "description": "The fixed clock in seconds. Use it instead of the real time."
+    },
+    "max_depth": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Optional. Longest chain allowed. Default 5."
+    },
+    "access_token": {
+      "type": "string",
+      "description": "Optional. The access token the call travels with (a made-up string in these files). If given, the proof's ath must match it."
+    },
+    "require_token_binding": {
+      "type": "boolean",
+      "description": "Optional. If true, a missing access_token or ath is proof_not_bound."
+    },
+    "allowed_identities": {
+      "type": "object",
+      "description": "Optional {delegate name: base64url public key}. If present, the verifier runs an identity check on every link.",
+      "additionalProperties": { "type": "string" }
+    },
+    "calls": {
+      "type": "array",
+      "minItems": 1,
+      "description": "List of calls, run in order, sharing one replay cache per file.",
+      "items": { "$ref": "#/$defs/call" }
+    }
+  },
+  "$defs": {
+    "call": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["chain", "proof", "tool", "args", "expect"],
+      "properties": {
+        "chain": {
+          "type": "array",
+          "description": "List of delegation records (JWS compact strings), root first. May be empty or contain a string that is not a valid JWS, to test the empty/garbage cases.",
+          "items": { "type": "string" }
+        },
+        "proof": {
+          "type": "string",
+          "description": "The invocation proof (a JWS compact string), or a deliberately broken stand-in string such as \"x\"."
+        },
+        "tool": {
+          "type": "string",
+          "description": "The tool name the server received."
+        },
+        "args": {
+          "description": "The arguments the server received, exactly as sent. Usually a JSON object; some vectors deliberately use a non-object (a list, for example) to test that this is refused."
+        },
+        "expect": {
+          "$ref": "#/$defs/expect"
+        }
+      }
+    },
+    "expect": {
+      "description": "\"ok\", one of the 14 fixed error codes, or \"refused\" (any refusal at all, for an implementation that cannot name a specific reason). See vectors/README.md, \"Which vectors need an exact code\", for which vectors use which.",
+      "enum": [
+        "ok",
+        "refused",
+        "bad_signature",
+        "wrong_signer",
+        "unknown_root",
+        "expired",
+        "not_yet_valid",
+        "scope_widened",
+        "expiry_widened",
+        "broken_link",
+        "depth_exceeded",
+        "replayed",
+        "tool_not_in_scope",
+        "proof_not_bound",
+        "wrong_audience",
+        "malformed"
+      ]
+    }
+  }
+}

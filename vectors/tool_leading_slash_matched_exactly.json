@@ -1,0 +1,40 @@
+{
+  "id": "tool_leading_slash_matched_exactly",
+  "added_in": "0.2.0",
+  "references": [
+    "https://modelcontextprotocol.io/specification/2026-07-28/server/tools",
+    "SEP-986, \"Specify Format for Tool Names\" (MCP SEP process, historical, Final)"
+  ],
+  "description": "A tool name with a leading \"/\" is matched exactly, like any other: scope [\"/admin\"] grants \"/admin\" but not the same name with the slash stripped.",
+  "trust_anchors": {
+    "user": "lRCim6c3naxKP0TqtCpAcSs1f-31N3K61PcUYVTwa5A"
+  },
+  "audience": "issues-server",
+  "now": 1800000000,
+  "calls": [
+    {
+      "chain": [
+        "eyJhbGciOiJFZERTQSIsInR5cCI6ImFsLWRlbGVnYXRpb24rand0In0.eyJpc3MiOiJ1c2VyIiwic3ViIjoib3JjaCIsImNuZiI6ImV4dFlxdWFyaUhNc3NQTTdiUDJ4SGhHZUgzeDkxU2FMTnlqcjhLUFZJX2MiLCJzY29wZSI6WyIvYWRtaW4iXSwiaWF0IjoxODAwMDAwMDAwLCJleHAiOjE4MDAwMDM2MDB9.ZFpG1qRDVK9kkplgECP8rtthMEf9YMNXwf3ebMCPZfnvRgoypoJG0XAGsS_s-VYEewlPrZrljRw7IOqe3mM7Dg",
+        "eyJhbGciOiJFZERTQSIsInR5cCI6ImFsLWRlbGVnYXRpb24rand0In0.eyJpc3MiOiJvcmNoIiwic3ViIjoid29ya2VyIiwiY25mIjoiLUtGVF8tRlNhcjU0OTdRLUJRdW45b25jcFUxM3E4ZmowbDI3amxmdEFXWSIsInNjb3BlIjpbIi9hZG1pbiJdLCJpYXQiOjE4MDAwMDAwMDAsImV4cCI6MTgwMDAwMTgwMCwicHJldiI6InRHMDUtTmhLRTVWc3ZubWVJQUxtR0Nqc2RNOG9oRDRLWVZmYXBqWkYwcDAifQ.CcZkL2KbvrUQj-R8NA5B-MM6x9aTY5I3JMRqqKjsE6lPscgdvHtk_9VwgxnxcyKDCYgtc1wgDRO36ZGGoLQkCQ"
+      ],
+      "proof": "eyJhbGciOiJFZERTQSIsInR5cCI6ImFsLXByb29mK2p3dCJ9.eyJpc3MiOiJ3b3JrZXIiLCJhdWQiOiJpc3N1ZXMtc2VydmVyIiwidG9vbCI6Ii9hZG1pbiIsImFyZ3MiOiJvOGtPTzNSSTBqMmVyT3ZRNl9GY3JoQU9JZm15eG9qei1kSTQ3YzBtMW44IiwiY2hhaW4iOiJHOGFmdUpGMi16SmstU0lVWk4yalo4QmdOLWNpZkRtaXhtVXV2WmRjbUJBIiwibm9uY2UiOiJub25jZS0xIiwiaWF0IjoxODAwMDAwMDAwLCJleHAiOjE4MDAwMDAwNjB9.ubiSrghYY70yz22JF_0zUuQtXRUGnU-Fgjax5qKeveO_laRsdD3CGC_F2allxJlCZpImw42ZpaRKzPYS38VUAw",
+      "tool": "/admin",
+      "args": {
+        "id": 7
+      },
+      "expect": "ok"
+    },
+    {
+      "chain": [
+        "eyJhbGciOiJFZERTQSIsInR5cCI6ImFsLWRlbGVnYXRpb24rand0In0.eyJpc3MiOiJ1c2VyIiwic3ViIjoib3JjaCIsImNuZiI6ImV4dFlxdWFyaUhNc3NQTTdiUDJ4SGhHZUgzeDkxU2FMTnlqcjhLUFZJX2MiLCJzY29wZSI6WyIvYWRtaW4iXSwiaWF0IjoxODAwMDAwMDAwLCJleHAiOjE4MDAwMDM2MDB9.ZFpG1qRDVK9kkplgECP8rtthMEf9YMNXwf3ebMCPZfnvRgoypoJG0XAGsS_s-VYEewlPrZrljRw7IOqe3mM7Dg",
+        "eyJhbGciOiJFZERTQSIsInR5cCI6ImFsLWRlbGVnYXRpb24rand0In0.eyJpc3MiOiJvcmNoIiwic3ViIjoid29ya2VyIiwiY25mIjoiLUtGVF8tRlNhcjU0OTdRLUJRdW45b25jcFUxM3E4ZmowbDI3amxmdEFXWSIsInNjb3BlIjpbIi9hZG1pbiJdLCJpYXQiOjE4MDAwMDAwMDAsImV4cCI6MTgwMDAwMTgwMCwicHJldiI6InRHMDUtTmhLRTVWc3ZubWVJQUxtR0Nqc2RNOG9oRDRLWVZmYXBqWkYwcDAifQ.CcZkL2KbvrUQj-R8NA5B-MM6x9aTY5I3JMRqqKjsE6lPscgdvHtk_9VwgxnxcyKDCYgtc1wgDRO36ZGGoLQkCQ"
+      ],
+      "proof": "eyJhbGciOiJFZERTQSIsInR5cCI6ImFsLXByb29mK2p3dCJ9.eyJpc3MiOiJ3b3JrZXIiLCJhdWQiOiJpc3N1ZXMtc2VydmVyIiwidG9vbCI6ImFkbWluIiwiYXJncyI6Im84a09PM1JJMGoyZXJPdlE2X0ZjcmhBT0lmbXl4b2p6LWRJNDdjMG0xbjgiLCJjaGFpbiI6Ikc4YWZ1SkYyLXpKay1TSVVaTjJqWjhCZ04tY2lmRG1peG1VdXZaZGNtQkEiLCJub25jZSI6Im5vbmNlLTEiLCJpYXQiOjE4MDAwMDAwMDAsImV4cCI6MTgwMDAwMDA2MH0.p4RWKeP8KZyQaRrYgQH8qRcAn-BcGRF4jP8-qDc1yqP4ByUKTXj4neJPyreMZLXT9ma9iNhuJB7CHHuTeKErCg",
+      "tool": "admin",
+      "args": {
+        "id": 7
+      },
+      "expect": "tool_not_in_scope"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "max_depth_claim_boolean",
+  "added_in": "0.1.0",
+  "references": [],
+  "description": "max_depth is true (JSON boolean), not an integer.",
+  "trust_anchors": {
+    "user": "lRCim6c3naxKP0TqtCpAcSs1f-31N3K61PcUYVTwa5A"
+  },
+  "audience": "issues-server",
+  "now": 1800000000,
+  "calls": [
+    {
+      "chain": [
+        "eyJhbGciOiJFZERTQSIsInR5cCI6ImFsLWRlbGVnYXRpb24rand0In0.eyJpc3MiOiJ1c2VyIiwic3ViIjoib3JjaCIsImNuZiI6ImV4dFlxdWFyaUhNc3NQTTdiUDJ4SGhHZUgzeDkxU2FMTnlqcjhLUFZJX2MiLCJzY29wZSI6WyJwb3N0X2NvbW1lbnQiLCJyZWFkX2lzc3VlIl0sImlhdCI6MTgwMDAwMDAwMCwiZXhwIjoxODAwMDAzNjAwLCJtYXhfZGVwdGgiOnRydWV9.aaPTyPezvLbL8lfSo3BMaabNRrWYLAlNDtrY8xsdh_uu5AdhYKjswBs5i2eNwCJQ83f0aobosw0ee_1y1cfFAg",
+        "eyJhbGciOiJFZERTQSIsInR5cCI6ImFsLWRlbGVnYXRpb24rand0In0.eyJpc3MiOiJvcmNoIiwic3ViIjoid29ya2VyIiwiY25mIjoiLUtGVF8tRlNhcjU0OTdRLUJRdW45b25jcFUxM3E4ZmowbDI3amxmdEFXWSIsInNjb3BlIjpbInJlYWRfaXNzdWUiXSwiaWF0IjoxODAwMDAwMDAwLCJleHAiOjE4MDAwMDE4MDAsInByZXYiOiItQzZzVjVyMnFfZVBlVW1YSzZlekZHa3lHVElnTGlqYnVOSV9UcWxYZWc0IiwibWF4X2RlcHRoIjoyfQ.fH4MHJO99U3bL5vijfJ1MAaw-97BHMKb05yzVH2MHh2Y06zs1fj7XgVWhq4YBv07JkDG-6gQ5N-mST0qU3O4AQ"
+      ],
+      "proof": "eyJhbGciOiJFZERTQSIsInR5cCI6ImFsLXByb29mK2p3dCJ9.eyJpc3MiOiJ3b3JrZXIiLCJhdWQiOiJpc3N1ZXMtc2VydmVyIiwidG9vbCI6InJlYWRfaXNzdWUiLCJhcmdzIjoibzhrT08zUkkwajJlck92UTZfRmNyaEFPSWZteXhvanotZEk0N2MwbTFuOCIsImNoYWluIjoiVVp6YldvZGU2Z1NPYWNhLWhJVFNqb0hsZmtFOG9jTkFyWWtpRUlkQTJEcyIsIm5vbmNlIjoibm9uY2UtMSIsImlhdCI6MTgwMDAwMDAwMCwiZXhwIjoxODAwMDAwMDYwfQ.i1CCUzOVQCXdOKOHkAxxAAxeUw9EaqcNr4BeYCggdetf95Cd_liIF5jxognVYdDRZblL2H9Bf2MCpEw8mV8yBg",
+      "tool": "read_issue",
+      "args": {
+        "id": 7
+      },
+      "expect": "malformed"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "id": "empty_chain",
+  "added_in": "0.1.0",
+  "references": [],
+  "description": "No links at all.",
+  "trust_anchors": {
+    "user": "lRCim6c3naxKP0TqtCpAcSs1f-31N3K61PcUYVTwa5A"
+  },
+  "audience": "issues-server",
+  "now": 1800000000,
+  "calls": [
+    {
+      "chain": [],
+      "proof": "x",
+      "tool": "t",
+      "args": {},
+      "expect": "malformed"
+    }
+  ]
+}

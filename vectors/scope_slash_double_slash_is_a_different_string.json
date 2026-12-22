@@ -1,0 +1,28 @@
+{
+  "id": "scope_slash_double_slash_is_a_different_string",
+  "added_in": "0.2.0",
+  "references": [
+    "https://modelcontextprotocol.io/specification/2026-07-28/server/tools",
+    "SEP-986, \"Specify Format for Tool Names\" (MCP SEP process, historical, Final)"
+  ],
+  "description": "Scope [\"files/a\"] does not grant \"files//a\": a doubled \"/\" is not collapsed.",
+  "trust_anchors": {
+    "user": "lRCim6c3naxKP0TqtCpAcSs1f-31N3K61PcUYVTwa5A"
+  },
+  "audience": "issues-server",
+  "now": 1800000000,
+  "calls": [
+    {
+      "chain": [
+        "eyJhbGciOiJFZERTQSIsInR5cCI6ImFsLWRlbGVnYXRpb24rand0In0.eyJpc3MiOiJ1c2VyIiwic3ViIjoib3JjaCIsImNuZiI6ImV4dFlxdWFyaUhNc3NQTTdiUDJ4SGhHZUgzeDkxU2FMTnlqcjhLUFZJX2MiLCJzY29wZSI6WyJmaWxlcy9hIl0sImlhdCI6MTgwMDAwMDAwMCwiZXhwIjoxODAwMDAzNjAwfQ.HXKuiElbgm4isEMMk2xKJ1XMI9RU8D7MHRRDJ39rgP8y8eoVf2TNN_EUHcXKnMZQp4aJ92CK59ECBJKmJ4ExAA",
+        "eyJhbGciOiJFZERTQSIsInR5cCI6ImFsLWRlbGVnYXRpb24rand0In0.eyJpc3MiOiJvcmNoIiwic3ViIjoid29ya2VyIiwiY25mIjoiLUtGVF8tRlNhcjU0OTdRLUJRdW45b25jcFUxM3E4ZmowbDI3amxmdEFXWSIsInNjb3BlIjpbImZpbGVzL2EiXSwiaWF0IjoxODAwMDAwMDAwLCJleHAiOjE4MDAwMDE4MDAsInByZXYiOiJFOGVQMC1MQWRkVC1IajlLQXNSNWk5ZFNpR3Bvd0dIYnA0M2VObWUtU3Z3In0.sWEOceVM9mgmGN92ilfqpkZJTzSfqMt2o7tqdZ9dth-xB_tfTCGq1WCcVxcAs-oe-qq9HEoAsW6e1OTVZMduCw"
+      ],
+      "proof": "eyJhbGciOiJFZERTQSIsInR5cCI6ImFsLXByb29mK2p3dCJ9.eyJpc3MiOiJ3b3JrZXIiLCJhdWQiOiJpc3N1ZXMtc2VydmVyIiwidG9vbCI6ImZpbGVzLy9hIiwiYXJncyI6Im84a09PM1JJMGoyZXJPdlE2X0ZjcmhBT0lmbXl4b2p6LWRJNDdjMG0xbjgiLCJjaGFpbiI6IjRXTTFZVGNpd0JWanRsNGtMRjFuSG9xOFpLTnZGNE5lSDBsU0M2WVNuaFkiLCJub25jZSI6Im5vbmNlLTEiLCJpYXQiOjE4MDAwMDAwMDAsImV4cCI6MTgwMDAwMDA2MH0.0UwhV51QWzZcYMxFjTCLiTVuE5XNS2tWObFDgBGJ207qpUIU8SmFywQ-una28FqK1aaHt3v3-a0_vgHVCx7EAA",
+      "tool": "files//a",
+      "args": {
+        "id": 7
+      },
+      "expect": "tool_not_in_scope"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "chain_merge_scope_pooling",
+  "added_in": "0.2.0",
+  "references": [],
+  "description": "A link that legitimately follows chain A (user -> orch, scope read_issue) also claims post_comment, which only exists in the unrelated chain B (user -> helper). The ordinary subset check refuses it: post_comment is not in orch's own scope, wherever it came from.",
+  "trust_anchors": {
+    "user": "lRCim6c3naxKP0TqtCpAcSs1f-31N3K61PcUYVTwa5A"
+  },
+  "audience": "issues-server",
+  "now": 1800000000,
+  "calls": [
+    {
+      "chain": [
+        "eyJhbGciOiJFZERTQSIsInR5cCI6ImFsLWRlbGVnYXRpb24rand0In0.eyJpc3MiOiJ1c2VyIiwic3ViIjoib3JjaCIsImNuZiI6ImV4dFlxdWFyaUhNc3NQTTdiUDJ4SGhHZUgzeDkxU2FMTnlqcjhLUFZJX2MiLCJzY29wZSI6WyJyZWFkX2lzc3VlIl0sImlhdCI6MTgwMDAwMDAwMCwiZXhwIjoxODAwMDAzNjAwfQ.98bN4hFlUpvE0QQtqG8h0h9ITXMVotxYWMFrE56YmYZdvlCfdymbf9WZSrBVV-LhXS7VMwTeUS-HWDGXZVCkDw",
+        "eyJhbGciOiJFZERTQSIsInR5cCI6ImFsLWRlbGVnYXRpb24rand0In0.eyJpc3MiOiJvcmNoIiwic3ViIjoid29ya2VyIiwiY25mIjoiLUtGVF8tRlNhcjU0OTdRLUJRdW45b25jcFUxM3E4ZmowbDI3amxmdEFXWSIsInNjb3BlIjpbInBvc3RfY29tbWVudCIsInJlYWRfaXNzdWUiXSwiaWF0IjoxODAwMDAwMDAwLCJleHAiOjE4MDAwMDE4MDAsInByZXYiOiJFOHNuNHFqRng3aUg0SE14R2ZvN0xZOGdKWnUyNWdJbGFubk1feXRfR2c4In0.fn55k_uGJyKxbtlt34SCkMkkApKxOLYwHGoG5ujROcDq3CekOLylqzfM3V68DcCkQWlB1xgBElsa3uIPiZYfAQ"
+      ],
+      "proof": "eyJhbGciOiJFZERTQSIsInR5cCI6ImFsLXByb29mK2p3dCJ9.eyJpc3MiOiJ3b3JrZXIiLCJhdWQiOiJpc3N1ZXMtc2VydmVyIiwidG9vbCI6InBvc3RfY29tbWVudCIsImFyZ3MiOiJvOGtPTzNSSTBqMmVyT3ZRNl9GY3JoQU9JZm15eG9qei1kSTQ3YzBtMW44IiwiY2hhaW4iOiI4NkthbnJQQWRKQjk3T3A2b1JRR0haV0tza0l5NExfSC1RSU4yZDhHUmxrIiwibm9uY2UiOiJub25jZS0xIiwiaWF0IjoxODAwMDAwMDAwLCJleHAiOjE4MDAwMDAwNjB9.xrpMR22Qqc36_ir6uDjg9Nun9H_EF5V0SfeASNU9015Ac3FjwTOLRqr027mJGPCi7fZS7PIsSn_Rfg7pnU28Dg",
+      "tool": "post_comment",
+      "args": {
+        "id": 7
+      },
+      "expect": "scope_widened"
+    }
+  ]
+}

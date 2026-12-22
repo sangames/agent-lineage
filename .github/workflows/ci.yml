@@ -1,0 +1,71 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install
+        run: pip install -e '.[dev]'
+      - name: Test
+        run: python -m pytest -q
+
+  demo:
+    # Installs the optional 'demo' extra (mcp-server-git) and runs the demo with
+    # --require-all, so scene (f) -- the official MCP reference server, wrapped from outside
+    # -- is actually exercised here, not just skipped, on at least one job.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Install
+        run: pip install -e '.[dev,demo]'
+      - name: Run the demo, requiring every optional scene to actually run
+        run: python -m agent_lineage.demo --require-all
+
+  demo-extra-alone:
+    # Confirms the 'demo' extra is self-sufficient on its own: installs ONLY '.[demo]' (no
+    # '.[dev]'), in a fresh checkout, and runs the demo with --require-all. A dependency the
+    # demo actually imports but 'demo' fails to list would show up here as an import error --
+    # not just pass by riding on '.[dev]''s own installs, as in the 'demo' job above.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Install only the demo extra (no dev extra)
+        run: pip install -e '.[demo]'
+      - name: Run the demo, requiring every optional scene to actually run
+        run: python -m agent_lineage.demo --require-all
+
+  pip-audit:
+    # Fails the build on a known vulnerability in the installed dependency set, including
+    # transitive ones pulled in by the dev/demo extras, not just the direct pins in pyproject.toml.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Install
+        run: pip install -e '.[dev,demo]'
+      - name: Audit installed dependencies for known vulnerabilities
+        run: |
+          pip install pip-audit==2.10.1
+          pip-audit

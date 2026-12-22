@@ -1,0 +1,25 @@
+{
+  "id": "link_nbf_in_future",
+  "added_in": "0.2.0",
+  "references": [],
+  "description": "Link 0 carries nbf 100 seconds in the future: not valid yet.",
+  "trust_anchors": {
+    "user": "lRCim6c3naxKP0TqtCpAcSs1f-31N3K61PcUYVTwa5A"
+  },
+  "audience": "issues-server",
+  "now": 1800000000,
+  "calls": [
+    {
+      "chain": [
+        "eyJhbGciOiJFZERTQSIsInR5cCI6ImFsLWRlbGVnYXRpb24rand0In0.eyJpc3MiOiJ1c2VyIiwic3ViIjoib3JjaCIsImNuZiI6ImV4dFlxdWFyaUhNc3NQTTdiUDJ4SGhHZUgzeDkxU2FMTnlqcjhLUFZJX2MiLCJzY29wZSI6WyJwb3N0X2NvbW1lbnQiLCJyZWFkX2lzc3VlIl0sImlhdCI6MTgwMDAwMDAwMCwiZXhwIjoxODAwMDAzNjAwLCJuYmYiOjE4MDAwMDAxMDB9.blwa126grWuUHmd6FplrPU9KP6W4OdvmIcPAhLpekxhuiqTm-cdZJbf5V5XzjYTqaeu4xcoiHH_vEWghAGw5DA",
+        "eyJhbGciOiJFZERTQSIsInR5cCI6ImFsLWRlbGVnYXRpb24rand0In0.eyJpc3MiOiJvcmNoIiwic3ViIjoid29ya2VyIiwiY25mIjoiLUtGVF8tRlNhcjU0OTdRLUJRdW45b25jcFUxM3E4ZmowbDI3amxmdEFXWSIsInNjb3BlIjpbInJlYWRfaXNzdWUiXSwiaWF0IjoxODAwMDAwMDAwLCJleHAiOjE4MDAwMDE4MDAsInByZXYiOiJMcWhtemNEQzVnaGtJbUtncXJ2dTJ3Ykx5eFVwMDZFeWJHTnFBbFFLdlI4In0.B2u73xnPY3Zm1b9r08kbvwi5lWAvPrJn2YoKX9gY3AvI7hfJISh2fgNF_tVmZEOiDraSbG5MzkFS01okVbCGCg"
+      ],
+      "proof": "eyJhbGciOiJFZERTQSIsInR5cCI6ImFsLXByb29mK2p3dCJ9.eyJpc3MiOiJ3b3JrZXIiLCJhdWQiOiJpc3N1ZXMtc2VydmVyIiwidG9vbCI6InJlYWRfaXNzdWUiLCJhcmdzIjoibzhrT08zUkkwajJlck92UTZfRmNyaEFPSWZteXhvanotZEk0N2MwbTFuOCIsImNoYWluIjoiRXliZXdQV1JycEh1TmcyVkZXUklFRXo1ZXU5UXFFSWNaSmk2WTd6YTlFZyIsIm5vbmNlIjoibm9uY2UtMSIsImlhdCI6MTgwMDAwMDAwMCwiZXhwIjoxODAwMDAwMDYwfQ.rkMub_GzJRswAVA5wf1t1-vbnilhGjphdpaRUGRd60Wqt_ID7GnjOaNB28zePi0Y236q4ioW0q5f3kugD-9hAg",
+      "tool": "read_issue",
+      "args": {
+        "id": 7
+      },
+      "expect": "not_yet_valid"
+    }
+  ]
+}

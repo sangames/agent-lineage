@@ -1,0 +1,25 @@
+{
+  "id": "cross_server_replay",
+  "added_in": "0.1.0",
+  "references": [],
+  "description": "A proof captured at server-a is replayed at server-b. aud says server-a, so server-b refuses.",
+  "trust_anchors": {
+    "user": "lRCim6c3naxKP0TqtCpAcSs1f-31N3K61PcUYVTwa5A"
+  },
+  "audience": "server-b",
+  "now": 1800000000,
+  "calls": [
+    {
+      "chain": [
+        "eyJhbGciOiJFZERTQSIsInR5cCI6ImFsLWRlbGVnYXRpb24rand0In0.eyJpc3MiOiJ1c2VyIiwic3ViIjoib3JjaCIsImNuZiI6ImV4dFlxdWFyaUhNc3NQTTdiUDJ4SGhHZUgzeDkxU2FMTnlqcjhLUFZJX2MiLCJzY29wZSI6WyJwb3N0X2NvbW1lbnQiLCJyZWFkX2lzc3VlIl0sImlhdCI6MTgwMDAwMDAwMCwiZXhwIjoxODAwMDAzNjAwfQ.RNqWJYbqyr1-oAR9j_7tnlTFzsoCMdhhLLY3_oJ4vU-TIG3s2_T6dWc-IyQnAVkj1UqP61pcQqFDS6pPEktsBQ",
+        "eyJhbGciOiJFZERTQSIsInR5cCI6ImFsLWRlbGVnYXRpb24rand0In0.eyJpc3MiOiJvcmNoIiwic3ViIjoid29ya2VyIiwiY25mIjoiLUtGVF8tRlNhcjU0OTdRLUJRdW45b25jcFUxM3E4ZmowbDI3amxmdEFXWSIsInNjb3BlIjpbInJlYWRfaXNzdWUiXSwiaWF0IjoxODAwMDAwMDAwLCJleHAiOjE4MDAwMDE4MDAsInByZXYiOiJCUVFLdVJpU3hnMXJDZzJFaEtQQ3l6bGI1WXFiQ183X2ZRWUVqTTdvV3pvIn0.cNwCW9rKObKw1J7_FulRUHVsWJ9PD7QSpNTK4wsaY6FFgRrNXwI3Dt1B8Fx4EVnoeAZj-Sc-sN3AuKgbyqJeDw"
+      ],
+      "proof": "eyJhbGciOiJFZERTQSIsInR5cCI6ImFsLXByb29mK2p3dCJ9.eyJpc3MiOiJ3b3JrZXIiLCJhdWQiOiJzZXJ2ZXItYSIsInRvb2wiOiJyZWFkX2lzc3VlIiwiYXJncyI6Im84a09PM1JJMGoyZXJPdlE2X0ZjcmhBT0lmbXl4b2p6LWRJNDdjMG0xbjgiLCJjaGFpbiI6IkR3Y3l1VjBKYlFqbEREWFliSDFrUW5Bc3pUWGFRcVN4b3hhX1pZcWc0NHciLCJub25jZSI6Im5vbmNlLTEiLCJpYXQiOjE4MDAwMDAwMDAsImV4cCI6MTgwMDAwMDA2MH0.Q3ZxFDUwMK_ZMzWHa0jChzA1Y4bHcIbeEHKmbCyOiqzRNIZjxVeJFE04suFhmE1mi4bZOE3DBLVvaTf8ozq9Dg",
+      "tool": "read_issue",
+      "args": {
+        "id": 7
+      },
+      "expect": "wrong_audience"
+    }
+  ]
+}

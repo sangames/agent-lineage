@@ -1,0 +1,40 @@
+{
+  "id": "sybil_helpers_not_on_allow_list",
+  "added_in": "0.2.0",
+  "references": [],
+  "description": "Two different made-up delegate identities, neither on the allow-list: both refused, not just the first one tried.",
+  "trust_anchors": {
+    "user": "lRCim6c3naxKP0TqtCpAcSs1f-31N3K61PcUYVTwa5A"
+  },
+  "audience": "issues-server",
+  "now": 1800000000,
+  "allowed_identities": {
+    "orch": "extYquariHMssPM7bP2xHhGeH3x91SaLNyjr8KPVI_c"
+  },
+  "calls": [
+    {
+      "chain": [
+        "eyJhbGciOiJFZERTQSIsInR5cCI6ImFsLWRlbGVnYXRpb24rand0In0.eyJpc3MiOiJ1c2VyIiwic3ViIjoib3JjaCIsImNuZiI6ImV4dFlxdWFyaUhNc3NQTTdiUDJ4SGhHZUgzeDkxU2FMTnlqcjhLUFZJX2MiLCJzY29wZSI6WyJwb3N0X2NvbW1lbnQiLCJyZWFkX2lzc3VlIl0sImlhdCI6MTgwMDAwMDAwMCwiZXhwIjoxODAwMDAzNjAwfQ.RNqWJYbqyr1-oAR9j_7tnlTFzsoCMdhhLLY3_oJ4vU-TIG3s2_T6dWc-IyQnAVkj1UqP61pcQqFDS6pPEktsBQ",
+        "eyJhbGciOiJFZERTQSIsInR5cCI6ImFsLWRlbGVnYXRpb24rand0In0.eyJpc3MiOiJvcmNoIiwic3ViIjoic3liaWwtMSIsImNuZiI6Ijc2UEs1dDdELTBBRWZaUWpfZ3k0N1NPc3hJcW5Bb01VQVJhUW91Rmw3OXMiLCJzY29wZSI6WyJyZWFkX2lzc3VlIl0sImlhdCI6MTgwMDAwMDAwMCwiZXhwIjoxODAwMDAxODAwLCJwcmV2IjoiQlFRS3VSaVN4ZzFyQ2cyRWhLUEN5emxiNVlxYkNfN19mUVlFak03b1d6byJ9.RNwSluuYsZyIszYF_hlbd_1_fCoar4ANHVx-b_1Ubp6Rv94WLu65ilwKRwkJOHv3oVVhByTLtFGr8hI0K27XCA"
+      ],
+      "proof": "eyJhbGciOiJFZERTQSIsInR5cCI6ImFsLXByb29mK2p3dCJ9.eyJpc3MiOiJzeWJpbC0xIiwiYXVkIjoiaXNzdWVzLXNlcnZlciIsInRvb2wiOiJyZWFkX2lzc3VlIiwiYXJncyI6Im84a09PM1JJMGoyZXJPdlE2X0ZjcmhBT0lmbXl4b2p6LWRJNDdjMG0xbjgiLCJjaGFpbiI6IlFUVFBoQXZwaFZtbXdQVXZiQlZ1czVwcFpzd2hDSnpnTDRpVHBTak1pRzgiLCJub25jZSI6Im5vbmNlLTEiLCJpYXQiOjE4MDAwMDAwMDAsImV4cCI6MTgwMDAwMDA2MH0.hwY2nOUFrqbzcBUvSrSeSdXKgb2g8dI86kZf7CTZ8x3lI1Rib2P-u9JAL-qrWnSJxgpYsxNYsnmPdouc6QoWCA",
+      "tool": "read_issue",
+      "args": {
+        "id": 7
+      },
+      "expect": "wrong_signer"
+    },
+    {
+      "chain": [
+        "eyJhbGciOiJFZERTQSIsInR5cCI6ImFsLWRlbGVnYXRpb24rand0In0.eyJpc3MiOiJ1c2VyIiwic3ViIjoib3JjaCIsImNuZiI6ImV4dFlxdWFyaUhNc3NQTTdiUDJ4SGhHZUgzeDkxU2FMTnlqcjhLUFZJX2MiLCJzY29wZSI6WyJwb3N0X2NvbW1lbnQiLCJyZWFkX2lzc3VlIl0sImlhdCI6MTgwMDAwMDAwMCwiZXhwIjoxODAwMDAzNjAwfQ.RNqWJYbqyr1-oAR9j_7tnlTFzsoCMdhhLLY3_oJ4vU-TIG3s2_T6dWc-IyQnAVkj1UqP61pcQqFDS6pPEktsBQ",
+        "eyJhbGciOiJFZERTQSIsInR5cCI6ImFsLWRlbGVnYXRpb24rand0In0.eyJpc3MiOiJvcmNoIiwic3ViIjoic3liaWwtMiIsImNuZiI6InNBTXROY0M4dlBNRmRBaUtLNGg5elo4VE9JWF9DTUEyR0g2RGtrd3o2UEEiLCJzY29wZSI6WyJyZWFkX2lzc3VlIl0sImlhdCI6MTgwMDAwMDAwMCwiZXhwIjoxODAwMDAxODAwLCJwcmV2IjoiQlFRS3VSaVN4ZzFyQ2cyRWhLUEN5emxiNVlxYkNfN19mUVlFak03b1d6byJ9.ZGc2W2826HysUI2McCObdxWyV_CExE2P1EbM_sqjp8gfmLmuzg6kbZJRWLpgentBvfukBHWO9_Y4eyr33-iGCw"
+      ],
+      "proof": "eyJhbGciOiJFZERTQSIsInR5cCI6ImFsLXByb29mK2p3dCJ9.eyJpc3MiOiJzeWJpbC0yIiwiYXVkIjoiaXNzdWVzLXNlcnZlciIsInRvb2wiOiJyZWFkX2lzc3VlIiwiYXJncyI6Im84a09PM1JJMGoyZXJPdlE2X0ZjcmhBT0lmbXl4b2p6LWRJNDdjMG0xbjgiLCJjaGFpbiI6InA1TEhJTFF5OTJ0QkQwUTdWaXJ5LWVxWmdkWWgyV0NxeU56d0taQVNhWGciLCJub25jZSI6Im5vbmNlLTEiLCJpYXQiOjE4MDAwMDAwMDAsImV4cCI6MTgwMDAwMDA2MH0.Rty_WOEy2HThYsuQfauSMcadG6JC7Weeh6rKUV48gWd8DepxfUwE0v43qzh5PDnvcP0imKzAQsAQJ_SrYHtoCg",
+      "tool": "read_issue",
+      "args": {
+        "id": 7
+      },
+      "expect": "wrong_signer"
+    }
+  ]
+}

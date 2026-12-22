@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+dist/
+build/
+.DS_Store
+*.class
+
+# Claude Code local commands
+.claude/
+
+# Personal notes and local-only files, not for the public repo
+CLAUDE.local.md
+GLOSSARY.local.md
+private-notes/

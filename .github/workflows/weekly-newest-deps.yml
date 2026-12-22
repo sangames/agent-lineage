@@ -1,0 +1,25 @@
+name: Weekly (newest dependencies)
+
+# Runs the suite with the newest version of every dependency, so a breaking release upstream
+# is caught within a week instead of whenever someone happens to upgrade locally.
+
+on:
+  schedule:
+    - cron: "0 7 * * 1"  # every Monday, 07:00 UTC
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  test-newest-deps:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Install with no version pins beyond pyproject.toml's own
+        run: pip install --upgrade -e '.[dev]'
+      - name: Test
+        run: python -m pytest -q

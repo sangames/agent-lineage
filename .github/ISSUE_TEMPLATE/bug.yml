@@ -1,0 +1,31 @@
+name: Bug
+description: Something in agent-lineage itself is wrong (not a security weakness — see SECURITY.md for those)
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        If this is a security weakness — a verifier or vector that would let an invalid
+        delegation chain through — please report it privately per `SECURITY.md` instead of
+        filing it here.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you expected, and what actually happened.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Reproduction
+      description: Minimal steps or code to reproduce it. A failing pytest command is ideal.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version / commit
+      description: Output of `pip show agent-lineage`, or the git commit you're on.
+    validations:
+      required: false
