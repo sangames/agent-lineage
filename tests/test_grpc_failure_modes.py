@@ -5,6 +5,7 @@ and via tests/test_grpc_binding.py). Every case must fail closed with a clean gR
 never a crash, a hang, a half-verified call, or a token/arg leaked into an error message or
 the audit log.
 """
+import json
 import logging
 import threading
 
@@ -520,3 +521,21 @@ def test_tool_name_of_129_characters_is_malformed():
                           trust_anchors={"user": public_b64(user)}, audience=AUD,
                           precomputed_args_digest=digest(raw))
     assert exc.value.code.value == "malformed"
+
+
+@pytest.mark.parametrize("key", ["chain", "proof", "extra"])
+def test_an_envelope_that_repeats_a_key_is_malformed(key):
+    w = build_world()
+    raw = echo_pb2().SayRequest(text="hi").SerializeToString()
+    proof = issue_grpc_proof(w["worker"], caller="worker", audience=AUD, method=METHOD,
+                             raw_request=raw, chain=w["chain"])
+    chain_json, proof_json = json.dumps(w["chain"]), json.dumps(proof)
+    again = {"chain": chain_json, "proof": proof_json, "extra": "1"}[key]
+    envelope = (f'{{"chain":{chain_json},"proof":{proof_json},"extra":1,'
+                f'"{key}":{again}}}').encode()
+    with serving(w) as (stub, _):
+        with pytest.raises(grpc.RpcError) as exc:
+            stub.Say(echo_pb2().SayRequest(text="hi"), metadata=[(METADATA_KEY, envelope)])
+    assert exc.value.code() == grpc.StatusCode.UNAUTHENTICATED
+    assert "repeats a key" in exc.value.details()
+    assert w["ran"] == []

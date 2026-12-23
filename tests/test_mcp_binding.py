@@ -331,3 +331,43 @@ async def test_a_raising_identity_check_is_logged_and_refused(caplog):
             r = await c.call_tool("read_issue", {"id": 7}, meta=meta_for(w, "read_issue", {"id": 7}))
     assert r.is_error and "wrong_signer" in text(r) and w["ran"] == []
     assert any(x.levelno == logging.ERROR and x.exc_info for x in caplog.records)
+
+
+# ---- arguments must be a JSON object ------------------------------------------------------
+
+async def _call_with_params(params):
+    """Run a guarded no-argument tool with `params` as the request's raw params, and a proof
+    signed over {}. Returns (error text or None, times the tool ran, audit records)."""
+    from types import SimpleNamespace
+
+    from mcp.server.mcpserver.exceptions import ToolError
+
+    w = build_world()
+    ran = []
+
+    @w["guard"].require(name="read_issue")
+    async def tool(ctx: Context) -> str:
+        ran.append(True)
+        return "ok"
+
+    ctx = SimpleNamespace(headers=None, request_context=SimpleNamespace(
+        meta=meta_for(w, "read_issue", {}), params=params))
+    try:
+        await tool(ctx=ctx)
+    except ToolError as err:
+        return str(err), len(ran)
+    return None, len(ran)
+
+
+@pytest.mark.parametrize("value", [None, [], "", 0, False, [1], "x"],
+                         ids=["null", "empty-list", "empty-string", "zero", "false", "list", "string"])
+async def test_arguments_that_are_not_an_object_are_malformed(value, caplog):
+    with caplog.at_level(logging.INFO, logger="agent_lineage.audit"):
+        error, ran = await _call_with_params({"name": "read_issue", "arguments": value})
+    assert error and "malformed" in error
+    assert ran == 0
+    assert [r.audit["event"] for r in caplog.records if hasattr(r, "audit")] == ["refused"]
+
+
+async def test_a_missing_arguments_key_means_an_empty_object():
+    assert await _call_with_params({"name": "read_issue"}) == (None, 1)

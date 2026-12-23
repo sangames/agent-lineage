@@ -172,7 +172,9 @@ class ProvenanceGuard:
                 # wire, not after the server's type coercion or default filling.
                 params = ctx.request_context.params
                 if params is not None:
-                    args = params.get("arguments") or {}
+                    # Only a MISSING key means "no arguments". Anything else is passed on as sent,
+                    # and a value that is not an object is refused as `malformed`.
+                    args = params.get("arguments", {})
                 else:
                     args = {k: v for k, v in bound.arguments.items() if k != ctx_name}
                 try:

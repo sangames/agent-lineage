@@ -134,7 +134,7 @@ python -m agent_lineage.demo      # the six-scene walkthrough below: determinist
 python -m pip install -e '.[demo]'   # optional: adds scene (f)
 python -m agent_lineage.demo --require-all
 
-python -m pytest -q               # 1338 tests; one needs a JDK and is skipped without one
+python -m pytest -q               # 1370 tests; one needs a JDK and is skipped without one
 ```
 
 Or, with nothing installed but the library itself, issue a slip, delegate it, and verify it,
@@ -527,9 +527,8 @@ stub.SomeMethod(request, metadata=provenance_metadata([slip], proof))
   residual `jwt.PyJWTError`), `AnchorConfigError` in `anchors.py` (a bad key in trust-anchor
   config), and `verify_invocation`'s `args: ...` refusal (from `rfc8785`, and from the key
   paths `_reject_unsafe_numbers` builds in `records.py`).
-- The `args: ...` text can name argument **keys**, at whatever length the caller sent. For
-  values JSON can carry, it does not repeat argument **values**
-  (`tests/test_direct_caller_inputs.py`).
+- The `args: ...` text can name argument **keys**, at whatever length the caller sent. It
+  does not repeat argument **values** (`tests/test_direct_caller_inputs.py`).
 - The first two we read and found structural (e.g. `"an Ed25519 public key is 32 bytes"`,
   never the key's own bytes). That is **reviewed, not tested**: a future PyJWT or
   `cryptography` upgrade could reword one without anything here catching it.

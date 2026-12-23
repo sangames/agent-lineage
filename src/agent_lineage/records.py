@@ -49,20 +49,22 @@ def _reject_unsafe_numbers(value, where: str = "args") -> None:
     """Walk a JSON-like structure and raise ValueError on anything I-JSON forbids: NaN, Infinity,
     or a number (int or float) that is integer-valued with abs(x) > MAX_SAFE_INT. Booleans are
     skipped (Python's `bool` is an `int` subclass, but True/False are never "numbers" here)."""
-    if type(value) is bool:
+    # isinstance, not type(): the canonicaliser also accepts tuples and subclasses, and its own
+    # error text would repeat the number.
+    if isinstance(value, bool):
         return
-    if type(value) is float:
+    if isinstance(value, float):
         if value != value or value in (float("inf"), float("-inf")):  # NaN != NaN
             raise ValueError(f"{where}: not a finite number")
         if value == int(value) and abs(value) > MAX_SAFE_INT:
             raise ValueError(f"{where}: integer beyond 2**53 - 1")
-    elif type(value) is int:
+    elif isinstance(value, int):
         if abs(value) > MAX_SAFE_INT:
             raise ValueError(f"{where}: integer beyond 2**53 - 1")
-    elif type(value) is dict:
+    elif isinstance(value, dict):
         for k, v in value.items():
             _reject_unsafe_numbers(v, f"{where}.{k}")
-    elif type(value) is list:
+    elif isinstance(value, (list, tuple)):
         for i, v in enumerate(value):
             _reject_unsafe_numbers(v, f"{where}[{i}]")
 

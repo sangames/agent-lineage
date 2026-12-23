@@ -34,7 +34,8 @@ from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 from .anchors import load_trust_anchors
 from .errors import ErrorCode, VerificationError
 from .records import digest
-from .verify import ReplayCache, safe_audit_write, verify_invocation
+from .verify import (ReplayCache, _object_without_duplicates, safe_audit_write,
+                     verify_invocation)
 
 try:
     import grpc
@@ -140,9 +141,10 @@ def _extract_metadata(invocation_metadata) -> Tuple[list, str]:
         raise VerificationError(ErrorCode.MALFORMED, "missing provenance metadata")
     raw = bin_matches[0]
     try:
-        entry = json.loads(raw)
+        entry = json.loads(raw, object_pairs_hook=_object_without_duplicates)
     except Exception:
-        raise VerificationError(ErrorCode.MALFORMED, "provenance metadata is not valid JSON")
+        raise VerificationError(ErrorCode.MALFORMED,
+                                "provenance metadata is not valid JSON, or repeats a key")
     if not isinstance(entry, dict):
         raise VerificationError(ErrorCode.MALFORMED, "provenance metadata is not a JSON object")
     chain, proof = entry.get("chain"), entry.get("proof")

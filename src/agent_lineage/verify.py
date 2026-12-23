@@ -288,6 +288,9 @@ def _time_ok(claims: dict, now: int) -> None:
     nbf = claims.get("nbf")
     if nbf is not None and nbf > now + SKEW:
         raise VerificationError(ErrorCode.NOT_YET_VALID)
+    # Never valid at any moment. After the two checks above, so their answer does not change.
+    if claims["exp"] <= claims["iat"] or (nbf is not None and claims["exp"] <= nbf):
+        raise VerificationError(ErrorCode.MALFORMED, "exp is not later than iat or nbf")
     if claims["exp"] <= now:
         raise VerificationError(ErrorCode.EXPIRED)
 
