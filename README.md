@@ -17,7 +17,11 @@ one of a closed set of 14 error codes. More in [the overview](docs/overview.md).
 Built with Claude Code (AI-assisted); the maintainer reviewed the plans and the results before
 each commit. Requires Python 3.10+.*
 
-**141 attack vectors, 1415 tests, 14 error codes.**
+**141 attack vectors, 1417 tests, 14 error codes.**
+
+![Animation: user gives agent orch a slip for read_issue and delete_repo, orch gives sub-agent worker a narrower slip for read_issue only; worker's signed request for delete_repo is REFUSED as tool_not_in_scope and never reaches the tool server, while a request for read_issue is ALLOWED and does.](docs/assets/chain.svg)
+
+Proof it runs, recorded in a terminal:
 
 ![Terminal recording: an in-scope call is accepted, an out-of-scope call is refused as tool_not_in_scope, and a reused proof is refused as replayed.](docs/assets/demo.gif)
 
@@ -30,15 +34,7 @@ inside a ticket, makes that second agent try to delete a code repository. Every 
 real identity, but nobody checked whether "delete a repository" was ever on its permission
 slip. agent-lineage checks exactly that.
 
-```mermaid
-flowchart LR
-    user([user]) -- "issues slip #1" --> agent([agent])
-    agent -- "issues narrower slip #2" --> subagent([sub-agent])
-    subagent -- "signed request" --> verifier{{"verifier checks slip #1, slip #2,<br/>and the request"}}
-    verifier -- "before the tool runs" --> tool[["tool server"]]
-```
-
-Each arrow between agents is one delegation step: an agent issuing a narrower slip to the
+In the diagram above, each arrow between agents is one delegation step: an agent issuing a narrower slip to the
 next agent down the chain. The verifier sits at the tool server.
 
 ## Try it in 2 minutes
@@ -88,7 +84,7 @@ python -m agent_lineage.demo      # the six-scene walkthrough: deterministic, of
 python -m pip install -e '.[demo]'   # optional: adds scene (f)
 python -m agent_lineage.demo --require-all
 
-python -m pytest -q               # 1415 tests; one needs a JDK and is skipped without one
+python -m pytest -q               # 1417 tests; one needs a JDK and is skipped without one
 ```
 
 What each scene does, with sample output: [docs/demo.md](docs/demo.md).

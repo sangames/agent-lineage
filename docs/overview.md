@@ -91,6 +91,20 @@ demo in this repository has no AI model in it either, anywhere.
 Each arrow between agents is one delegation step: an agent issuing a narrower slip to the
 next agent down the chain. The verifier sits at the tool server.
 
+The animation in the README is [`assets/chain.svg`](assets/chain.svg), an illustration of demo
+scene (b), not recorded output; `tests/test_chain_illustration.py` checks both outcomes on the
+same slips. It is also saved as a still of the refusal
+([`chain.png`](assets/chain.png)), an [MP4](assets/chain.mp4) and a [GIF](assets/chain.gif). The
+earlier diagram's Mermaid source, kept as text:
+
+```text
+flowchart LR
+    user([user]) -- "issues slip #1" --> agent([agent])
+    agent -- "issues narrower slip #2" --> subagent([sub-agent])
+    subagent -- "signed request" --> verifier{{"verifier checks slip #1, slip #2,<br/>and the request"}}
+    verifier -- "before the tool runs" --> tool[["tool server"]]
+```
+
 ## When to use it
 
 - You run an MCP or gRPC tool server. Without a check like this, your server cannot tell

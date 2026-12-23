@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" width="800" height="480" role="img" aria-labelledby="t d">
+  <title id="t">A delegated request refused for delete_repo and allowed for read_issue</title>
+  <desc id="d">The user gives agent orch slip 1, for read_issue and delete_repo. Orch gives sub-agent worker the narrower slip 2, for read_issue only. Worker sends a signed request for delete_repo; the verifier at the tool server checks it and refuses it as tool_not_in_scope, so the tool server is never reached. With the same slips, a request for read_issue passes every check, is allowed, and reaches the tool server.</desc>
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 15px; fill: #1f2328; text-anchor: middle; }
+    .name { font-size: 17px; font-weight: 700; }
+    .soft { fill: #4b5563; font-size: 14px; }
+    .left { text-anchor: start; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 14px; }
+    .stamp { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 17px; font-weight: 700; }
+    .red { fill: #a40e26; } .green { fill: #116329; } .strong { font-weight: 700; }
+    .box { fill: #ffffff; stroke: #57606a; stroke-width: 1.5; }
+    .dim { fill: #eaeef2; stroke-dasharray: 7 6; }
+    .slip { fill: #fff8c5; stroke: #7d5e00; stroke-width: 1.5; }
+    .note { fill: #ddf4ff; stroke: #0550ae; stroke-width: 1.5; }
+    .bad { fill: #ffebe9; stroke: #a40e26; stroke-width: 3; }
+    .good { fill: #dafbe1; stroke: #116329; stroke-width: 3; }
+    .line { stroke: #1f2328; stroke-width: 2; fill: none; }
+    .tick { stroke: #116329; stroke-width: 4; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .cross { stroke: #a40e26; stroke-width: 4; fill: none; stroke-linecap: round; }
+    .mid { transform-box: fill-box; transform-origin: center; }
+    .shrink { transform: scaleX(0.82); }
+    .gone, .strike, .again, .rq2, .yes, .passed, .t2, .reached, .c0b, .c1b, .c2b { opacity: 0; }
+    @keyframes a1 { 0.00% { stroke-dashoffset: 1; opacity: 0 } 3.33% { stroke-dashoffset: 1; opacity: 1 } 13.33% { stroke-dashoffset: 0; opacity: 1 } 100.00% { stroke-dashoffset: 0; opacity: 1 } }
+    .a1 { animation: a1 18s linear infinite; }
+    @keyframes a2 { 0.00% { stroke-dashoffset: 1; opacity: 0 } 16.67% { stroke-dashoffset: 1; opacity: 1 } 25.56% { stroke-dashoffset: 0; opacity: 1 } 100.00% { stroke-dashoffset: 0; opacity: 1 } }
+    .a2 { animation: a2 18s linear infinite; }
+    @keyframes h1 { 0.00% { opacity: 0 } 12.78% { opacity: 0 } 13.33% { opacity: 1 } 100.00% { opacity: 1 } }
+    .h1 { animation: h1 18s linear infinite; }
+    @keyframes h2 { 0.00% { opacity: 0 } 25.00% { opacity: 0 } 25.56% { opacity: 1 } 100.00% { opacity: 1 } }
+    .h2 { animation: h2 18s linear infinite; }
+    @keyframes s1 { 0.00% { opacity: 0; transform: translate(-110px, 0) } 3.33% { opacity: 0; transform: translate(-110px, 0) } 4.44% { opacity: 1; transform: translate(-110px, 0) } 13.89% { opacity: 1; transform: translate(0, 0) } 100.00% { opacity: 1; transform: translate(0, 0) } }
+    .s1 { animation: s1 18s linear infinite; }
+    @keyframes shrink { 0.00% { transform: scaleX(1) } 29.44% { transform: scaleX(1) } 33.33% { transform: scaleX(0.82) } 100.00% { transform: scaleX(0.82) } }
+    .shrink { animation: shrink 18s linear infinite; }
+    @keyframes keep { 0.00% { transform: translate(-52px, 0) } 29.44% { transform: translate(-52px, 0) } 33.33% { transform: translate(0, 0) } 100.00% { transform: translate(0, 0) } }
+    .keep { animation: keep 18s linear infinite; }
+    @keyframes s2 { 0.00% { opacity: 0; transform: translate(-108px, 0) } 16.67% { opacity: 0; transform: translate(-108px, 0) } 17.78% { opacity: 1; transform: translate(-108px, 0) } 26.11% { opacity: 1; transform: translate(0, 0) } 100.00% { opacity: 1; transform: translate(0, 0) } }
+    .s2 { animation: s2 18s linear infinite; }
+    @keyframes gone { 0.00% { opacity: 1 } 30.56% { opacity: 1 } 32.22% { opacity: 0 } 100.00% { opacity: 0 } }
+    .gone { animation: gone 18s linear infinite; }
+    @keyframes strike { 0.00% { opacity: 0 } 27.22% { opacity: 0 } 28.33% { opacity: 1 } 100.00% { opacity: 1 } }
+    .strike { animation: strike 18s linear infinite; }
+    @keyframes narrow { 0.00% { opacity: 0 } 32.22% { opacity: 0 } 33.89% { opacity: 1 } 100.00% { opacity: 1 } }
+    .narrow { animation: narrow 18s linear infinite; }
+    @keyframes a3 { 0.00% { stroke-dashoffset: 1; opacity: 0 } 35.00% { stroke-dashoffset: 1; opacity: 1 } 40.56% { stroke-dashoffset: 0; opacity: 1 } 100.00% { stroke-dashoffset: 0; opacity: 1 } }
+    .a3 { animation: a3 18s linear infinite; }
+    @keyframes h3 { 0.00% { opacity: 0 } 40.00% { opacity: 0 } 40.56% { opacity: 1 } 100.00% { opacity: 1 } }
+    .h3 { animation: h3 18s linear infinite; }
+    @keyframes rq1 { 0.00% { opacity: 0 } 35.56% { opacity: 0 } 37.22% { opacity: 1 } 65.00% { opacity: 1 } 66.67% { opacity: 0 } 100.00% { opacity: 0 } }
+    .rq1 { animation: rq1 18s linear infinite; }
+    @keyframes rq2 { 0.00% { opacity: 0 } 66.67% { opacity: 0 } 68.33% { opacity: 1 } 100.00% { opacity: 1 } }
+    .rq2 { animation: rq2 18s linear infinite; }
+    @keyframes again { 0.00% { opacity: 0 } 66.67% { opacity: 0 } 68.89% { opacity: 1 } 100.00% { opacity: 1 } }
+    .again { animation: again 18s linear infinite; }
+    @keyframes c0a { 0.00% { opacity: 0 } 42.22% { opacity: 0 } 43.33% { opacity: 1 } 65.00% { opacity: 1 } 66.11% { opacity: 0 } 100.00% { opacity: 0 } }
+    .c0a { animation: c0a 18s linear infinite; }
+    @keyframes c0b { 0.00% { opacity: 0 } 72.22% { opacity: 0 } 73.33% { opacity: 1 } 100.00% { opacity: 1 } }
+    .c0b { animation: c0b 18s linear infinite; }
+    @keyframes c1a { 0.00% { opacity: 0 } 46.11% { opacity: 0 } 47.22% { opacity: 1 } 65.00% { opacity: 1 } 66.11% { opacity: 0 } 100.00% { opacity: 0 } }
+    .c1a { animation: c1a 18s linear infinite; }
+    @keyframes c1b { 0.00% { opacity: 0 } 75.00% { opacity: 0 } 76.11% { opacity: 1 } 100.00% { opacity: 1 } }
+    .c1b { animation: c1b 18s linear infinite; }
+    @keyframes c2a { 0.00% { opacity: 0 } 50.56% { opacity: 0 } 51.67% { opacity: 1 } 65.00% { opacity: 1 } 66.11% { opacity: 0 } 100.00% { opacity: 0 } }
+    .c2a { animation: c2a 18s linear infinite; }
+    @keyframes c2b { 0.00% { opacity: 0 } 78.33% { opacity: 0 } 79.44% { opacity: 1 } 100.00% { opacity: 1 } }
+    .c2b { animation: c2b 18s linear infinite; }
+    @keyframes no { 0.00% { opacity: 0; transform: scale(1.25) } 53.89% { opacity: 0; transform: scale(1.25) } 55.28% { opacity: 1; transform: scale(1) } 65.00% { opacity: 1; transform: scale(1) } 66.39% { opacity: 0; transform: scale(1.25) } 100.00% { opacity: 0; transform: scale(1.25) } }
+    .no { animation: no 18s linear infinite; }
+    @keyframes yes { 0.00% { opacity: 0; transform: scale(1.25) } 82.22% { opacity: 0; transform: scale(1.25) } 83.61% { opacity: 1; transform: scale(1) } 100.00% { opacity: 1; transform: scale(1) } }
+    .yes { animation: yes 18s linear infinite; }
+    @keyframes blocked { 0.00% { opacity: 0 } 55.00% { opacity: 0 } 56.67% { opacity: 1 } 65.00% { opacity: 1 } 66.67% { opacity: 0 } 100.00% { opacity: 0 } }
+    .blocked { animation: blocked 18s linear infinite; }
+    @keyframes passed { 0.00% { opacity: 0 } 83.33% { opacity: 0 } 85.00% { opacity: 1 } 100.00% { opacity: 1 } }
+    .passed { animation: passed 18s linear infinite; }
+    @keyframes t1 { 0.00% { opacity: 1 } 65.00% { opacity: 1 } 66.67% { opacity: 0 } 100.00% { opacity: 0 } }
+    .t1 { animation: t1 18s linear infinite; }
+    @keyframes t2 { 0.00% { opacity: 0 } 66.67% { opacity: 0 } 68.33% { opacity: 1 } 100.00% { opacity: 1 } }
+    .t2 { animation: t2 18s linear infinite; }
+    @keyframes never { 0.00% { opacity: 0 } 55.00% { opacity: 0 } 56.67% { opacity: 1 } 65.00% { opacity: 1 } 66.67% { opacity: 0 } 100.00% { opacity: 0 } }
+    .never { animation: never 18s linear infinite; }
+    @keyframes reached { 0.00% { opacity: 0 } 83.33% { opacity: 0 } 85.00% { opacity: 1 } 100.00% { opacity: 1 } }
+    .reached { animation: reached 18s linear infinite; }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <rect width="800" height="480" fill="#f6f8fa"/>
+  <rect class="box" x="20" y="24" width="110" height="60" rx="30"/><text class="name" x="75" y="60">user</text>
+  <rect class="box" x="325" y="24" width="150" height="60" rx="10"/><text class="soft" x="400" y="47">agent</text><text class="name" x="400" y="70">orch</text>
+  <rect class="box" x="630" y="24" width="150" height="60" rx="10"/><text class="soft" x="705" y="47">sub-agent</text><text class="name" x="705" y="70">worker</text>
+  <path class="line a1" d="M130 54 H316" pathLength="1" stroke-dasharray="1"/><g class="h1"><path d="M325 54 l-11 -6 v12 z" fill="#1f2328"/></g>
+  <path class="line a2" d="M475 54 H621" pathLength="1" stroke-dasharray="1"/><g class="h2"><path d="M630 54 l-11 -6 v12 z" fill="#1f2328"/></g>
+  <g class="s1"><rect class="slip" x="122" y="100" width="212" height="70" rx="6"/><text class="name" x="228" y="126">Slip #1</text><text class="code" x="228" y="152">read_issue, delete_repo</text></g>
+  <g class="s2"><rect class="slip mid shrink" x="447" y="100" width="212" height="70" rx="6"/><text class="name" x="553" y="126">Slip #2</text><text class="code keep" x="553" y="152">read_issue</text><g class="gone"><text class="code" x="599" y="152">, delete_repo</text><path class="strike" d="M561 147 H654" stroke="#a40e26" stroke-width="2.5"/></g></g>
+  <g class="narrow"><text class="soft" x="553" y="189">narrower than slip #1</text></g>
+  <path class="line a3" d="M705 84 V235" pathLength="1" stroke-dasharray="1"/><g class="h3"><path d="M705 244 l-6 -11 h12 z" fill="#1f2328"/></g>
+  <g class="rq1"><text class="" x="594" y="214">signed request for</text><text class="code" x="594" y="234">delete_repo</text></g>
+  <g class="rq2"><text class="" x="594" y="214">signed request for</text><text class="code" x="594" y="234">read_issue</text></g>
+  <g class="again"><rect x="30" y="196" width="300" height="34" rx="6" class="note"/><text class="" x="180" y="218">Same slips, now read_issue</text></g>
+  <rect class="box" x="350" y="246" width="430" height="166" rx="10"/><text class="name" x="565" y="271">Verifier (at the tool server)</text>
+  <text class="left" x="420" y="297">check slip #1</text>
+  <g class="c0a"><path d="M390 292 l6 6 l11 -13" class="tick"/></g>
+  <g class="c0b"><path d="M390 292 l6 6 l11 -13" class="tick"/></g>
+  <text class="left" x="420" y="321">check slip #2</text>
+  <g class="c1a"><path d="M390 316 l6 6 l11 -13" class="tick"/></g>
+  <g class="c1b"><path d="M390 316 l6 6 l11 -13" class="tick"/></g>
+  <text class="left" x="420" y="345">check request against slip #2</text>
+  <g class="c2a"><path d="M391 333 l14 14 M405 333 l-14 14" class="cross"/></g>
+  <g class="c2b"><path d="M390 340 l6 6 l11 -13" class="tick"/></g>
+  <g class="mid no"><rect x="385" y="359" width="360" height="42" rx="6" class="bad"/><path d="M402 371 l18 18 M420 371 l-18 18" class="cross"/><text class="stamp red" x="581" y="386">REFUSED: tool_not_in_scope</text></g>
+  <g class="mid yes"><rect x="385" y="359" width="360" height="42" rx="6" class="good"/><path d="M462 380 l6 6 l11 -13" class="tick"/><text class="stamp green" x="581" y="386">ALLOWED</text></g>
+  <path class="line" d="M350 326 H251" stroke-dasharray="7 6"/><path d="M240 326 l11 -6 v12 z" fill="#1f2328"/>
+  <g class="blocked"><path d="M286 316 l20 20 M306 316 l-20 20" class="cross"/></g>
+  <g class="passed"><path d="M350 326 H251" stroke="#116329" stroke-width="5"/><path d="M240 326 l13 -8 v16 z" fill="#116329"/></g>
+  <rect class="box dim" x="30" y="276" width="210" height="100" rx="10"/>
+  <g class="passed"><rect x="30" y="276" width="210" height="100" rx="10" class="good"/></g>
+  <text class="name" x="135" y="305">Tool server</text>
+  <g class="t1"><text class="code" x="135" y="330">delete_repo</text></g>
+  <g class="t2"><text class="code" x="135" y="330">read_issue</text></g>
+  <g class="never"><text class="soft" x="135" y="357">never reached</text></g>
+  <g class="reached"><text class="green strong" x="135" y="357">reached: the call runs</text></g>
+  <text class="soft" x="400" y="438">Each slip can only narrow what the one before it allowed.</text>
+  <text class="soft" x="400" y="462">Illustration of demo scene (b), not recorded output.</text>
+</svg>
