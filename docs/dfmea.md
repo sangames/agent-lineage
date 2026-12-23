@@ -9,14 +9,17 @@ documentation), adapted for a security verifier rather than a manufactured part.
 
 This file is drafted with Claude Code and reviewed by the maintainer; it is not generated
 from the code by a script, and its ratings and prose are judgment, not test output, so they
-can drift. Two things about it are checked by a test, nothing more:
+can drift. Only some things about it are checked by a test:
 `tests/test_claims.py::test_counts_in_readme_and_claims_match_reality` recomputes this
 file's row count (lines shaped like `| V1 |`, `| CLK2 |`, and so on) and asserts that
 `README.md` and `docs/claims.md` cite that same number; and
 `tests/test_claims.py::test_every_claims_evidence_reference_exists` confirms that wherever
-`docs/claims.md` points into this file, the thing pointed at still exists. No test checks
-that a row's S/O/D rating, its Action Priority, its "current control" citation, or its
-prose is still accurate. See "Keeping this honest" for how to manually re-check it.
+`docs/claims.md` points into this file, the thing pointed at still exists.
+`tests/test_dfmea_mutation_counts.py` checks that each scored row's Action Priority follows
+from its own S/O/D and that the summaries match the rows, and
+`tests/test_doc_identifiers.py` checks that code names in backticks still exist. No test
+checks that a rating is the right one, that a cited control really does what the row says,
+or that the prose is accurate. See "Keeping this honest" for how to manually re-check it.
 
 A record of what changed as a direct result of this analysis is in "Gaps found and closed
 during the v0.1 analysis" at the end, kept separate from the rating tables so the tables
@@ -32,9 +35,8 @@ closed during the v0.1 analysis"): the replay-cache race (`R1`) and the clock-ju
 gap (`CLK2`) are mutation-confirmed; the audit-log crash (`AU1`) and the deep-nesting
 `RecursionError` (`RM1`) are each proven by a test that fails before the fix and passes
 after, but score below the severity this file runs mutation checks on, so neither was run
-through one. Two gaps (`R4`, the replay cache's amnesia on restart; `CLK2`, scored Medium
-even after its fix) are real, open or partly-open risks, not oversights -- each is
-explained in its own row.
+through one. One gap (`R4`, the replay cache's amnesia on restart) is a real, open risk,
+not an oversight -- it is explained in its own row.
 
 **Legend, in plain words** (full detail in "Rating scales" and "Action Priority rule" below):
 - **Severity (S):** how bad it is if this failure actually happens -- 10 means an invalid
@@ -161,17 +163,15 @@ RPN and a Low AP, and that disagreement is expected, not a bug in the rating.
 | ID | Failure mode | Why |
 |---|---|---|
 | **A5** | `max_scope` (or the anchor set) configured too wide by the deployer. | S7, O4, D6: a legitimate deployer choice, not a code bug -- no control is possible at the code level, only better documentation. |
-| **CLK2** | A clock jump forward far enough to evict a nonce's replay-cache entry, followed by a jump back into that proof's still-valid window, lets the proof be replayed. | S9, O3, D1: fixed and mutation-confirmed, but still Medium -- the AP rule's `O >= 3` branch keeps a row at Medium regardless of D, because O measures how realistic the *triggering condition* (a real clock manipulation) is, which the fix does not change; only the control that catches it once it happens does. |
 
-`A5` and `CLK2` are the two standing Medium-AP rows in the whole project.
+`A5` is the one standing Medium-AP row in the whole project.
 
 ### S >= 9 rows (every one, regardless of AP)
 
 `V1, V2, V3, V5, V6, V7, V8, V9, V10, V11, V12, V13, V14, V17` (verifier core), `CLK2`
 (clock behaviour), `R1 (before its fix), R2, R4` (replay cache), `A1, A2, A3` (trust
 anchors), `M2` (MCP binding), `G1, G2, G3, G4` (gRPC binding), `DEP2` (PyNaCl/libsodium).
-26 rows total. `R4` (High) and `CLK2` (Medium, even though fixed -- see its own row) are
-the only two rows not at Low. Every Low row among these is exactly the core invariants a
+27 rows total. `R4` (High) is the only one of them not at Low. Every Low row among these is exactly the core invariants a
 delegation verifier exists to enforce, each with a direct, named test or vector --
 confirmed by mutation testing for most of them (see each row's "Mutation-checked" column;
 three rows -- `V1`, `V5`, `G4` -- turned out, on actually trying the mutation, to be
@@ -308,14 +308,9 @@ since they are compared against token claims from other processes; it does not r
 changing `verify_invocation`'s own signature, since the monotonic reading is sourced from
 the `ReplayCache` instance itself rather than threaded through as a new parameter.
 
-**Why it still shows Medium, not Low:** The AP rule's `S >= 9` branch is Medium whenever
-`O >= 3`, regardless of D, and O here describes how realistic a genuine clock manipulation
-is in the field (NTP corrections, VM pause/resume) -- which the fix does not change. Only D
-changed, from "a test tracks this known-open gap" to "a genuine, mutation-confirmed
-control." This is intentional: a row like this is meant to keep demanding a little
-attention even once well-defended, because the trigger itself stays plausible. Contrast
-`R4` below, whose own trigger (a process restart) is also plausible but has no control at
-all, which is why it is High rather than Medium.
+**Why it is Low:** O is 2 (enforced, by logic a later refactor could break) and D is 1
+(mutation-confirmed), so under the AP rule this `S >= 9` row is Low. `R4` is different: its
+trigger (a process restart) has no control at all, which is why it is High.
 
 **What's still open:** `R4` (the replay cache has no memory across a restart) is a
 separate, still-open gap -- a restart loses every entry regardless of how eviction is
@@ -328,7 +323,7 @@ right after one. CLK2's fix does not touch this; see R4's own row below and
 | ID | Failure mode | Effect | Cause | Control | S | O | D | Mutation-checked | AP | RPN |
 |---|---|---|---|---|---|---|---|---|---|---|
 | R1 | Two threads call `check_and_add` with the same `(signer, nonce)` concurrently | Before its fix: both told "not a replay"; the same proof accepted twice. | Check-then-add with no lock (TOCTOU) | A `threading.Lock` around the whole check-and-add step; `tests/test_replay_race.py`, forcing a deterministic interleaving via a test-only hook (`_between_check_and_add`) | 9 | 1 | 1 | **yes** -- `tests/test_replay_race.py` fails with the lock removed (both calls return `True`) and passes with it restored. | Low | 9 |
-| R2 | Eviction happens too early (forgets a still-relevant nonce) or too late (never frees memory) | Early: a legitimate narrow-window replay check is skipped. Late: unbounded memory. | Off-by-one in the `when <= now` comparison | `check_and_add`'s eviction logic, `tests/test_clock_jump.py::test_replay_cache_eviction_is_never_triggered_by_a_backward_jump`, existing replay-cache vectors | 9 | 1 | 1 | **yes** -- disabling the eviction sweep (making it a no-op) made the named test fail. | Low | 9 |
+| R2 | Eviction happens too early (forgets a still-relevant nonce) or too late (never frees memory) | Early: a legitimate narrow-window replay check is skipped. Late: unbounded memory. | Wrong comparison of the monotonic reading with an entry's stored deadline (`elapsed_clock >= deadline`) | `check_and_add`'s eviction sweep, `tests/test_clock_jump.py::test_forward_jump_alone_with_real_time_elapsed_still_evicts_correctly` | 9 | 1 | 1 | **yes** -- making the eviction sweep a no-op made the named test fail. This shows that eviction happens; it does not test the exact `>=` boundary. | Low | 9 |
 | R3 | A flood of proofs with distinct nonces (no reuse) within any `MAX_PROOF_LIFETIME` window grows the cache | Memory grows proportionally to call volume, bounded only by the 300s proof-lifetime cap | No cap on distinct entries, only on reuse of the same one | `MAX_PROOF_LIFETIME` bounds how long any one entry can possibly matter; no control on the flood itself | 6 | 3 | 3 | n/a (S<9) | Low | 54 |
 | R4 | Process restarts; its replay-cache memory is gone | A proof "replayed" before restart succeeds again right after | No persistence | None | 9 | 2 | 8 | **n/a** -- there is nothing to mutate; this is already honestly scored "no control." | High | 144 |
 
@@ -542,16 +537,13 @@ walk into without realizing it:
 | AP | Count | IDs |
 |---|---|---|
 | High | 1 | `R4` |
-| Medium | 2 | `A5`, `CLK2` |
-| Low | 54 | everything else |
+| Medium | 1 | `A5` |
+| Low | 55 | everything else |
 | **Total** | **57** | |
 
 **What (M2):** Medium to Low, once its structural test existed and was confirmed by
 mutation testing (D dropped from 5 to 1).
-**What (CLK2):** Medium, and stays Medium even after its fix (D=1, mutation-confirmed) --
-under the AP rule, `O >= 3` keeps an `S >= 9` row at Medium regardless of D, because O
-measures how realistic the clock manipulation itself is, not whether it is caught once it
-happens. See CLK2's own row.
+**What (CLK2):** Low. Its fix is mutation-confirmed (D=1) and O is 2. See CLK2's own row.
 
 ### Rows with neither a monitoring signal nor a system response
 
@@ -586,8 +578,7 @@ stands now rather than what changed to get there:
   was confirmed to fail before the fix existed.
 - `ReplayCache.check_and_add` now evicts on elapsed monotonic time, never on wall-clock
   `now` alone (CLK2). The previously `xfail(strict=True)` test
-  (`test_forward_then_backward_jump_lets_a_replay_through`) was flipped to assert and pass
-  on the correct (refused) behaviour, renamed
+  for this was flipped to assert and pass on the correct (refused) behaviour, and is now
   `test_forward_then_backward_jump_no_longer_lets_a_replay_through`; it fails again with
   the fix reverted and passes once restored (confirmed via `tools/mutation_pass.py`'s
   `CLK2` entry). Two further tests were added for each jump direction alone
@@ -625,11 +616,13 @@ single-point mutation to try at all); 3 (`V2`, `DEP2`, and the already-no-contro
 are **n/a**, since there is nothing of this project's own code to mutate without writing
 custom cryptography or simulating a library upgrade.
 
-Of the 21 **yes** rows, 15 are run by the repeatable script at `tools/mutation_pass.py`
-(`A3`, `CLK2`, `G1`, `G2`, `G3`, `R2`, `V3`, `V6`, `V7`, `V8`, `V9`, `V10`, `V13`, `V14`,
-`V17`). The other 6 (`R1`, `A1`, `A2`, `M2`, `V11`, `V12`) were verified by a row-specific
-check, not by `tools/mutation_pass.py` -- each row's own "Mutation-checked" cell says what
-was actually done. `tools/mutation_pass.py` runs manually; it is not wired into CI.
+Of the 21 **yes** rows, 19 are run by the repeatable script at `tools/mutation_pass.py`
+(`A1`, `A2`, `A3`, `CLK2`, `G1`, `G2`, `G3`, `R2`, `V3`, `V6`, `V7`, `V8`, `V9`, `V10`,
+`V11`, `V12`, `V13`, `V14`, `V17`). The other 2 (`M2`, `R1`) were verified by a row-specific
+check -- each row's own "Mutation-checked" cell says what was actually done. The script also
+runs `V1` and `V5`, which are **not yet** rows, so their mutations are expected to survive.
+`A1` and `A2` share one mutation, under which `test_rotation_with_an_overlap` is expected to
+keep passing. `tools/mutation_pass.py` runs manually; it is not wired into CI.
 
 `tests/test_dfmea_mutation_counts.py` recomputes the 27/21/3/3 split above directly from
 this file's own Mutation-checked column, so these numbers cannot quietly drift from what
@@ -663,6 +656,5 @@ This document's ratings, citations and prose are judgment, not test output -- se
 of this file for exactly what a test does and does not check. Before relying on an old
 copy: re-check that each "current control" citation still names a real test (`pytest
 --collect-only` the specific test, or grep the vector name in `vectors/`), and that each
-S/O/D rating still matches the current code, not a historical state. The cheapest
-protection against this kind of drift -- not built here -- would be a test that greps this
-file's cited test names and fails if one no longer exists.
+S/O/D rating still matches the current code, not a historical state. `tests/test_doc_identifiers.py` fails if a cited name no longer exists; it cannot tell
+whether the named test still checks what the row says.

@@ -252,14 +252,14 @@ def test_server_streaming_call_is_refused_as_unimplemented():
     assert w["ran"] == []
 
 
-def test_streaming_refusal_is_logged_separately_from_a_verification_refusal(caplog):
+def test_streaming_refusal_writes_no_audit_record(caplog):
     w = build_world()
-    with caplog.at_level(logging.WARNING, logger="agent_lineage.audit"):
+    with caplog.at_level(logging.INFO, logger="agent_lineage.audit"):
         with serving(w) as (stub, _):
             with pytest.raises(grpc.RpcError):
                 stub.SayClientStream(iter([echo_pb2().SayRequest(text="hi")]))
-    # No verification was attempted at all, so there must be no "refused" audit record.
-    assert not any('"event": "refused"' in r.message for r in caplog.records)
+    # No verification was attempted at all, so there is no audit record of any kind.
+    assert not any('"event"' in r.message for r in caplog.records)
 
 
 # ---- 8. compression and deadlines --------------------------------------------------------

@@ -59,12 +59,10 @@ that properly (binding a proof per message? per stream? with what replay semanti
 long-lived stream?) is design work for a later version, not something to improvise inside
 this binding.
 
-The refusal is logged separately from an ordinary verification refusal: no
-`VerificationError` is ever raised for a streaming call (there is nothing to verify -- the
-real handler, and the metadata extraction that would normally run first, are never
-reached), so no `"refused"` audit record is written for it either. A streaming attempt is
-visible only as the gRPC-level `UNIMPLEMENTED` the client receives, same as a genuinely
-unknown method.
+A streaming refusal writes no audit record at all: no `VerificationError` is ever raised for
+a streaming call (there is nothing to verify -- the real handler, and the metadata extraction
+that would normally run first, are never reached). A streaming attempt is visible only as
+the gRPC-level `UNIMPLEMENTED` the client receives, same as a genuinely unknown method.
 
 ## Consequences
 

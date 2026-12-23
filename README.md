@@ -134,7 +134,7 @@ python -m agent_lineage.demo      # the six-scene walkthrough below: determinist
 python -m pip install -e '.[demo]'   # optional: adds scene (f)
 python -m agent_lineage.demo --require-all
 
-python -m pytest -q               # 1319 tests; one needs a JDK and is skipped without one
+python -m pytest -q               # 1338 tests; one needs a JDK and is skipped without one
 ```
 
 Or, with nothing installed but the library itself, issue a slip, delegate it, and verify it,
@@ -297,11 +297,18 @@ own slip never granted, even though orch's own slip would allow it.
   (below). No uncaught exception from attacker-controlled input is currently known to
   escape this project's own code. Evidence: the 2,000-example property tests per property
   (see `docs/claims.md`), not a proof of absence -- two prior cases (both `RecursionError`,
-  both fixed) are tracked in `docs/dfmea.md`, rows `V16` and `RM1`.
+  both fixed) are tracked in `docs/dfmea.md`, rows `V16` and `RM1`. What is fuzzed: token
+  claims, headers, token text and chain contents. What is not: `args` values are never
+  randomly generated (every fuzzed proof is signed over `{"id": 7}`, and one property
+  presents four other fixed values), nor is the type of `chain` itself. Those have named
+  tests instead (`tests/test_vectors.py`, `tests/test_direct_caller_inputs.py`).
 - Ships bindings for two transports: MCP (the tool-call `_meta`) and gRPC (a server
-  interceptor). Each logs one structured record for every call our own code accepts or
+  interceptor). Each logs one structured record for every call our verifier accepts or
   refuses: root, chain, tool, audience, time, and (for a refusal) the error code. It never
-  logs a token or an argument. A call gRPC's own metadata-size limit rejects never reaches
+  logs a token or an argument. A gRPC streaming call is refused as `UNIMPLEMENTED` without
+  being verified, and writes no record. If writing a record and its fallback both fail, no
+  record is written and the call's result is unchanged (`docs/dfmea.md` row `AU4`). A call
+  gRPC's own metadata-size limit rejects never reaches
   our code, and leaves no record in that log at all (see
   `docs/decisions/0002-grpc-metadata-size-limits.md` and `docs/dfmea.md` row `G6`).
 - Supplies 137 attack vectors, in a transport- and language-neutral JSON format
@@ -511,17 +518,21 @@ stub.SomeMethod(request, metadata=provenance_metadata([slip], proof))
 - **v0.1 has no way to reduce or generalize this: whatever a `VerificationError` says is
   exactly what the caller sees, on both transports, always.**
 - We reviewed every message `verify.py` can raise: each is built from structural facts (a
-  field name, a length limit, a link index) or from short identifiers the caller's own
-  request already named (a tool name, a claimed root id, a claimed audience).
+  field name, a length limit, a link index) or from identifiers the caller's own request
+  already named (a tool name, a claimed root id, a claimed audience, an argument's key).
 - `tests/test_json_vectors.py::test_refusal_detail_never_contains_a_token_or_the_call_arguments`
   checks, over all 137 vectors, that no full token and none of a call's own argument
   values ever appear in one.
-- Two call sites pass a library's own exception text through verbatim (`verify.py`'s
-  `_decode`, for a residual `jwt.PyJWTError`; `anchors.py`'s `AnchorConfigError`, for a bad
-  key in trust-anchor config); we read every message either can produce and found them
-  structural too (e.g. `"an Ed25519 public key is 32 bytes"`, never the key's own bytes).
-- That last part is **reviewed, not tested**: a future PyJWT or `cryptography` upgrade
-  could reword one of those two messages without anything here catching it.
+- Three call sites pass an exception's own text through: `_decode` in `verify.py` (a
+  residual `jwt.PyJWTError`), `AnchorConfigError` in `anchors.py` (a bad key in trust-anchor
+  config), and `verify_invocation`'s `args: ...` refusal (from `rfc8785`, and from the key
+  paths `_reject_unsafe_numbers` builds in `records.py`).
+- The `args: ...` text can name argument **keys**, at whatever length the caller sent. For
+  values JSON can carry, it does not repeat argument **values**
+  (`tests/test_direct_caller_inputs.py`).
+- The first two we read and found structural (e.g. `"an Ed25519 public key is 32 bytes"`,
+  never the key's own bytes). That is **reviewed, not tested**: a future PyJWT or
+  `cryptography` upgrade could reword one without anything here catching it.
 
 <!-- readme-example-mcp-return-value:start -->
 ```python

@@ -309,6 +309,8 @@ def verify_invocation(
     precomputed_args_digest: Optional[str] = None,
 ) -> Verified:
     now = int(time.time()) if now is None else now
+    if not isinstance(chain, (list, tuple)):  # a direct caller may pass anything
+        raise VerificationError(ErrorCode.MALFORMED, "chain must be a list of tokens")
     if not chain:
         raise VerificationError(ErrorCode.MALFORMED, "empty chain")
     if len(chain) > max_depth:

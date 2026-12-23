@@ -21,7 +21,7 @@ they arrive on the wire, after gRPC's own decompression and before any protobuf 
 given bytes instead of token text. See docs/decisions/0001-grpc-raw-bytes-args-digest.md.
 
 Streaming calls (client-streaming, server-streaming, bidi) are refused with UNIMPLEMENTED in
-v0.1, logged separately from a verification refusal, because no verification was attempted.
+v0.1. No verification is attempted, so no audit record is written either.
 See docs/decisions/0003-grpc-error-mapping-and-streaming-scope.md.
 """
 from __future__ import annotations
@@ -44,7 +44,7 @@ except ImportError as exc:  # pragma: no cover - exercised only without the extr
     ) from exc
 
 METADATA_KEY = "agent-lineage-provenance-bin"
-AUDIT = logging.getLogger("agent_lineage.audit")  # one record per call, accepted or refused
+AUDIT = logging.getLogger("agent_lineage.audit")  # one record per call our verifier accepts or refuses
 
 # gRPC's C-core defaults are far smaller than our own 64 KB chain cap: 8 KB soft
 # (grpc.max_metadata_size) and 16 KB hard (grpc.absolute_max_metadata_size). A -bin metadata

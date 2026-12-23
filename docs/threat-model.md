@@ -80,19 +80,20 @@ These are the well-known attacks on signed tokens. Every one is a vector in `vec
 | **A signature written two ways (S >= L).** The same signature with its number S shifted up by the group order L. | `bad_signature` | The `cryptography` library (OpenSSL) enforces the RFC 8032 rule. We do not re-implement it; a test and a vector fail if a library upgrade ever stops enforcing it. | `signature_s_not_reduced` |
 | **Two spellings of one token.** | `malformed` | Strict canonical base64url in every segment. | `token_signature_alias_spelling_*` |
 | **Oversized input.** A huge token or chain meant to burn CPU or memory. | `malformed` | 8 KB per token and 64 KB for the whole chain, checked before any parsing. | `token_larger_than_8kb`, `chain_larger_than_64kb` (and `chain_just_under_64kb` shows a big, legal chain still passes) |
-| **Look-alike tool names.** `delete_repo` written with a Cyrillic "е". | `tool_not_in_scope` | Tool names are compared exactly, byte for byte, with no Unicode clean-up, so a look-alike is simply a different name. | `homoglyph_tool_name_refused`, `homoglyph_control_real_tool_ok` |
+| **Look-alike tool names.** `delete_repo` written with a Cyrillic "е". | `malformed` | Every `tool` claim and `scope` entry must match an ASCII grammar, checked before any name is compared, so a non-ASCII look-alike is refused on its characters alone. An ASCII case variant passes the grammar and is then `tool_not_in_scope`. | `homoglyph_tool_name_refused`, `tool_name_case_variant_not_in_scope`, `homoglyph_control_real_tool_ok` |
 
-What this does **not** do for look-alikes: if a person or an agent *grants* a look-alike name by
-mistake (their slip really lists `dеlete_repo`), the verifier accepts it, because that is what the
-slip says. Showing scopes to humans in a way that exposes look-alike characters is a user-interface
-job, not a verifier job.
+A non-ASCII look-alike cannot be granted by mistake either: a slip that lists `dеlete_repo` is
+refused as `malformed`. What this does **not** do: if a slip really grants an ASCII name that only
+looks like another (`l` for `1`, say), the verifier accepts it, because that is what the slip says.
+Showing scopes to humans in a way that exposes such characters is a user-interface job, not a
+verifier job.
 
 ## Partly covered, or covered only under conditions
 
 | Attack | Covered? | What is missing |
 |---|---|---|
 | Replay across **several server processes**, or after a **restart** | Partly | The nonce notebook lives in memory in one process. Requests live 60 seconds by default, so the window is short, but it exists. Use a shared store for production. |
-| **Token binding** not switched on | No, by default | If the server never passes an access token, `ath` is ignored. |
+| **Token binding** not switched on | No, by default | If the verifier is given no access token (the MCP guard also reads an `Authorization: Bearer` header), `ath` is ignored. |
 | **A stolen agent private key** | Limited damage only | The thief can do whatever that agent's slips allow until they expire. Short lifetimes and narrow scope reduce the damage. There is no revocation in v0.1. |
 | **Over-delegation** (a hop passes on its whole scope) | No | It is legal, so it passes. A warning is on the roadmap. |
 | **Agent fooled into delegating to a bad agent** (for example by a poisoned prompt) | Limited, not preventable by signatures | The delegation is real: a trusted agent signed it, so every signature and rule passes. What limits the damage: the **scope** (a hop can only narrow), the **depth** limit and `max_depth`, the anchor's **`max_scope`** (a ceiling on what the root may grant), and the optional **`identity_check`** hook, which refuses a delegate that is not on your allow-list (vector `fooled_delegation_unknown_agent`). What lets you find out afterwards: the **audit log**, one structured record per accepted call with the root, every agent in the chain, the tool, the audience, the nonce and the time. On the roadmap: human approval for risky delegations, and lineage anomaly alerts. |
