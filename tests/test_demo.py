@@ -9,7 +9,7 @@ from pathlib import Path
 
 from agent_lineage.demo import RESULTS, check, summary
 
-README = Path(__file__).resolve().parent.parent / "README.md"
+DEMO_DOC = Path(__file__).resolve().parent.parent / "docs" / "demo.md"
 
 
 def test_demo_exits_zero():
@@ -45,19 +45,19 @@ def test_demo_scene_f_runs_for_real_or_is_cleanly_skipped():
 
 
 def test_readme_demo_sample_matches_real_output():
-    """README.md quotes the first lines of a real `python -m agent_lineage.demo` run, between
+    """docs/demo.md quotes the first lines of a real `python -m agent_lineage.demo` run, between
     <!-- demo-sample:start/end --> markers. Confirms those lines are still an exact prefix of
     the real thing, so the quoted sample can't silently go stale."""
-    text = README.read_text()
+    text = DEMO_DOC.read_text()
     match = re.search(r"<!-- demo-sample:start -->\s*```\n(.*?)```", text, re.S)
-    assert match, "README.md is missing its <!-- demo-sample:start/end --> block"
+    assert match, "docs/demo.md is missing its <!-- demo-sample:start/end --> block"
     sample_lines = match.group(1).splitlines()
 
     result = subprocess.run([sys.executable, "-m", "agent_lineage.demo"],
                             capture_output=True, text=True, timeout=60)
     real_lines = result.stdout.splitlines()
     assert real_lines[:len(sample_lines)] == sample_lines, (
-        "README.md's demo sample no longer matches the real demo output")
+        "docs/demo.md's demo sample no longer matches the real demo output")
 
 
 def test_summary_exit_code_reflects_results(monkeypatch):

@@ -1,5 +1,5 @@
-"""The gRPC examples in README.md's "Using the checker" section cannot be run character for
-character: a real call needs a compiled `.proto` service, which the README deliberately does
+"""The gRPC examples in docs/usage.md's "Using the checker" section cannot be run character for
+character: a real call needs a compiled `.proto` service, which that page deliberately does
 not inline. Instead, this checks the main example's block cannot drift silently: every name
 it imports from agent_lineage.grpc_binding must still exist, and every keyword argument in a
 call to one of those names (or to grpc.server) must be a real parameter of that name's actual
@@ -16,15 +16,15 @@ import grpc
 from agent_lineage import grpc_binding
 
 ROOT = Path(__file__).resolve().parent.parent
-README = (ROOT / "README.md").read_text()
+USAGE = (ROOT / "docs" / "usage.md").read_text()
 
 START = "<!-- readme-example-grpc:start -->"
 END = "<!-- readme-example-grpc:end -->"
 
 
 def _grpc_example_code() -> str:
-    m = re.search(rf"{re.escape(START)}\n```python\n(.*?)```\n{re.escape(END)}", README, re.S)
-    assert m, "README.md's <!-- readme-example-grpc:start/end --> block is missing or malformed"
+    m = re.search(rf"{re.escape(START)}\n```python\n(.*?)```\n{re.escape(END)}", USAGE, re.S)
+    assert m, "docs/usage.md's <!-- readme-example-grpc:start/end --> block is missing or malformed"
     return m.group(1)
 
 
@@ -36,14 +36,14 @@ def test_grpc_example_imports_exist_and_kwargs_match_real_signatures():
         if isinstance(node, ast.ImportFrom) and node.module == "agent_lineage.grpc_binding":
             for alias in node.names:
                 assert hasattr(grpc_binding, alias.name), (
-                    f"README's gRPC example imports agent_lineage.grpc_binding.{alias.name}, "
+                    f"docs/usage.md's gRPC example imports agent_lineage.grpc_binding.{alias.name}, "
                     "which no longer exists")
                 resolvable[alias.name] = getattr(grpc_binding, alias.name)
 
     assert set(resolvable) >= {
         "ProvenanceInterceptor", "RECOMMENDED_SERVER_OPTIONS", "issue_grpc_proof",
         "provenance_metadata",
-    }, f"README's gRPC example no longer imports the names this test expects: {resolvable}"
+    }, f"docs/usage.md's gRPC example no longer imports the names this test expects: {resolvable}"
 
     checked = []
     for node in ast.walk(tree):
@@ -64,7 +64,7 @@ def test_grpc_example_imports_exist_and_kwargs_match_real_signatures():
             if kw.arg is None:  # **something
                 continue
             assert has_var_kwargs or kw.arg in params, (
-                f"README's gRPC example calls {fname}(..., {kw.arg}=...), but {kw.arg!r} "
+                f"docs/usage.md's gRPC example calls {fname}(..., {kw.arg}=...), but {kw.arg!r} "
                 f"is not a parameter of the real {fname}")
         checked.append(fname)
 
@@ -79,8 +79,8 @@ REFUSAL_END = "<!-- readme-example-grpc-refusal:end -->"
 
 def _grpc_refusal_example_code() -> str:
     m = re.search(rf"{re.escape(REFUSAL_START)}\n```python\n(.*?)```\n{re.escape(REFUSAL_END)}",
-                  README, re.S)
-    assert m, "README.md's <!-- readme-example-grpc-refusal:start/end --> block is missing or malformed"
+                  USAGE, re.S)
+    assert m, "docs/usage.md's <!-- readme-example-grpc-refusal:start/end --> block is missing or malformed"
     return m.group(1)
 
 
@@ -91,9 +91,9 @@ def test_grpc_refusal_example_parses_and_uses_real_rpcerror_members():
     called = {n.attr for n in ast.walk(tree)
               if isinstance(n, ast.Attribute) and isinstance(n.ctx, ast.Load)}
     for member in ("code", "details"):
-        assert member in called, f"README's gRPC refusal example no longer calls .{member}()"
+        assert member in called, f"docs/usage.md's gRPC refusal example no longer calls .{member}()"
         assert hasattr(grpc.Call, member), (
-            f"grpc.Call no longer has {member!r}; README's gRPC refusal example would break")
+            f"grpc.Call no longer has {member!r}; docs/usage.md's gRPC refusal example would break")
     assert any(isinstance(n, ast.ExceptHandler) and isinstance(n.type, ast.Attribute)
                and n.type.attr == "RpcError" for n in ast.walk(tree)), (
-        "README's gRPC refusal example no longer catches grpc.RpcError")
+        "docs/usage.md's gRPC refusal example no longer catches grpc.RpcError")

@@ -12,7 +12,7 @@ from the code by a script, and its ratings and prose are judgment, not test outp
 can drift. Only some things about it are checked by a test:
 `tests/test_claims.py::test_counts_in_readme_and_claims_match_reality` recomputes this
 file's row count (lines shaped like `| V1 |`, `| CLK2 |`, and so on) and asserts that
-`README.md` and `docs/claims.md` cite that same number; and
+`docs/how-we-know.md` and `docs/claims.md` cite that same number; and
 `tests/test_claims.py::test_every_claims_evidence_reference_exists` confirms that wherever
 `docs/claims.md` points into this file, the thing pointed at still exists.
 `tests/test_dfmea_mutation_counts.py` checks that each scored row's Action Priority follows

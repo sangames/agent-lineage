@@ -116,8 +116,8 @@ def test_dfmea_states_which_yes_rows_the_mutation_script_runs():
     assert sorted(re.findall(r"`([A-Z]+[0-9]+)`", stated)) == run
 
 
-def test_the_readme_quotes_the_dfmea_word_for_word():
-    """The sentences the README puts in quotation marks under its failure-analysis point."""
+def test_how_we_know_quotes_the_dfmea_word_for_word():
+    """The sentences docs/how-we-know.md puts in quotation marks under its failure-analysis point."""
     quotes = [
         "This is a row-by-row look at how agent-lineage's verifier, its two transport bindings, "
         "and the tooling around them could fail -- not just a list of what they are meant to do.",
@@ -128,8 +128,8 @@ def test_the_readme_quotes_the_dfmea_word_for_word():
         "One gap (`R4`, the replay cache's amnesia on restart) is a real, open risk, not an "
         "oversight",
     ]
-    readme = " ".join((ROOT / "README.md").read_text().split())
+    page = " ".join((ROOT / "docs" / "how-we-know.md").read_text().split())
     source = " ".join(DFMEA.split())
     for quote in quotes:
         assert quote in source, f"not in docs/dfmea.md: {quote!r}"
-        assert quote in readme, f"not in README.md: {quote!r}"
+        assert quote in page, f"not in docs/how-we-know.md: {quote!r}"

@@ -41,7 +41,7 @@ records with alternatives considered.)
   is also a roadmap idea there ("Decentralised reputation layer"), not a fixed boundary.
 - gRPC streaming (client-streaming, server-streaming, bidirectional) is out of scope for the gRPC binding: a streaming call is refused as `UNIMPLEMENTED` before the real handler or any verification runs, with no `VerificationError` and no audit record either way. Our verifier's model is one proof binding one request; see `docs/decisions/0003-grpc-error-mapping-and-streaming-scope.md` for why that doesn't extend cleanly to a stream.
 
-`docs/claims.md` lists the main claims made about this project in `README.md` and
+`docs/claims.md` lists the main claims made about this project in `README.md`, the pages under `docs/` and
 elsewhere, each with its evidence; `tests/test_claims.py` checks that the evidence exists
 and that the numbers match -- see that file for exactly what is, and is not, checked.
 

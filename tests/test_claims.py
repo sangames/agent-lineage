@@ -23,6 +23,10 @@ from agent_lineage.errors import ErrorCode
 
 ROOT = Path(__file__).resolve().parent.parent
 README = (ROOT / "README.md").read_text()
+OVERVIEW = (ROOT / "docs" / "overview.md").read_text()
+ERRORS = (ROOT / "docs" / "errors-and-transports.md").read_text()
+HOW = (ROOT / "docs" / "how-we-know.md").read_text()
+DEMO_DOC = (ROOT / "docs" / "demo.md").read_text()
 CLAIMS = (ROOT / "docs" / "claims.md").read_text()
 THREAT_COVERAGE = (ROOT / "docs" / "threat-coverage.md").read_text()
 
@@ -146,30 +150,30 @@ def test_counts_in_readme_and_claims_match_reality():
     assert str(code_count) in README
 
     real_codes = {c.value for c in ErrorCode}
-    table_codes = set(re.findall(r"\| `([a-z_]+)` \|", README))
+    table_codes = set(re.findall(r"\| `([a-z_]+)` \|", ERRORS))
     assert table_codes == real_codes, (
-        f"README.md's error-code table doesn't match ErrorCode exactly -- "
+        f"the error-code table in docs/errors-and-transports.md doesn't match ErrorCode exactly -- "
         f"missing: {real_codes - table_codes}, extra: {table_codes - real_codes}")
     assert f"{dfmea_rows} rows" in CLAIMS or f"{dfmea_rows} DFMEA rows" in CLAIMS, (
         f"docs/claims.md does not cite the real DFMEA row count ({dfmea_rows})")
-    assert f"{dfmea_rows} rows" in README, (
-        f"README.md does not cite the real DFMEA row count ({dfmea_rows})")
+    assert f"{dfmea_rows} rows" in HOW, (
+        f"docs/how-we-know.md does not cite the real DFMEA row count ({dfmea_rows})")
 
     fuzz_src = (ROOT / "tests" / "test_fuzz.py").read_text()
     m = re.search(r"max_examples=(\d+)", fuzz_src)
     assert m, "could not find max_examples in tests/test_fuzz.py"
     examples = int(m.group(1))
-    assert f"{examples:,}-example" in README, (
-        f"README.md does not cite the real fuzz example count ({examples})")
+    assert f"{examples:,}-example" in OVERVIEW, (
+        f"docs/overview.md does not cite the real fuzz example count ({examples})")
 
     original_vectors = len([v for v in _vector_ids()
                            if json.load(open(ROOT / "vectors" / f"{v}.json")).get("added_in")
                            == "0.1.0"])
     newer_vectors = vector_count - original_vectors
-    assert f"{original_vectors} vectors" in README, (
-        f"README.md does not cite the real original-vector count ({original_vectors})")
-    assert f"{newer_vectors} added" in README, (
-        f"README.md does not cite the real count of vectors added since ({newer_vectors})")
+    assert f"{original_vectors} vectors" in OVERVIEW, (
+        f"docs/overview.md does not cite the real original-vector count ({original_vectors})")
+    assert f"{newer_vectors} added" in OVERVIEW, (
+        f"docs/overview.md does not cite the real count of vectors added since ({newer_vectors})")
 
 
 def _run_harness(cmd):
@@ -232,12 +236,12 @@ def test_java_runner_numbers_are_quoted_correctly_in_readme_and_claims():
     assert claimed_fail == 0, (
         "a nonzero fail count would need new wording in README.md/claims.md, not just new numbers")
 
-    assert f"{claimed_pass} pass" in README, (
-        f"README.md does not say '{claimed_pass} pass' for the Java runner")
-    assert f"{claimed_generic} of them via a generic refusal" in README, (
-        f"README.md does not say '{claimed_generic} of them via a generic refusal'")
-    assert f"{claimed_not_expr} not expressible" in README, (
-        f"README.md does not say '{claimed_not_expr} not expressible'")
+    assert f"{claimed_pass} pass" in DEMO_DOC, (
+        f"docs/demo.md does not say '{claimed_pass} pass' for the Java runner")
+    assert f"{claimed_generic} of them via a generic refusal" in DEMO_DOC, (
+        f"docs/demo.md does not say '{claimed_generic} of them via a generic refusal'")
+    assert f"{claimed_not_expr} not expressible" in DEMO_DOC, (
+        f"docs/demo.md does not say '{claimed_not_expr} not expressible'")
 
     assert f"{claimed_pass} pass" in CLAIMS, (
         f"docs/claims.md does not say '{claimed_pass} pass' for the Java runner")
@@ -255,7 +259,7 @@ def test_reference_runner_137_137_quoted_correctly_everywhere():
     test_reference_runner_passes_every_vector.)"""
     vector_count = len(_vector_ids())
     write_your_own_checker = (ROOT / "docs" / "write-your-own-checker.md").read_text()
-    for name, text in [("README.md", README),
+    for name, text in [("docs/overview.md", OVERVIEW),
                        ("docs/write-your-own-checker.md", write_your_own_checker)]:
         matches = re.findall(r"(\d+)/(\d+)", text)
         assert matches, f"{name} does not quote a '<pass>/<total>' figure for the reference runner"
@@ -279,7 +283,7 @@ def test_scene_count_in_readme_matches_demo_source():
     assert letters == [chr(ord("a") + i) for i in range(n)], (
         f"demo scene letters are not a contiguous run from 'a': {letters}")
     word = _NUMBER_WORDS[n]
-    assert f"{word} scripted scenes" in README, (
-        f"README.md does not say '{word} scripted scenes' (derived from {n} scene headers: {letters})")
+    assert f"{word} scripted scenes" in DEMO_DOC, (
+        f"docs/demo.md does not say '{word} scripted scenes' (derived from {n} scene headers: {letters})")
     assert f"{word}-scene" in README, (
         f"README.md does not say '{word}-scene' (derived from {n} scene headers: {letters})")

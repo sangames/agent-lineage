@@ -15,9 +15,9 @@ dev = ["pytest", "anyio", "hypothesis", "mcp>=2.3,<3", "jsonschema>=4.18",
        "grpcio>=1.68,<2", "grpcio-tools>=1.68,<2"]
 # Every dependency the demo package actually imports: mcp and grpc for scenes (a)-(e)
 # (uvicorn comes in transitively via mcp's own dependencies), and mcp-server-git for scene
-# (f) alone. Exact pin on mcp-server-git, not a range: the demo's README names this exact
+# (f) alone. Exact pin on mcp-server-git, not a range: docs/demo.md names this exact
 # version in a factual claim about what was run ("mcp-server-git 2026.12.18"). If Dependabot
-# proposes a bump here, update that README sentence (and docs/claims.md's matching row) in
+# proposes a bump here, update that sentence (and docs/claims.md's matching row) in
 # the same PR.
 demo = ["mcp>=2.3,<3", "grpcio>=1.68,<2", "mcp-server-git==2026.12.18"]
 

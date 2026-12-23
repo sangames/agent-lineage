@@ -19,7 +19,7 @@ against it, so the schema is never out of date with the files it describes.
 
 - the vector's raw JSON text goes to the program's **stdin**, then stdin is closed;
 - the program must print exactly **one line of stdout per call in the vector**, in order:
-  `ok`, one of the 14 fixed error codes (see the table in [`README.md`](../README.md#the-14-error-codes)),
+  `ok`, one of the 14 fixed error codes (see the table in [the error codes](errors-and-transports.md#the-14-error-codes)),
   or `refused` (for an implementation that has no error codes of its own, or cannot tell
   which rule fired);
 - nothing else goes to stdout -- anything else makes that line's answer unreadable and the
@@ -63,3 +63,10 @@ trying to prove. If your program disagrees with the expected answer and you beli
 vector is wrong, open an issue; if you believe your program is wrong, the fix belongs in your
 own implementation, not here (vectors, once published, never change -- see
 `vectors/README.md`'s "Versioning" section).
+
+## If you maintain a delegation verifier
+
+If you maintain a delegation verifier, either open an issue asking for this suite to be run
+against it, or run it yourself -- the vectors and the harness are both public. A run by this
+project is done locally, against the implementation's own public code, and a weakness found
+is reported to the maintainer privately first, before anything is said publicly.

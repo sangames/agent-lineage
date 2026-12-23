@@ -1,4 +1,4 @@
-"""One test for each limit the README states under "What this does not do", so a line there
+"""One test for each limit docs/limits.md states under "What this does not do", so a line there
 cannot outlive the behaviour it describes. These pin what the code does today; they are not
 claims that it is what it should do."""
 import logging

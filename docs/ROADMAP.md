@@ -33,6 +33,11 @@ registry or reputation scoring stays out of scope unless that decision is change
 | **Collusion and fake helper agents** | Detect *fan-out* (one agent legitimately delegates the same scope to several real, allow-listed agents, who then collectively go beyond what the delegator intended) and real agents sharing data with each other **outside** the chain. | Today's rules already block fake identities, fake roots, scope-pooling across chains and hidden hops (see `docs/threat-model.md`, "Collusion and fake helper agents"); fan-out and off-chain information flow are not something a delegation-chain verifier can see at all without a provenance or policy layer on top. |
 | **Map the newer vectors to public threat lists** | `docs/threat-coverage.md` maps only the original 107 vectors (the `0.1.0` set) against STRIDE/ASI/MCP/ATLAS. The 30 vectors added in `0.2.0` (identifier-grammar and injection-hardening, `nbf`, the proof-lifetime cap, collusion) and the 4 added in `0.3.0` (token time order) are listed there as not yet mapped, but not classified. | Same kind of judgement call as the existing mapping, just not done yet; see "Vectors not yet mapped to public threat lists (planned)" in `docs/threat-coverage.md` for the exact list. |
 
+## Documentation planned for v0.2
+
+- **Proof anatomy:** a decoded invocation proof, claim by claim, from a tested snippet, to sit
+  beside the slip in [`anatomy.md`](anatomy.md).
+
 ## Not a goal
 
 - **Rate limiting across servers.** Each server may limit its own callers (see the policy hook

@@ -27,4 +27,4 @@ disclose.
 If agent-lineage's own tests find a weakness in **another** project (an implementation we
 tested against, for example), we report that privately to its maintainers first, on the same
 timeline, before saying anything public about it. See "If you maintain a delegation
-verifier" in [`README.md`](README.md).
+verifier" in [`docs/write-your-own-checker.md`](docs/write-your-own-checker.md#if-you-maintain-a-delegation-verifier).
