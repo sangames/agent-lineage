@@ -134,7 +134,7 @@ python -m agent_lineage.demo      # the six-scene walkthrough below: determinist
 python -m pip install -e '.[demo]'   # optional: adds scene (f)
 python -m agent_lineage.demo --require-all
 
-python -m pytest -q               # 1370 tests; one needs a JDK and is skipped without one
+python -m pytest -q               # 1379 tests; one needs a JDK and is skipped without one
 ```
 
 Or, with nothing installed but the library itself, issue a slip, delegate it, and verify it,
@@ -339,6 +339,17 @@ own slip never granted, even though orch's own slip would allow it.
   way to say "this key is no longer good" before it expires.
 - **Not independently audited.** Pre-release (v0.1); interfaces may change. The code is
   AI-assisted (Claude Code) and maintainer-reviewed, not externally audited.
+- **gRPC uses up the nonce first.** A call is logged as accepted and its nonce used before the
+  request is decoded, so a request that then fails to decode cannot be retried with that proof.
+- **gRPC does not read an `Authorization: Bearer` header** for token binding; the MCP guard does.
+- **The MCP guard finds no token** in a non-Bearer or empty `Authorization` header, and reads only
+  the first such header. With `require_token_binding` off and no `access_token` set, `ath` is
+  then not checked.
+- **Unknown gRPC methods** get `UNIMPLEMENTED` and no audit record.
+- **One public key may appear under two agent names** in a chain; the no-repeat rule is on names.
+- **`identity_check` is not called on the root issuer**, only on each delegate.
+- **Changed in 0.1.1:** an MCP call that sends `"arguments": null` is now refused as `malformed`.
+  Leave the key out, or send `{}`.
 - **Key management is not included.** The key helpers in `keys.py` exist for tests and the
   demo. In production, keep signing keys in a proper key management service or hardware
   module, and protect them like any other credential.
