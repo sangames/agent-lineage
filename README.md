@@ -7,7 +7,7 @@ agent-lineage is a checker and a test suite for the permission slips AI agents p
 other. It makes sure a tool only runs when every agent in the chain was really allowed to ask
 for it.
 
-*Pre-release (v0.1); interfaces may change. Requires Python 3.10+.*
+*Early release (v0.1): interfaces may change in later versions. Requires Python 3.10+.*
 
 *Built with Claude Code (AI-assisted). The maintainer reviewed the plans and the results
 before each commit.*
