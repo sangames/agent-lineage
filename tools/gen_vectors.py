@@ -52,7 +52,7 @@ TOKEN = "fake-access-token-for-tests"  # not a secret: a made-up string
 DELEGATION_TYP = "al-delegation+jwt"
 PROOF_TYP = "al-proof+jwt"
 
-VERSION = "0.2.0"  # the current vectors/VERSION; bump it whenever a new vector is added
+VERSION = "0.3.0"  # the current vectors/VERSION; bump it whenever a new vector is added
 
 # The 30 vectors first published in 0.2.0 (identifier grammar, injection corpus, nbf, the proof
 # lifetime cap, the replay-cache fix, and collusion coverage). Everything else here is 0.1.0.
@@ -69,6 +69,12 @@ NEW_IN_0_2_0 = frozenset({
     "scope_slash_traversal_is_a_different_string", "sybil_helpers_not_on_allow_list",
     "tool_id_full_width_unicode", "tool_id_regex_metacharacters",
     "tool_leading_slash_matched_exactly", "tool_name_case_variant_not_in_scope",
+})
+
+# First published in 0.3.0: a token whose exp is not later than its own iat or nbf is malformed.
+NEW_IN_0_3_0 = frozenset({
+    "link_exp_not_after_iat", "link_exp_not_after_nbf",
+    "proof_exp_not_after_iat", "proof_exp_not_after_nbf",
 })
 
 _MCP_TOOL_NAME_SPEC = [
@@ -196,7 +202,8 @@ def build_all() -> dict:
             audience=AUD, access_token=None, require_token_binding=False,
             allowed_identities=None):
         doc = {"id": stem,
-               "added_in": "0.2.0" if stem in NEW_IN_0_2_0 else "0.1.0",
+               "added_in": ("0.3.0" if stem in NEW_IN_0_3_0
+                            else "0.2.0" if stem in NEW_IN_0_2_0 else "0.1.0"),
                "references": REFERENCES.get(stem, []),
                "description": description, "trust_anchors": anchors, "audience": audience,
                "now": now}
@@ -907,6 +914,20 @@ def build_all() -> dict:
     proof_nbf = tamper(proof(worker, good), worker, PROOF_TYP, nbf=NOW + 100)
     add("proof_nbf_in_future", "The proof itself carries nbf 100 seconds in the future.",
         [call(good, proof_nbf, "not_yet_valid")])
+
+    # =========================== exp not later than iat / nbf ====================================
+    # exp is still ahead of the clock and iat/nbf are inside the 5 second skew, so no other time
+    # rule refuses these.
+    for claim in ("iat", "nbf"):
+        times = {claim: NOW + 3, "exp": NOW + 2}
+        bad_l1 = tamper(l1, orch, DELEGATION_TYP, **times)
+        c = [l0, bad_l1]
+        add(f"link_exp_not_after_{claim}",
+            f"Link 1 expires before its own {claim}: it was never valid at any moment.",
+            [call(c, proof(worker, c), "malformed")])
+        add(f"proof_exp_not_after_{claim}",
+            f"The proof expires before its own {claim}: it was never valid at any moment.",
+            [call(good, tamper(proof(worker, good), worker, PROOF_TYP, **times), "malformed")])
 
     # =========================== proof lifetime cap (300 seconds) ================================
     long_proof = issue_proof(worker, caller="worker", audience=AUD, tool="read_issue", args=ARGS,

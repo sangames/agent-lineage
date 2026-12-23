@@ -46,10 +46,10 @@ results as JSON. Run `python tools/run_external.py --help` for every option.
 ## 4. Worked examples
 
 - **Python** ([`tools/reference_runner.py`](../tools/reference_runner.py)): the protocol
-  wrapped directly around this project's own verifier. Scores 137/137 -- it should, since
+  wrapped directly around this project's own verifier. Scores 141/141 -- it should, since
   it's the reference the vectors were written against.
 - **Java** ([`examples/java-runner`](../examples/java-runner)): a minimal implementation
-  (JDK 17+, no frameworks) of a chunk of the rules. 105 pass, 9 of them via a generic
+  (JDK 17+, no frameworks) of a chunk of the rules. 109 pass, 9 of them via a generic
   `refused` rather than naming the exact code, 32 `not_expressible` with reasons recorded in
   its own `expectations.json`. See that directory's own README for what it does and does not
   implement.

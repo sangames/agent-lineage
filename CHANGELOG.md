@@ -5,6 +5,14 @@ not the `agent_lineage` Python package. Once a vector is published under a versi
 file never changes again: a new rule gets a new vector, and the version moves forward. See
 `vectors/README.md`.
 
+## 0.3.0
+
+- 4 new vectors for one new rule: a token (link or proof) whose `exp` is not later than its
+  `iat`, or than its `nbf` if present, is `malformed`: `link_exp_not_after_iat`,
+  `link_exp_not_after_nbf`, `proof_exp_not_after_iat`, `proof_exp_not_after_nbf`.
+- A checker that passed 0.2.0 may fail these until it adds the rule.
+- No field was added and no published vector changed.
+
 ## 0.2.0
 
 - 30 new vectors: an identifier grammar for `iss`/`sub`/`aud`/`tool`/`scope` (also the

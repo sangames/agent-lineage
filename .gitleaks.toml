@@ -1,4 +1,4 @@
-# Allowlist for vectors/*.json, the project's 137 language-neutral attack vectors.
+# Allowlist for vectors/*.json, the project's language-neutral attack vectors.
 #
 # - "jwt" is allowlisted by PATH: every vector intentionally carries signed test JWTs (that is
 #   the whole point of the format), each one's text is unique, and a flat secret does not have

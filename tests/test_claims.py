@@ -95,7 +95,7 @@ def test_every_claims_evidence_reference_exists():
 
 
 def test_every_vector_id_is_mapped_or_listed_as_unmapped():
-    """docs/threat-coverage.md maps the vectors added up to 0.2.0 by name, under "Vector names
+    """docs/threat-coverage.md maps the 0.1.0 vectors by name, under "Vector names
     by group", and lists the rest under "Vectors not yet mapped to public threat lists
     (planned)". Every vector id in vectors/ must appear in one list or the other, so that file
     cannot drift out of date again as more vectors are added without updating it."""
@@ -224,7 +224,7 @@ def test_java_runner_numbers_match_its_own_readme():
 
 
 def test_java_runner_numbers_are_quoted_correctly_in_readme_and_claims():
-    """The 105/9/32 figures README.md and docs/claims.md quote for the Java runner must match
+    """The figures README.md and docs/claims.md quote for the Java runner must match
     examples/java-runner/README.md's own claimed numbers -- checked here without needing a
     JDK, since this only compares text to text, not a real run (the real run is checked,
     where a JDK is available, by test_java_runner_numbers_match_its_own_readme above)."""

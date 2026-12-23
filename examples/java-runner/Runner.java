@@ -7,7 +7,7 @@
 //
 // What it checks: Ed25519 signatures (java.security's own "Ed25519" support -- no custom
 // crypto, no extra crypto library, per the project's own rule), chain linkage (prev hashes,
-// issuer/subject matching, no repeated agent), scope narrowing, expiry/nbf/iat, a proof's
+// issuer/subject matching, no repeated agent), scope narrowing, expiry/nbf/iat (exp after both), a proof's
 // 300-second lifetime cap, max_depth (both the server limit and a record's own claim), trust
 // anchors (the object form: several keys, rotation, expiry, max_scope), audience, nonce
 // replay (one cache per process run, i.e. per vector file, matching the vector file format),
@@ -254,12 +254,14 @@ public class Runner {
         Long iat = asLong(claims.get("iat")), exp = asLong(claims.get("exp"));
         if (iat == null || exp == null) return "malformed";
         if (iat > now + SKEW) return "not_yet_valid";
+        Long nbf = null;
         Object nbfObj = claims.get("nbf");
         if (nbfObj != null) {
-            Long nbf = asLong(nbfObj);
+            nbf = asLong(nbfObj);
             if (nbf == null) return "malformed";
             if (nbf > now + SKEW) return "not_yet_valid";
         }
+        if (exp <= iat || (nbf != null && exp <= nbf)) return "malformed";  // never valid at any moment
         if (exp <= now) return "expired";
         return null;
     }

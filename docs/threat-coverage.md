@@ -1,6 +1,6 @@
 # Threat coverage: how the vectors and rules map to public threat lists
 
-This file answers: *for each well-known list of agent and AI threats, which items does this project stop, which does it only limit, which are not its job, and which are real holes?* It complements `threat-model.md` (our own list) and maps the **original 107 vectors** in `vectors/` (the `0.1.0` set). The 30 vectors added in `0.2.0` are not mapped to these lists yet; see "Vectors not yet mapped" below and the roadmap.
+This file answers: *for each well-known list of agent and AI threats, which items does this project stop, which does it only limit, which are not its job, and which are real holes?* It complements `threat-model.md` (our own list) and maps the **original 107 vectors** in `vectors/` (the `0.1.0` set). The 34 vectors added since are not mapped to these lists yet; see "Vectors not yet mapped" below and the roadmap.
 
 **How to read the status column**
 
@@ -45,7 +45,8 @@ Total: 107 vectors.
 ### Vectors not yet mapped to public threat lists (planned)
 
 The 30 vectors added in `0.2.0` (the identifier grammar and its injection-hardening line,
-`nbf`, the proof-lifetime cap, and collusion coverage) are not in the groups above. They are
+`nbf`, the proof-lifetime cap, and collusion coverage) and the 4 added in `0.3.0` (a token
+whose `exp` is not later than its `iat` or `nbf`) are not in the groups above. They are
 all exercised by `tests/test_json_vectors.py` and counted in the top-level `README.md` same
 as every other vector; they are simply not yet classified against STRIDE/ASI/MCP/ATLAS. A
 full mapping is tracked in `docs/ROADMAP.md`, not done here.
@@ -63,7 +64,9 @@ silently drift out of date again as more vectors are added.
 `scope_slash_double_slash_is_a_different_string`, `scope_slash_prefix_does_not_grant_sibling`,
 `scope_slash_traversal_is_a_different_string`, `sybil_helpers_not_on_allow_list`,
 `tool_id_full_width_unicode`, `tool_id_regex_metacharacters`,
-`tool_leading_slash_matched_exactly`, `tool_name_case_variant_not_in_scope`
+`tool_leading_slash_matched_exactly`, `tool_name_case_variant_not_in_scope`,
+`link_exp_not_after_iat`, `link_exp_not_after_nbf`, `proof_exp_not_after_iat`,
+`proof_exp_not_after_nbf`
 
 <details><summary>Vector names by group</summary>
 

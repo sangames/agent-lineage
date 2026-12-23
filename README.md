@@ -42,7 +42,7 @@ action actually on its slip?"**
   of attack cases: a JSON vector format (`vectors/schema.json`) plus a documented
   command-line contract (`tools/run_external.py` -- vector JSON in on stdin, one line out
   per call on stdout), shown working end to end in both Python (`tools/reference_runner.py`,
-  137/137) and Java (`examples/java-runner`, no frameworks). `vectors/README.md` also shows
+  141/141) and Java (`examples/java-runner`, no frameworks). `vectors/README.md` also shows
   the shape in Go and Rust, as illustrations only, never run by this project.
 - **v0.1 (today).** Ship one working reference checker that passes all of its own attack
   cases, so the cases can be run, and seen to work.
@@ -54,16 +54,16 @@ action actually on its slip?"**
    arguments and this server, and that it has not been used before.
 2. Every refusal is one of 14 fixed reasons, so another implementation can be compared line
    by line.
-3. The 137 attack cases are plain JSON files with a documented command-line contract, so a
+3. The 141 attack cases are plain JSON files with a documented command-line contract, so a
    checker in any language can run them.
 4. The limits are stated openly (see "What this does not do").
 
-The 137 cases are not one undifferentiated pile: [`docs/threat-coverage.md`](docs/threat-coverage.md)
+The 141 cases are not one undifferentiated pile: [`docs/threat-coverage.md`](docs/threat-coverage.md)
 sorts the original 107 into 11 attack families (forged tokens, wrong token type in the
 wrong place, weak keys, trust-anchor handling, chain structure, narrowing rules, timing,
 binding and replay, size limits, identity checks, and a positive control), each family's
 vector count recomputed from the vectors themselves rather than hand-typed
-(`tests/test_claims.py`). The 30 vectors added since are not yet sorted into a family there
+(`tests/test_claims.py`). The 34 vectors added since are not yet sorted into a family there
 -- see that file's "not yet mapped" list. Grouping them this way makes it possible to see
 which attack families matter most to a given deployment, instead of treating every case
 the same.
@@ -134,7 +134,7 @@ python -m agent_lineage.demo      # the six-scene walkthrough below: determinist
 python -m pip install -e '.[demo]'   # optional: adds scene (f)
 python -m agent_lineage.demo --require-all
 
-python -m pytest -q               # 1379 tests; one needs a JDK and is skipped without one
+python -m pytest -q               # 1410 tests; one needs a JDK and is skipped without one
 ```
 
 Or, with nothing installed but the library itself, issue a slip, delegate it, and verify it,
@@ -218,9 +218,9 @@ Scene (f) is optional and never a failure on its own; pass `--require-all` (as C
 job does) to make a missing or broken setup for it fail loudly instead.
 
 ```bash
-# the 137 attack vectors against a second, Java implementation of this project's own test
+# the 141 attack vectors against a second, Java implementation of this project's own test
 # runner, written here (no frameworks, needs JDK 17+):
-# 105 pass, 9 of them via a generic refusal, 32 not expressible
+# 109 pass, 9 of them via a generic refusal, 32 not expressible
 cd examples/java-runner && javac Runner.java
 python ../../tools/run_external.py --cmd "java -cp . Runner" \
     --vectors ../../vectors --expectations expectations.json
@@ -311,7 +311,7 @@ own slip never granted, even though orch's own slip would allow it.
   gRPC's own metadata-size limit rejects never reaches
   our code, and leaves no record in that log at all (see
   `docs/decisions/0002-grpc-metadata-size-limits.md` and `docs/dfmea.md` row `G6`).
-- Supplies 137 attack vectors, in a transport- and language-neutral JSON format
+- Supplies 141 attack vectors, in a transport- and language-neutral JSON format
   (`vectors/schema.json`), plus a harness (`tools/run_external.py`) any implementation in
   any language can run itself through.
 
@@ -532,7 +532,7 @@ stub.SomeMethod(request, metadata=provenance_metadata([slip], proof))
   field name, a length limit, a link index) or from identifiers the caller's own request
   already named (a tool name, a claimed root id, a claimed audience, an argument's key).
 - `tests/test_json_vectors.py::test_refusal_detail_never_contains_a_token_or_the_call_arguments`
-  checks, over all 137 vectors, that no full token and none of a call's own argument
+  checks, over all 141 vectors, that no full token and none of a call's own argument
   values ever appear in one.
 - Three call sites pass an exception's own text through: `_decode` in `verify.py` (a
   residual `jwt.PyJWTError`), `AnchorConfigError` in `anchors.py` (a bad key in trust-anchor
@@ -653,7 +653,7 @@ client must still do itself.
   gaps stated plainly.
 - [`docs/threat-coverage.md`](docs/threat-coverage.md) -- the same vectors and rules mapped
   against STRIDE, the OWASP Agentic and MCP Top 10s, and MITRE ATLAS. It maps the original
-  107 vectors; the 30 added since are listed there as not yet mapped, with the full mapping
+  107 vectors; the 34 added since are listed there as not yet mapped, with the full mapping
   tracked in [`docs/ROADMAP.md`](docs/ROADMAP.md).
 - [`docs/dfmea.md`](docs/dfmea.md) -- a failure-mode-and-effects analysis of the verifier
   itself (57 rows), including which controls are mutation-tested, not just read and assumed
@@ -689,8 +689,8 @@ a weakness, we report it to the maintainer privately first, before saying anythi
 `pyproject.toml`'s package version and `vectors/VERSION` (the attack-vector format's own
 version) are independent on purpose, like a schema version and the library that reads it --
 see `CHANGELOG.md`. "v0.2" in `docs/ROADMAP.md` names this project's *next* release, not
-`vectors/VERSION`, which is already at 0.2.0 today; the shared leading "0.2" is a
-coincidence, not a link between them.
+`vectors/VERSION`; where the two share leading digits, that is a coincidence, not a link
+between them.
 
 ## License
 

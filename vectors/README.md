@@ -34,7 +34,7 @@ Each call:
 Most files have one call. `replayed_proof.json` has two: the first is `ok`, the second `replayed`.
 
 The two tables above are the **complete** field list: every field that appears in any of the
-137 vectors is one of these, and `vectors/schema.json` enforces exactly this set.
+vectors is one of these, and `vectors/schema.json` enforces exactly this set.
 
 ## Versioning
 
@@ -85,7 +85,7 @@ timeout or oversized output fails every call in that vector without stopping the
 `tools/run_external.py --help` and its own docstring for `--expectations` (recording
 "differs by design" / "not expressible" with a reason, per vector) and `--out` (a JSON results
 file). `tools/reference_runner.py` is the simplest possible example: it is the protocol wrapped
-around agent-lineage's own Python verifier, and scores 137/137.
+around agent-lineage's own Python verifier, and scores 141/141.
 
 Full worked example, JDK 17+, no dependencies: `examples/java-runner`.
 
@@ -279,6 +279,9 @@ A proof's `exp - iat` may not exceed **300 seconds**; a longer-lived proof is `m
 - The same agent id may not appear twice in a chain, and the root counts: `broken_link`.
 - Clock skew allowed: 5 seconds, on the "issued in the future" check (`iat`, and `nbf` if
   present) only.
+- A token (link or proof) whose `exp` is not later than its `iat`, or than its `nbf` if
+  present, is `malformed` (from 0.3.0). Check this after the two "in the future" checks and
+  before expiry.
 - Expiry check: `exp <= now` is expired.
 - A proof's `exp - iat` may not exceed 300 seconds (a constant, not a claim): a longer-lived
   proof is `malformed`. See "nbf and the proof lifetime cap" above.

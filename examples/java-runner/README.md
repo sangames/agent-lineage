@@ -10,7 +10,7 @@ checks and what it deliberately does not (and why).
     python3 ../../tools/run_external.py --cmd "java -cp . Runner" \
         --vectors ../../vectors --expectations expectations.json
 
-As of this writing: **105 pass** (9 of them via a generic `refused` answer rather than an exact
+As of this writing: **109 pass** (9 of them via a generic `refused` answer rather than an exact
 code -- see `vectors/README.md`, "Which vectors need an exact code"), **0 fail**, **32 not
 expressible** (recorded in `expectations.json`, each with its own reason: no RFC 8785 JCS, no
 `identity_check`, no token binding, a lenient JSON parser and a lenient base64url decoder, and a
