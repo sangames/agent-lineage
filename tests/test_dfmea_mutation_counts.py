@@ -114,3 +114,22 @@ def test_dfmea_states_which_yes_rows_the_mutation_script_runs():
     assert f"The other {len(other)} ({', '.join(f'`{i}`' for i in other)})" in text
     stated = text.split("`tools/mutation_pass.py` (")[1].split(")")[0]
     assert sorted(re.findall(r"`([A-Z]+[0-9]+)`", stated)) == run
+
+
+def test_the_readme_quotes_the_dfmea_word_for_word():
+    """The sentences the README puts in quotation marks under its failure-analysis point."""
+    quotes = [
+        "This is a row-by-row look at how agent-lineage's verifier, its two transport bindings, "
+        "and the tooling around them could fail -- not just a list of what they are meant to do.",
+        "57 rows are rated for severity, occurrence and detection, then given an Action "
+        "Priority (High/Medium/Low).",
+        'Four real bugs were found and fixed (see "Gaps found and closed during the v0.1 '
+        'analysis")',
+        "One gap (`R4`, the replay cache's amnesia on restart) is a real, open risk, not an "
+        "oversight",
+    ]
+    readme = " ".join((ROOT / "README.md").read_text().split())
+    source = " ".join(DFMEA.split())
+    for quote in quotes:
+        assert quote in source, f"not in docs/dfmea.md: {quote!r}"
+        assert quote in readme, f"not in README.md: {quote!r}"

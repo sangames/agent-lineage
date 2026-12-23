@@ -2,10 +2,14 @@
 
 [![CI](https://github.com/sangames/agent-lineage/actions/workflows/ci.yml/badge.svg)](https://github.com/sangames/agent-lineage/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/sangames/agent-lineage/actions/workflows/codeql.yml/badge.svg)](https://github.com/sangames/agent-lineage/actions/workflows/codeql.yml)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](pyproject.toml)
 
 agent-lineage is a checker and a test suite for the permission slips AI agents pass to each
-other. It makes sure a tool only runs when every agent in the chain was really allowed to ask
-for it.
+other. Put in front of a tool, it lets a call through only when every agent in the chain was
+really allowed to ask for it.
+
+**141 attack vectors, 1413 tests, 14 error codes.**
 
 *Early release (v0.1): interfaces may change in later versions. Requires Python 3.10+.*
 
@@ -15,7 +19,7 @@ before each commit.*
 ## The problem
 
 When one AI agent asks another agent, or a tool, to act on its behalf, something has to prove
-the request is real and allowed. We call that proof a permission slip: a signed note saying
+the request is real and allowed. This project calls that proof a permission slip: a signed note saying
 "I allow you to do X, and nothing more."
 
 Example: an agent allowed to *read* support tickets delegates work to a second agent, meant
@@ -58,15 +62,17 @@ action actually on its slip?"**
    checker in any language can run them.
 4. The limits are stated openly (see "What this does not do").
 
-The 141 cases are not one undifferentiated pile: [`docs/threat-coverage.md`](docs/threat-coverage.md)
-sorts the original 107 into 11 attack families (forged tokens, wrong token type in the
-wrong place, weak keys, trust-anchor handling, chain structure, narrowing rules, timing,
+All 141 vectors run against this project's Python checker; the 107 vectors of the `0.1.0` set
+are mapped to public threat lists, and the 34 added since are not mapped, meaning
+[`docs/threat-coverage.md`](docs/threat-coverage.md) lists them by name without classifying
+them against STRIDE, the OWASP Agentic and MCP Top 10s or MITRE ATLAS.
+
+That file sorts the original 107 into 11 attack families (forged tokens, wrong token type in
+the wrong place, weak keys, trust-anchor handling, chain structure, narrowing rules, timing,
 binding and replay, size limits, identity checks, and a positive control), each family's
 vector count recomputed from the vectors themselves rather than hand-typed
-(`tests/test_claims.py`). The 34 vectors added since are not yet sorted into a family there
--- see that file's "not yet mapped" list. Grouping them this way makes it possible to see
-which attack families matter most to a given deployment, instead of treating every case
-the same.
+(`tests/test_claims.py`). Grouping them this way makes it possible to see which attack
+families matter most to a given deployment, instead of treating every case the same.
 
 ## Not goals
 
@@ -87,7 +93,7 @@ the same.
 
 ## Is this an AI agent?
 
-No. The checker (we call it the verifier) is ordinary, deterministic code: given the same
+No. The checker (called the verifier) is ordinary, deterministic code: given the same
 input and the same clock, it always produces the same answer, and no AI model is involved in
 that decision. agent-lineage checks the paperwork of AI agents; it is not one itself. The
 demo in this repository has no AI model in it either, anywhere.
@@ -103,11 +109,25 @@ flowchart LR
 ```
 
 Each arrow between agents is one delegation step: an agent issuing a narrower slip to the
-next agent down the chain. The verifier sits at the tool server. The guard runs the check
-before the tool itself runs; there is no option to skip it. Two tests prove the tool body
-never ran on a refused call (see `docs/claims.md`). This is meant to run in the request path
-on every call, not only in the demo below. Scenes (a) and (b) of the demo below show this
-exact path end to end -- an honest chain accepted, then a confused deputy refused.
+next agent down the chain. The verifier sits at the tool server.
+
+What is guaranteed depends on how it is wired in:
+
+- **MCP tool wrapped with `@guard.require`:** the check runs before the tool body, and a
+  refused call never reaches the body
+  (`tests/test_mcp_binding.py::test_missing_provenance_is_rejected`,
+  `tests/test_mcp_binding.py::test_confused_deputy_out_of_scope_tool`).
+- **Unary gRPC method on a server with `ProvenanceInterceptor` installed:** the same, before
+  the method handler
+  (`tests/test_grpc_binding.py::test_tampered_args_after_signing_is_proof_not_bound`,
+  `tests/test_grpc_binding.py::test_widened_scope_confused_deputy_is_refused`). Streaming
+  calls are refused without being verified.
+- **A tool left unwrapped** is not checked.
+- **A handler can also call `guard.check` directly.** Its body is then already running, so it
+  is the handler's own code that must not act until `check` returns.
+
+This is meant to run in the request path on every call, not only in the demo below. Scenes
+(a) and (b) of the demo show an honest chain accepted, then a confused deputy refused.
 
 ## When to use it
 
@@ -127,18 +147,10 @@ cd agent-lineage
 python -m venv .venv
 source .venv/bin/activate       # Windows: .venv\Scripts\activate
 
-python -m pip install -e '.[dev]'
-
-python -m agent_lineage.demo      # the six-scene walkthrough below: deterministic, offline
-
-python -m pip install -e '.[demo]'   # optional: adds scene (f)
-python -m agent_lineage.demo --require-all
-
-python -m pytest -q               # 1410 tests; one needs a JDK and is skipped without one
+python -m pip install -e .      # base install: the library only
 ```
 
-Or, with nothing installed but the library itself, issue a slip, delegate it, and verify it,
-in plain Python:
+With the base install you can issue a slip, delegate it, and verify it, in plain Python:
 
 <!-- readme-example:start -->
 ```python
@@ -155,15 +167,29 @@ slip = issue_delegation(user, issuer="user", delegate="agent", delegate_key=agen
 proof = issue_proof(agent, caller="agent", audience="tool-server", tool="read_issue",
                     args={"id": 7}, chain=[slip])
 
-# the verifier checks the slip and the proof before the tool itself would run
+# the verifier checks the slip and the proof; run the tool only if this returns
 verify_invocation([slip], proof, tool="read_issue", args={"id": 7},
                   audience="tool-server", trust_anchors={"user": public_b64(user)})
 print("ok: the chain and the proof both check out")
 ```
 <!-- readme-example:end -->
 
-`tests/test_readme_example.py` runs this exact block and checks it prints that `ok:` line, so
-it cannot silently rot if the public API changes.
+The demo needs more than the base install: **no scene runs without extras.** Scenes (a) to
+(e) need `mcp` and `grpcio` (the `dev` or `demo` extra); scene (f) needs the `demo` extra.
+
+```bash
+python -m pip install -e '.[dev]'
+
+python -m agent_lineage.demo      # the six-scene walkthrough below: deterministic, offline
+
+python -m pip install -e '.[demo]'   # optional: adds scene (f)
+python -m agent_lineage.demo --require-all
+
+python -m pytest -q               # 1413 tests; one needs a JDK and is skipped without one
+```
+
+<details>
+<summary>What is inside a slip</summary>
 
 A slip is a JWS compact token: three base64url parts joined by dots -- `header.payload.signature`.
 An Ed25519 signature is 64 bytes, which is always 86 characters of unpadded base64url. From a
@@ -196,8 +222,7 @@ m6CnX8tFegh5xz8UtRsNfVCYYk5qVRiNM23z6lvPtiQ70kjtcwPVND6qSi_womYrTjA4yPher1ZQvtc2
   "<agent's public key>", "scope": ["read_issue"], "iat": ..., "exp": ...}`.
 - Part 3: the 86-character signature, over parts 1 and 2 together.
 
-`tests/test_readme_example.py` runs the code block too, and checks its printed signature
-length is 86.
+</details>
 
 Each "scene" below is a short, fully scripted mini-story: fixed identities, a fixed chain,
 one or more tool calls, and a fixed expected outcome -- deterministic and offline, so the
@@ -226,8 +251,7 @@ python ../../tools/run_external.py --cmd "java -cp . Runner" \
     --vectors ../../vectors --expectations expectations.json
 ```
 
-`python -m agent_lineage.demo`'s first few lines, from a real run (`tests/test_demo.py`
-checks this stays an exact prefix of the real output):
+`python -m agent_lineage.demo`'s first few lines, from a real run:
 
 <!-- demo-sample:start -->
 ```
@@ -246,6 +270,9 @@ own slip never granted, even though orch's own slip would allow it.
 <!-- demo-sample:end -->
 
 ## Glossary
+
+<details>
+<summary>Terms used on this page</summary>
 
 - **slip** (delegation record): a signed note saying who may act, and the one thing they are
   allowed to do -- narrower than the slip before it.
@@ -270,7 +297,9 @@ own slip never granted, even though orch's own slip would allow it.
 - **replay**: reusing a proof that already succeeded once, to try to make the same call
   happen twice.
 
-## How we know it works
+</details>
+
+## How this project knows it works
 
 - **The attack vectors** ([`vectors/`](vectors/)) -- a fixed, published set of adversarial
   cases, one JSON file per case, run against this project's own reference checker and open
@@ -278,8 +307,13 @@ own slip never granted, even though orch's own slip would allow it.
 - **The property tests** ([`tests/test_fuzz.py`](tests/test_fuzz.py)) -- randomly generated
   inputs, not just the fixed cases above, checking that the verifier only ever refuses with
   one of its fixed error codes and never crashes on attacker-controlled input.
-- **The failure-mode analysis** ([`docs/dfmea.md`](docs/dfmea.md)) -- a row-by-row look at
-  how the verifier could fail, not just a list of what it is meant to do.
+- **The failure-mode analysis** ([`docs/dfmea.md`](docs/dfmea.md)). In its own words: "This
+  is a row-by-row look at how agent-lineage's verifier, its two transport bindings, and the
+  tooling around them could fail -- not just a list of what they are meant to do." "57 rows
+  are rated for severity, occurrence and detection, then given an Action Priority
+  (High/Medium/Low)." "Four real bugs were found and fixed (see "Gaps found and closed during
+  the v0.1 analysis")". "One gap (`R4`, the replay cache's amnesia on restart) is a real, open
+  risk, not an oversight".
 - **Mutation checks** -- several of the project's own safety nets (the secret scanner's
   allowlist, the private-key guard behind it, the fuzz harness itself) are proven by
   deliberately breaking something on purpose and confirming the check actually catches it,
@@ -303,13 +337,13 @@ own slip never granted, even though orch's own slip would allow it.
   presents four other fixed values), nor is the type of `chain` itself. Those have named
   tests instead (`tests/test_vectors.py`, `tests/test_direct_caller_inputs.py`).
 - Ships bindings for two transports: MCP (the tool-call `_meta`) and gRPC (a server
-  interceptor). Each logs one structured record for every call our verifier accepts or
-  refuses: root, chain, tool, audience, time, and (for a refusal) the error code. It never
+  interceptor). Each logs one structured record for every call this project's verifier
+  accepts or refuses: root, chain, tool, audience, time, and (for a refusal) the error code. It never
   logs a token or an argument. A gRPC streaming call is refused as `UNIMPLEMENTED` without
   being verified, and writes no record. If writing a record and its fallback both fail, no
   record is written and the call's result is unchanged (`docs/dfmea.md` row `AU4`). A call
   gRPC's own metadata-size limit rejects never reaches
-  our code, and leaves no record in that log at all (see
+  this project's code, and leaves no record in that log at all (see
   `docs/decisions/0002-grpc-metadata-size-limits.md` and `docs/dfmea.md` row `G6`).
 - Supplies 141 attack vectors, in a transport- and language-neutral JSON format
   (`vectors/schema.json`), plus a harness (`tools/run_external.py`) any implementation in
@@ -339,15 +373,6 @@ own slip never granted, even though orch's own slip would allow it.
   way to say "this key is no longer good" before it expires.
 - **Not independently audited.** Early release (v0.1): interfaces may change in later versions. The code is
   AI-assisted (Claude Code) and maintainer-reviewed, not externally audited.
-- **gRPC uses up the nonce first.** A call is logged as accepted and its nonce used before the
-  request is decoded, so a request that then fails to decode cannot be retried with that proof.
-- **gRPC does not read an `Authorization: Bearer` header** for token binding; the MCP guard does.
-- **The MCP guard finds no token** in a non-Bearer or empty `Authorization` header, and reads only
-  the first such header. With `require_token_binding` off and no `access_token` set, `ath` is
-  then not checked.
-- **Unknown gRPC methods** get `UNIMPLEMENTED` and no audit record.
-- **One public key may appear under two agent names** in a chain; the no-repeat rule is on names.
-- **`identity_check` is not called on the root issuer**, only on each delegate.
 - **Changed in 0.1.1:** an MCP call that sends `"arguments": null` is now refused as `malformed`.
   Leave the key out, or send `{}`.
 - **Key management is not included.** The key helpers in `keys.py` exist for tests and the
@@ -357,6 +382,21 @@ own slip never granted, even though orch's own slip would allow it.
   tracked on the roadmap (`docs/ROADMAP.md`, "Collusion and fake helper agents").
 - See `docs/threat-model.md` for the full list, including what each boundary means in
   practice, and `docs/ROADMAP.md` for what is planned (not promised) past this.
+
+<details>
+<summary>Edge cases: the MCP and gRPC bindings, and two chain rules</summary>
+
+- **gRPC uses up the nonce first.** A call is logged as accepted and its nonce used before the
+  request is decoded, so a request that then fails to decode cannot be retried with that proof.
+- **gRPC does not read an `Authorization: Bearer` header** for token binding; the MCP guard does.
+- **The MCP guard finds no token** in a non-Bearer or empty `Authorization` header, and reads only
+  the first such header. With `require_token_binding` off and no `access_token` set, `ath` is
+  then not checked.
+- **Unknown gRPC methods** get `UNIMPLEMENTED` and no audit record.
+- **One public key may appear under two agent names** in a chain; the no-repeat rule is on names.
+- **`identity_check` is not called on the root issuer**, only on each delegate.
+
+</details>
 
 ## The 14 error codes
 
@@ -393,8 +433,8 @@ signature is even looked at. Key validity itself is never checked by this projec
 math: weak, small-order or non-canonical keys are refused by libsodium through PyNaCl,
 because this project writes no cryptography of its own.
 
-What each piece is built on, naming a standard where this project's own code or docs cite
-it, and nowhere else (say nothing implying full conformance to any of them):
+What each piece is built on. These are the standards this project's code or docs cite; no
+full conformance to any of them is claimed.
 
 - The token envelope is JWS Compact Serialization, defined in RFC 7515.
 - `iss`, `aud`, `exp`, `iat` and `nbf` are JWT's own registered claim names, defined in
@@ -421,6 +461,13 @@ formats"), not something today's vectors do.
 
 See "What your server gets back" below for what a tool or handler receives on success, what
 a refused caller sees, and what the audit log records.
+
+The snippets on this page are tested. `tests/test_readme_example.py` runs the Python blocks
+and checks their output (the printed lines, the verified caller, the 86-character signature).
+The gRPC blocks need a compiled `.proto` service, so `tests/test_grpc_readme_example.py`
+parses them instead (`ast`) and checks that the imported names still exist, that keyword
+arguments match the real signatures (`inspect.signature`), and that the error members used
+are real. `tests/test_demo.py` checks that the demo sample is an exact prefix of real output.
 
 ### MCP
 
@@ -469,10 +516,8 @@ async def main():
 asyncio.run(main())
 ```
 <!-- readme-example-mcp:end -->
-`tests/test_readme_example.py` runs this block too, the same way as the one above it, and
-checks both the `ok:` and `refused:` lines.
 
-**Plainly: an ordinary MCP client does not do any of this on its own.** Nothing in the MCP
+**Client side: an ordinary MCP client does not do any of this on its own.** Nothing in the MCP
 protocol or its official client issues a slip, signs a proof, or attaches `_meta`
 automatically -- the calling code must call `issue_delegation`, `issue_proof` and
 `provenance_meta` itself, every time, exactly as shown above.
@@ -481,11 +526,7 @@ automatically -- the calling code must call `issue_delegation`, `issue_proof` an
 
 Same verifier, same 14 codes, carried in call metadata instead of `_meta`; the interceptor
 checks before the method handler runs (`grpc_binding.py`). A real example needs a compiled
-`.proto` service, so this block cannot be run character for character the way the ones
-above are. Instead, `tests/test_grpc_readme_example.py` parses it (`ast`), confirms every
-name it imports from `agent_lineage.grpc_binding` still exists, and checks every keyword
-argument against that name's real signature (`inspect.signature`) -- so it cannot drift
-silently even though it is never executed as written.
+`.proto` service, so this block is checked without being run (see the top of this section).
 
 <!-- readme-example-grpc:start -->
 ```python
@@ -504,7 +545,7 @@ stub.SomeMethod(request, metadata=provenance_metadata([slip], proof))
 ```
 <!-- readme-example-grpc:end -->
 
-**Plainly: same as MCP** -- see the note above.
+**Client side: the same as MCP** -- see the note above.
 
 ### What your server gets back
 
@@ -528,7 +569,7 @@ stub.SomeMethod(request, metadata=provenance_metadata([slip], proof))
   the same `"agent-lineage: <code>: <detail>"` as its details string.
 - **v0.1 has no way to reduce or generalize this: whatever a `VerificationError` says is
   exactly what the caller sees, on both transports, always.**
-- We reviewed every message `verify.py` can raise: each is built from structural facts (a
+- Every message `verify.py` can raise was reviewed: each is built from structural facts (a
   field name, a length limit, a link index) or from identifiers the caller's own request
   already named (a tool name, a claimed root id, a claimed audience, an argument's key).
 - `tests/test_json_vectors.py::test_refusal_detail_never_contains_a_token_or_the_call_arguments`
@@ -540,7 +581,7 @@ stub.SomeMethod(request, metadata=provenance_metadata([slip], proof))
   paths `_reject_unsafe_numbers` builds in `records.py`).
 - The `args: ...` text can name argument **keys**, at whatever length the caller sent. It
   does not repeat argument **values** (`tests/test_direct_caller_inputs.py`).
-- The first two we read and found structural (e.g. `"an Ed25519 public key is 32 bytes"`,
+- The first two were read and found structural (e.g. `"an Ed25519 public key is 32 bytes"`,
   never the key's own bytes). That is **reviewed, not tested**: a future PyJWT or
   `cryptography` upgrade could reword one without anything here catching it.
 
@@ -561,7 +602,7 @@ async def main():
 
     @server.tool()
     async def read_issue(id: int, ctx: Context) -> str:
-        verified = guard.check(ctx, "read_issue", {"id": id})  # not @guard.require: we want the result
+        verified = guard.check(ctx, "read_issue", {"id": id})  # not @guard.require: the result is needed
         return f"issue {id} for {verified.caller}"
 
     slip = issue_delegation(user, issuer="user", delegate="agent", delegate_key=agent,
@@ -576,8 +617,6 @@ async def main():
 asyncio.run(main())
 ```
 <!-- readme-example-mcp-return-value:end -->
-`tests/test_readme_example.py` runs this block too, and checks it prints
-`"got: issue 7 for agent"`.
 
 <!-- readme-example-grpc-refusal:start -->
 ```python
@@ -589,7 +628,6 @@ except grpc.RpcError as e:
     print("refused:", e.code(), e.details())  # e.g. PERMISSION_DENIED, "agent-lineage: tool_not_in_scope"
 ```
 <!-- readme-example-grpc-refusal:end -->
-`tests/test_grpc_readme_example.py` checks this block the same way as the one above it.
 
 **The audit log** (`agent_lineage.audit`, one JSON line per call) records `root, chain,
 caller, tool, aud, nonce, time` on success; `error, root, chain, tool, aud, time` on
@@ -619,8 +657,6 @@ print("root names:", list(trust_anchors))
 ```
 <!-- readme-example-trust-anchors:end -->
 
-`tests/test_readme_example.py` runs this block too, and checks it prints `['user']`.
-
 Trusting a root's signature is not the same as trusting every name under it. An optional
 `identity_check(sub, cnf) -> bool` hook, called for every link, can refuse a delegate you
 don't recognise even with a perfectly valid signature (`identity.py` ships one example: a
@@ -629,19 +665,19 @@ fixed allow-list). Without this hook, any name a root is willing to delegate to 
 `audience` is the third piece: a proof is signed for one specific server; any other server
 refuses it as `wrong_audience`, regardless of how valid the chain is.
 
-**Honestly:** all of this is the server's side -- see "Using the checker" above for what the
+**Scope:** all of this is the server's side -- see "Using the checker" above for what the
 client must still do itself.
 
 ## The two transport bindings
 
 - **MCP** (`src/agent_lineage/mcp_binding.py`): a slip travels in a tool call's `_meta`
   under `agent-lineage/provenance`; `ProvenanceGuard.require` (a decorator) or
-  `ProvenanceGuard.check` (called directly) verifies it before the tool body runs, over
+  `ProvenanceGuard.check` (called directly, from inside the tool body) verifies it, over
   stdio or real streamable HTTP, with an optional `Authorization: Bearer` access-token
   binding.
 - **gRPC** (`src/agent_lineage/grpc_binding.py`): the same provenance travels in a call's
-  metadata (key `agent-lineage-provenance-bin`); `ProvenanceInterceptor` verifies it before
-  any method handler runs, binding the proof to the request's exact raw bytes rather than a
+  metadata (key `agent-lineage-provenance-bin`); on a server where it is installed,
+  `ProvenanceInterceptor` verifies it before a unary method handler runs, binding the proof to the request's exact raw bytes rather than a
   JSON digest (see `docs/decisions/0001-grpc-raw-bytes-args-digest.md`).
 
 ## More
@@ -653,8 +689,8 @@ client must still do itself.
   gaps stated plainly.
 - [`docs/threat-coverage.md`](docs/threat-coverage.md) -- the same vectors and rules mapped
   against STRIDE, the OWASP Agentic and MCP Top 10s, and MITRE ATLAS. It maps the original
-  107 vectors; the 34 added since are listed there as not yet mapped, with the full mapping
-  tracked in [`docs/ROADMAP.md`](docs/ROADMAP.md).
+  `0.1.0` set (see "What is specific here"); mapping the rest is tracked in
+  [`docs/ROADMAP.md`](docs/ROADMAP.md).
 - [`docs/dfmea.md`](docs/dfmea.md) -- a failure-mode-and-effects analysis of the verifier
   itself (57 rows), including which controls are mutation-tested, not just read and assumed
   to work.
@@ -663,14 +699,14 @@ client must still do itself.
 - [`docs/ROADMAP.md`](docs/ROADMAP.md) -- ideas for what comes after this, not promises.
 - [`docs/claims.md`](docs/claims.md) -- lists the main claims on this page with their
   evidence; `tests/test_claims.py` checks the evidence exists and the numbers match.
-- [`SECURITY.md`](SECURITY.md) -- how to report a vulnerability, and our disclosure
+- [`SECURITY.md`](SECURITY.md) -- how to report a vulnerability, and the disclosure
   timeline.
 
 ## Third-party notices
 
-Demo scene (f) (optional) places our guard, in a small purpose-built proxy, in front of the
+Demo scene (f) (optional) places this project's guard, in a small purpose-built proxy, in front of the
 unmodified official MCP server `mcp-server-git` 2026.12.18, locally: one accepted and one
-refused call. We do not modify its code and make no claim here about its security. It is
+refused call. This project does not modify its code and makes no claim here about its security. It is
 [`mcp-server-git`](https://pypi.org/project/mcp-server-git/2026.12.18/) on PyPI, from
 [`modelcontextprotocol/servers`](https://github.com/modelcontextprotocol/servers/tree/main/src/git),
 licensed under the MIT License -- see [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)
@@ -679,10 +715,10 @@ installed by default.
 
 ## If you maintain a delegation verifier
 
-If you maintain a delegation verifier, either open an issue asking us to run this suite
-against it, or run it yourself -- the vectors and the harness are both public. When we run
-it ourselves, we do so locally, against the implementation's own public code, and if we find
-a weakness, we report it to the maintainer privately first, before saying anything public.
+If you maintain a delegation verifier, either open an issue asking for this suite to be run
+against it, or run it yourself -- the vectors and the harness are both public. A run by this
+project is done locally, against the implementation's own public code, and a weakness found
+is reported to the maintainer privately first, before anything is said publicly.
 
 ## Versions
 
@@ -691,6 +727,16 @@ version) are independent on purpose, like a schema version and the library that 
 see `CHANGELOG.md`. "v0.2" in `docs/ROADMAP.md` names this project's *next* release, not
 `vectors/VERSION`; where the two share leading digits, that is a coincidence, not a link
 between them.
+
+## Maintainer
+
+Saminathan Sangameswaran · [LinkedIn](https://www.linkedin.com/in/saminathans/)
+
+Report a weakness in this project through GitHub private vulnerability reporting (**Report a
+vulnerability** on the repository's Security tab).
+
+To have the suite run against another verifier, open an issue or send a message on LinkedIn;
+any weakness found is shared with that verifier's maintainers privately first.
 
 ## License
 

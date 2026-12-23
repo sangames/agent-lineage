@@ -7,22 +7,25 @@ present, tests/test_claims.py also checks them against a real run.)"""
 import glob
 import json
 import re
+import subprocess
+import sys
 from collections import Counter
 from pathlib import Path
+
+from agent_lineage.errors import ErrorCode
 
 ROOT = Path(__file__).resolve().parent.parent
 
 PLACES = [
     ("README.md", r"(?P<total>\d+)/(?P<total2>\d+)\) and Java"),
     ("README.md", r"The (?P<total>\d+) attack cases are plain JSON"),
-    ("README.md", r"The (?P<total>\d+) cases are not one"),
     ("README.md", r"sorts the original (?P<base>\d+) into"),
-    ("README.md", r"The (?P<added>\d+) vectors added since are not yet sorted"),
+    ("README.md", r"All (?P<total>\d+) vectors run against this project's Python checker; the (?P<base>\d+) vectors.*?the (?P<added>\d+) added since are not mapped"),
+    ("README.md", r"\*\*(?P<total>\d+) attack vectors, \d+ tests, \d+ error codes\.\*\*"),
     ("README.md", r"# the (?P<total>\d+) attack vectors against"),
     ("README.md", r"# (?P<jpass>\d+) pass, (?P<jgeneric>\d+) of them via a generic refusal, (?P<jnot>\d+) not expressible"),
     ("README.md", r"Supplies (?P<total>\d+) attack vectors"),
     ("README.md", r"over all (?P<total>\d+) vectors"),
-    ("README.md", r"(?P<base>\d+) vectors; the (?P<added>\d+) added since"),
     ("docs/claims.md", r"There are (?P<total>\d+) attack vectors"),
     ("docs/claims.md", r"\((?P<total>\d+)/(?P<total2>\d+)\)\."),
     ("docs/claims.md", r"The (?P<total>\d+) attack cases are plain JSON"),
@@ -82,3 +85,17 @@ def test_vectors_version_is_the_newest_changelog_entry():
     version = (ROOT / "vectors" / "VERSION").read_text().strip()
     headings = re.findall(r"^## (\S+)$", (ROOT / "CHANGELOG.md").read_text(), re.M)
     assert headings[0] == version
+
+
+def test_the_counts_line_under_the_readme_pitch():
+    collected = subprocess.run([sys.executable, "-m", "pytest", "--collect-only", "-q"],
+                               cwd=ROOT, capture_output=True, text=True, timeout=120, check=True)
+    tests = sum("::" in line for line in collected.stdout.splitlines())
+    line = (f"**{expected_counts()['total']} attack vectors, {tests} tests, "
+            f"{len(ErrorCode)} error codes.**")
+    assert line in (ROOT / "README.md").read_text(), f"README.md should say: {line}"
+
+
+def test_the_manifest_lists_every_vector():
+    lines = (ROOT / "vectors" / "MANIFEST.sha256").read_text().splitlines()
+    assert len(lines) == expected_counts()["total"]
