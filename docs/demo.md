@@ -4,6 +4,18 @@
 
 A walk through what the verifier allows and refuses, and a second implementation of the test runner.
 
+## About the recording
+
+The GIF in the README shows scenes (a) and (b) of the demo, trimmed with `sed` and paced for
+reading, then [`examples/replay_check.py`](../examples/replay_check.py), which needs only the
+base install. Its text is in [`assets/demo.cast`](assets/demo.cast), so it can be searched. To
+regenerate the GIF from that file, with [agg](https://github.com/asciinema/agg), from the
+repository root:
+
+```bash
+agg --font-size 15 --idle-time-limit 10 --last-frame-duration 4 docs/assets/demo.cast docs/assets/demo.gif
+```
+
 ## Run it
 
 Install the extras first (see [Try it in 2 minutes](../README.md#try-it-in-2-minutes)), then:

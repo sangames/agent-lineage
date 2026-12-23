@@ -17,7 +17,11 @@ one of a closed set of 14 error codes. More in [the overview](docs/overview.md).
 Built with Claude Code (AI-assisted); the maintainer reviewed the plans and the results before
 each commit. Requires Python 3.10+.*
 
-**141 attack vectors, 1414 tests, 14 error codes.**
+**141 attack vectors, 1415 tests, 14 error codes.**
+
+![Terminal recording: an in-scope call is accepted, an out-of-scope call is refused as tool_not_in_scope, and a reused proof is refused as replayed.](docs/assets/demo.gif)
+
+The replay step runs [`examples/replay_check.py`](examples/replay_check.py); the other demo scenes are in [docs/demo.md](docs/demo.md).
 
 ## The problem
 
@@ -84,7 +88,7 @@ python -m agent_lineage.demo      # the six-scene walkthrough: deterministic, of
 python -m pip install -e '.[demo]'   # optional: adds scene (f)
 python -m agent_lineage.demo --require-all
 
-python -m pytest -q               # 1414 tests; one needs a JDK and is skipped without one
+python -m pytest -q               # 1415 tests; one needs a JDK and is skipped without one
 ```
 
 What each scene does, with sample output: [docs/demo.md](docs/demo.md).
