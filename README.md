@@ -337,7 +337,7 @@ own slip never granted, even though orch's own slip would allow it.
   slip and a proof say, not how safely they travelled to get here.
 - **No revocation yet.** The only brake on a stolen delegate key is a short lifetime, not a
   way to say "this key is no longer good" before it expires.
-- **Not independently audited.** Pre-release (v0.1); interfaces may change. The code is
+- **Not independently audited.** Early release (v0.1): interfaces may change in later versions. The code is
   AI-assisted (Claude Code) and maintainer-reviewed, not externally audited.
 - **gRPC uses up the nonce first.** A call is logged as accepted and its nonce used before the
   request is decoded, so a request that then fails to decode cannot be retried with that proof.
