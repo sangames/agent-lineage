@@ -17,7 +17,7 @@ one of a closed set of 14 error codes. More in [the overview](docs/overview.md).
 Built with Claude Code (AI-assisted); the maintainer reviewed the plans and the results before
 each commit. Requires Python 3.10+.*
 
-**141 attack vectors, 1417 tests, 14 error codes.**
+**141 attack vectors, 1422 tests, 14 error codes.**
 
 ![Animation: user gives agent orch a slip for read_issue and delete_repo, orch gives sub-agent worker a narrower slip for read_issue only; worker's signed request for delete_repo is REFUSED as tool_not_in_scope and never reaches the tool server, while a request for read_issue is ALLOWED and does.](docs/assets/chain.svg)
 
@@ -38,6 +38,12 @@ In the diagram above, each arrow between agents is one delegation step: an agent
 next agent down the chain. The verifier sits at the tool server.
 
 ## Try it in 2 minutes
+
+```bash
+python -m pip install agent-lineage   # library only, from PyPI
+```
+
+The demo and the attack vectors are not in that package: they need the clone.
 
 ```bash
 git clone https://github.com/sangames/agent-lineage.git
@@ -84,7 +90,7 @@ python -m agent_lineage.demo      # the six-scene walkthrough: deterministic, of
 python -m pip install -e '.[demo]'   # optional: adds scene (f)
 python -m agent_lineage.demo --require-all
 
-python -m pytest -q               # 1417 tests; one needs a JDK and is skipped without one
+python -m pytest -q               # 1422 tests; one needs a JDK and is skipped without one
 ```
 
 What each scene does, with sample output: [docs/demo.md](docs/demo.md).

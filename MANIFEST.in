@@ -1,0 +1,3 @@
+include README.md
+# The tests need vectors/, docs/ and helpers that are not in the sdist: run them from a clone.
+prune tests

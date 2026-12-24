@@ -1,12 +1,32 @@
 [project]
 name = "agent-lineage"
-version = "0.1.1"
-description = "Interop and adversarial test vectors plus a reference verifier for signed agent delegation provenance"
+version = "0.1.2"
+description = "Reference verifier for signed agent delegation chains, with adversarial test vectors in the repository"
+dynamic = ["readme"]  # built by setup.py from README.md, with absolute links for PyPI
 requires-python = ">=3.10"
 dependencies = ["PyJWT[crypto]>=2.8", "PyNaCl>=1.5", "rfc8785==0.1.4"]
 license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.md"]
 authors = [{ name = "Saminathan Sangameswaran" }]
+keywords = ["ai-agents", "delegation", "authorization", "jwt", "jws", "eddsa", "mcp", "grpc",
+            "security", "test-vectors"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Security",
+]
+
+[project.urls]
+Repository = "https://github.com/sangames/agent-lineage"
+Issues = "https://github.com/sangames/agent-lineage/issues"
+Documentation = "https://github.com/sangames/agent-lineage/blob/main/docs/overview.md"
+Changelog = "https://github.com/sangames/agent-lineage/blob/main/CHANGELOG.md"
 
 [project.optional-dependencies]
 mcp = ["mcp>=2.3,<3"]

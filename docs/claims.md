@@ -10,7 +10,7 @@ an attack-vector id, or `` `file:<path>` `` for a file or directory.
 
 | Claim | Evidence | Status |
 |---|---|---|
-| This repository has 1417 tests. | checked by `tests/test_claims.py::test_counts_in_readme_and_claims_match_reality` | confirmed |
+| This repository has 1422 tests. | checked by `tests/test_claims.py::test_counts_in_readme_and_claims_match_reality` | confirmed |
 | There are 141 attack vectors, one JSON file per case. | `file:vectors` | confirmed |
 | A refusal about `args` can name argument keys, but does not repeat argument values. | `file:tests/test_direct_caller_inputs.py`, `tests/test_direct_caller_inputs.py::test_the_args_refusal_text_can_name_a_key` | confirmed |
 | There are 14 fixed error codes. | `file:src/agent_lineage/errors.py` | confirmed |
