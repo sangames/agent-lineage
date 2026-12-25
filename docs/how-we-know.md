@@ -22,7 +22,10 @@ Tests, the failure-mode analysis (DFMEA), mutation checks, review, and the stand
 - **Mutation checks** -- several of the project's own safety nets (the secret scanner's
   allowlist, the private-key guard behind it, the fuzz harness itself) are proven by
   deliberately breaking something on purpose and confirming the check actually catches it,
-  not just trusted to.
+  not just trusted to. [`tools/mutation_pass.py`](../tools/mutation_pass.py), run by hand rather
+  than in CI, disables or alters one control at a time in `verify.py`, `keys.py`, `anchors.py` or
+  `grpc_binding.py`, runs the tests named for that control, reports whether they failed, and
+  restores the file. Run it on a clean working tree: it temporarily edits real source files.
 - **A human review step**: every change is reviewed by the maintainer before it is
   committed -- see the status line in [the README](../README.md), and the commit history itself.
 

@@ -77,7 +77,7 @@ async def test_missing_provenance_is_rejected(world):
 
 async def test_confused_deputy_out_of_scope_tool(world):
     """An injected instruction makes the worker call delete_repo. It signs a valid proof,
-    but its chain never granted delete_repo, so the server refuses."""
+    but its final slip does not allow delete_repo, so the server refuses."""
     args = {"name": "prod"}
     async with Client(world["server"]) as c:
         r = await c.call_tool("delete_repo", args, meta=meta_for(world, "delete_repo", args))

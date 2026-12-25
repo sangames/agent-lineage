@@ -113,7 +113,8 @@ be caught, and how:**
 
 **Mutation-checked** (new column, every S>=9 row): **yes** means a named test was
 confirmed, directly, to fail when the specific control this row cites was removed or
-inverted in a scratch copy of the code, and to pass again once restored. **not yet** means
+inverted in a scratch copy of the code -- or, for rows run by `tools/mutation_pass.py`, in the real
+file, which the tool restores afterwards -- and to pass again once restored. **not yet** means
 either the mutation was tried and the named test kept passing anyway (because a separate,
 independent control in the same call path also blocks the attack -- a defense-in-depth
 finding in its own right, not a false claim of coverage), or no clean single-line mutation
@@ -289,7 +290,7 @@ would duplicate that guard without changing what either caller sees.)
 | ID | Failure mode | Effect | Cause | Control | S | O | D | Mutation-checked | AP | RPN |
 |---|---|---|---|---|---|---|---|---|---|---|
 | CLK1 | Clock steps backward (NTP correction, VM pause/resume) | A replay succeeds, or the cache is corrupted, around the jump | Time-dependent logic assumes a monotonic clock | `tests/test_clock_jump.py`, using the existing injectable `now=`/`clock=` parameter on `verify_invocation` and both bindings | 8 | 2 | 1 | n/a (S<9) | Low | 16 |
-| CLK2 | A clock jump forward far enough to evict a nonce's replay-cache entry, followed by a jump back into that proof's still-valid window, let the original proof be replayed | A call that should be refused as `replayed` was silently accepted | `ReplayCache.check_and_add`'s eviction sweep used to key purely on the wall-clock `now` argument (`when <= now`), which assumed `now` only moves forward between calls; a forward-then-backward jump defeated that assumption | **Fixed.** Eviction is now driven by a monotonic clock, never by `now` alone: at insertion, `ReplayCache` records how much longer an entry has left (`forget_after - now`) and the monotonic reading at that moment, and only evicts once that much real time has actually elapsed. A wall-clock-only forward jump no longer evicts anything, so stepping the clock back afterward cannot resurrect a replay. `tests/test_clock_jump.py::test_forward_then_backward_jump_no_longer_lets_a_replay_through` asserts the correct (refused) behaviour and now passes; two further tests (`test_backward_jump_alone_never_evicts_an_entry_that_still_has_time_left`, `test_forward_jump_alone_with_real_time_elapsed_still_evicts_correctly`) separately confirm neither jump alone breaks anything, in either direction. | 9 | 2 | 1 | **yes** -- `tools/mutation_pass.py`'s `CLK2` entry reverts `check_and_add` to the old wall-clock-only eviction in a scratch copy; both of the tests above then fail, and pass again once restored | Low | 18 |
+| CLK2 | A clock jump forward far enough to evict a nonce's replay-cache entry, followed by a jump back into that proof's still-valid window, let the original proof be replayed | A call that should be refused as `replayed` was silently accepted | `ReplayCache.check_and_add`'s eviction sweep used to key purely on the wall-clock `now` argument (`when <= now`), which assumed `now` only moves forward between calls; a forward-then-backward jump defeated that assumption | **Fixed.** Eviction is now driven by a monotonic clock, never by `now` alone: at insertion, `ReplayCache` records how much longer an entry has left (`forget_after - now`) and the monotonic reading at that moment, and only evicts once that much real time has actually elapsed. A wall-clock-only forward jump no longer evicts anything, so stepping the clock back afterward cannot resurrect a replay. `tests/test_clock_jump.py::test_forward_then_backward_jump_no_longer_lets_a_replay_through` asserts the correct (refused) behaviour and now passes; two further tests (`test_backward_jump_alone_never_evicts_an_entry_that_still_has_time_left`, `test_forward_jump_alone_with_real_time_elapsed_still_evicts_correctly`) separately confirm neither jump alone breaks anything, in either direction. | 9 | 2 | 1 | **yes** -- `tools/mutation_pass.py`'s `CLK2` entry reverts `check_and_add` to the old wall-clock-only eviction in the real source file, which it restores afterwards; both of the tests above then fail, and pass again once restored | Low | 18 |
 
 **What (CLK1):** No code change was needed. The existing design (comparing against the
 *token's own* `iat`/`exp`/eviction-time fields, never "time since we last checked") already
@@ -596,7 +597,8 @@ ordering test inside `tests/test_deep_nesting.py` (RM1's evidence).
 ### Mutation checks
 
 **What a mutation check is:** deliberately break or remove one specific control in a
-scratch copy of the code, run the test that is supposed to catch that break, and confirm it
+scratch copy of the code -- or, for rows run by `tools/mutation_pass.py`, in the real file, which
+the tool restores afterwards -- run the test that is supposed to catch that break, and confirm it
 fails -- then restore the code and confirm the same test passes again. A test that merely
 runs without ever being shown to fail this way has not actually been shown to depend on the
 control it claims to prove.

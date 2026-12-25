@@ -123,6 +123,8 @@ All limits, including binding edge cases: [docs/limits.md](docs/limits.md).
 5. [Usage guide](docs/usage.md)
 6. [Limits](docs/limits.md)
 
+Write-up: "agent-lineage: an attack suite for signed AI agent delegation, and what it can and can't prove" (LinkedIn article, 25 Dec 2026): https://www.linkedin.com/pulse/agent-lineage-attack-suite-signed-ai-agent-delegation-saminathan-s-i0u3f
+
 Choice of algorithm and standards:
 [Why JWS, EdDSA, and nothing else](docs/how-we-know.md#why-jws-eddsa-and-nothing-else).
 

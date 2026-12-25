@@ -251,7 +251,7 @@ def test_java_runner_numbers_are_quoted_correctly_in_readme_and_claims():
         f"docs/claims.md does not say '{claimed_not_expr} documented as not expressible'")
 
 
-def test_reference_runner_137_137_quoted_correctly_everywhere():
+def test_reference_runner_total_quoted_correctly_everywhere():
     """The "<pass>/<total>" figure README.md and docs/write-your-own-checker.md quote for the
     Python reference runner must both read exactly '<vector_count>/<vector_count>', the same
     pattern as the Java-runner numbers check above -- so it cannot silently drift. (That the

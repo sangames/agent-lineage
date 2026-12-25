@@ -25,7 +25,7 @@ refusals can be compared against this table one for one.
 | `broken_link` | A parent hash or a delegator/delegate mismatch; also, the same agent appearing twice in one chain. |
 | `depth_exceeded` | The chain is longer than the server or a link's own `max_depth` allows. |
 | `replayed` | This invocation proof's nonce has already been seen. |
-| `tool_not_in_scope` | The tool actually being called was never granted by the chain. |
+| `tool_not_in_scope` | The tool being called is not allowed by the final slip. |
 | `proof_not_bound` | The proof does not bind this chain, these arguments, this audience, or (if configured) this access token. |
 | `wrong_audience` | The proof was made for a different server. |
 | `malformed` | Missing or invalid fields, a wrong type, a disallowed header field, the wrong algorithm, or any input outside the identifier grammar -- this is also the project's injection-hardening line (SQL text, path traversal, CRLF, NUL bytes, zero-width/full-width Unicode, and so on are all refused on characters alone). |

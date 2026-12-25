@@ -73,7 +73,7 @@ async def main():
         r = await c.call_tool("read_issue", {"id": 7}, meta=provenance_meta([slip], proof))
         print("ok:", r.content[0].text)
 
-        # refused: this slip never granted delete_repo
+        # refused: this slip does not allow delete_repo
         bad_proof = issue_proof(agent, caller="agent", audience="issues-server",
                                 tool="delete_repo", args={"name": "prod"}, chain=[slip])
         r2 = await c.call_tool("delete_repo", {"name": "prod"},
